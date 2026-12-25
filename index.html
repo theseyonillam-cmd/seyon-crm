@@ -1,1254 +1,1445 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Real Estate CRM</title>
-<meta name="description" content="Lead follow-up tracker for the sales team">
-<meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f3459" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Real Estate CRM</title>
+  <style>
+    :root {
+      --navy: #0f3459;
+      --navy-dark: #0a2540;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --yellow-bg: #fefce8;
+      --yellow-border: #facc15;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .hidden { display: none !important; }
 
-<!-- Add to Home Screen -->
-<meta name="application-name" content="Real Estate CRM">
-<meta name="apple-mobile-web-app-title" content="Real Estate CRM">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#17496b">
-<meta name="format-detection" content="telephone=no">
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAYFBMVEX////+///9/v78/f38/P37/P37/Pzn7PDAztefs8GLpLVsjKFTeJExXnwcTW4bTG4bTG0aTG0aS20ZS2wZSmwYSmsYSWsXSWsWSWsUR2kPQ2YNQWULP2MJPmIGPGAFO2D5fc3bAAAEBElEQVR42u3c63KbMBAF4EVczB0MyLa4vv9bVjhpgm1MQQUiMuf8bIaxvgG2Wgmg68FDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAd/KcHxnAeVXdiuMCeNH6XiWyowLya+MTuUKkxwSkovTIdsiN6/iIgKSKXbKIbDpFbXw8QFJHJzl4ugvCJj0aIG7+jp/IJBZ06XM5vaSDcM0APOlCRw78M4yR3/HHcnoR7SCCawUoeBswYkQDwVM5vYjYHyRSFmwByEXl92MexLDJy8vBjVCU0fDvYZPpAzjfy6dBj+nLaZUMAfZXHDus9QHEffl06CV9OW3i0TPASCPAvfxYNBJTltMu0R2QtuFX+XwVOEH7OTvVFMDl+Afl8znMoKD5KKd6AnjWBWQwehtmkdfcMl0BmWiey+dLLHKvfTnVEXAubx6ZBk3HJjeqEx0BaTlePsfKaZ3oB4j72eeM8fdXkSynsW6AuJPl06RZ6ctpJ7QCyPIzVT5fihHJ2alOAF40ARGj2WEm+ZGlDeDevJsLxi9npya5ji6AdHT2OeMy0gQg1xzc8dnbbMGPApJB86uanwQkTfjf4/9BAE+7wJ5fPrUDFLzzGWN0VEDWl58Vxv9TgLO4KZRPfQDvmvejAOL2XfOuBKj2BiT97HOl8csy5ncZ3xPAs2bJ7HPGKfBrOaXaDVDk7XTzrnAOVLeiSK1598hac/z3VvlWJvsA0pJ7K14+38sVkcpWFKltHdm0eu5rp8n2gPnN+/Jz4ITLN9Now+Z9eS0yR7aiVgX0a4fOVuP/2IpqF5bTRYDiWi9r3hUEXrmsnC4B5Ld6afOuUk4vZboNQDbvcvZm0LZZurNPmzfvy4vRKeri9QFrNO+zBWGbrg3I+q0jh33G2OgW/ogtd/ZbzlcF5P3a4Z7x68uagLwKTsNs8j+x8/ATfsnXPAO3KB6k8ta/G+RiqRj+RlSsew+IQYpuG0D98Csr38QX/p243QZQnQc/wjdsaNKtAPlOHRkAAAAAAAAA/HYAs0zrIaZlHgnAZv+jngCDTu5ryDgKoJ/aN3XzkLpupleE9QLINc7sKfHjs8aaA4L6/LKqdyxAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD7AD5bH8Bcpbc4lJ5er8PJh4+VAI585jXd7f2BSj7+/T7yQx2vYymqyJ4KnWKl76soAbiQT2BOxX0dSy6/tzJ5SFTm+72CUogq9KcSPT/xxkU0eUAoymzPl4B4UcuvAnXjkX8YuRrE+wPkEaqv0Ki/hpWnUxm7ms9TB2T4VCEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAv/MHax+W2MuYxaMAAAAASUVORK5CYII=">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAYFBMVEX////+///9/v78/f38/P37/P37/Pzn7PDAztefs8GLpLVsjKFTeJExXnwcTW4bTG4bTG0aTG0aS20ZS2wZSmwYSmsYSWsXSWsWSWsUR2kPQ2YNQWULP2MJPmIGPGAFO2D5fc3bAAAEBElEQVR42u3c63KbMBAF4EVczB0MyLa4vv9bVjhpgm1MQQUiMuf8bIaxvgG2Wgmg68FDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAd/KcHxnAeVXdiuMCeNH6XiWyowLya+MTuUKkxwSkovTIdsiN6/iIgKSKXbKIbDpFbXw8QFJHJzl4ugvCJj0aIG7+jp/IJBZ06XM5vaSDcM0APOlCRw78M4yR3/HHcnoR7SCCawUoeBswYkQDwVM5vYjYHyRSFmwByEXl92MexLDJy8vBjVCU0fDvYZPpAzjfy6dBj+nLaZUMAfZXHDus9QHEffl06CV9OW3i0TPASCPAvfxYNBJTltMu0R2QtuFX+XwVOEH7OTvVFMDl+Afl8znMoKD5KKd6AnjWBWQwehtmkdfcMl0BmWiey+dLLHKvfTnVEXAubx6ZBk3HJjeqEx0BaTlePsfKaZ3oB4j72eeM8fdXkSynsW6AuJPl06RZ6ctpJ7QCyPIzVT5fihHJ2alOAF40ARGj2WEm+ZGlDeDevJsLxi9npya5ji6AdHT2OeMy0gQg1xzc8dnbbMGPApJB86uanwQkTfjf4/9BAE+7wJ5fPrUDFLzzGWN0VEDWl58Vxv9TgLO4KZRPfQDvmvejAOL2XfOuBKj2BiT97HOl8csy5ncZ3xPAs2bJ7HPGKfBrOaXaDVDk7XTzrnAOVLeiSK1598hac/z3VvlWJvsA0pJ7K14+38sVkcpWFKltHdm0eu5rp8n2gPnN+/Jz4ITLN9Now+Z9eS0yR7aiVgX0a4fOVuP/2IpqF5bTRYDiWi9r3hUEXrmsnC4B5Ld6afOuUk4vZboNQDbvcvZm0LZZurNPmzfvy4vRKeri9QFrNO+zBWGbrg3I+q0jh33G2OgW/ogtd/ZbzlcF5P3a4Z7x68uagLwKTsNs8j+x8/ATfsnXPAO3KB6k8ta/G+RiqRj+RlSsew+IQYpuG0D98Csr38QX/p243QZQnQc/wjdsaNKtAPlOHRkAAAAAAAAA/HYAs0zrIaZlHgnAZv+jngCDTu5ryDgKoJ/aN3XzkLpupleE9QLINc7sKfHjs8aaA4L6/LKqdyxAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD7AD5bH8Bcpbc4lJ5er8PJh4+VAI585jXd7f2BSj7+/T7yQx2vYymqyJ4KnWKl76soAbiQT2BOxX0dSy6/tzJ5SFTm+72CUogq9KcSPT/xxkU0eUAoymzPl4B4UcuvAnXjkX8YuRrE+wPkEaqv0Ki/hpWnUxm7ms9TB2T4VCEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAv/MHax+W2MuYxaMAAAAASUVORK5CYII=">
+    /* PIN SCREEN */
+    #pinScreen {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #10375c 0%, #0b2540 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .pin-logo {
+      width: 58px; height: 58px; border-radius: 16px;
+      background: rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; margin-bottom: 12px;
+    }
+    .pin-title { font-size: 22px; font-weight: 700; margin: 0 0 4px; }
+    .pin-sub { font-size: 13px; color: #cbd5e1; margin: 0 0 18px; }
+    .pin-dots { display: flex; gap: 14px; margin-bottom: 14px; }
+    .pin-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid #94a3b8; transition: 0.15s;
+    }
+    .pin-dot.filled { background: #fff; border-color: #fff; transform: scale(1.1); }
+    .pin-err {
+      min-height: 20px; font-size: 13px; color: #fca5a5;
+      text-align: center; margin-bottom: 14px; max-width: 320px;
+    }
+    .keypad {
+      display: grid; grid-template-columns: repeat(3, 74px);
+      gap: 14px; justify-content: center;
+    }
+    .key-btn {
+      width: 74px; height: 60px; border-radius: 14px; border: none;
+      background: rgba(255,255,255,0.13); color: #fff;
+      font-size: 22px; font-weight: 600; cursor: pointer;
+    }
+    .key-btn:active { background: rgba(255,255,255,0.28); }
+    .key-btn.empty { background: transparent; pointer-events: none; }
+    .url-setup-box {
+      width: 100%; max-width: 340px; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;
+      padding: 12px; margin-bottom: 16px; font-size: 12px;
+    }
+    .url-setup-box input {
+      width: 100%; margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+      border: none; font-size: 12px; color: #0f172a;
+    }
+    .url-setup-box button {
+      margin-top: 8px; width: 100%; padding: 8px; border-radius: 8px;
+      border: none; background: #22c55e; color: #fff; font-weight: 600; cursor: pointer;
+    }
 
-<style>
-  /* Needed before Tailwind arrives */
-  html { background: #eef2f4; color-scheme: light; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif; }
-  [hidden] { display: none !important; }
-  #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 14px; background: #17496b; color: #fff; text-align: center; padding: 24px; }
-  .spin { width: 1.25em; height: 1.25em; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; display: inline-block; flex: none; animation: spin .8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5" onerror="window.__twFailed=true"></script>
-<style type="text/tailwindcss">
-  @theme {
-    --color-brand: #17496b;
-    --color-brand-dark: #103650;
-    --color-brand-tint: #e3edf3;
-    --color-ink: #14212b;
-    --color-sub: #51626e;
-    --color-line: #d5dee3;
-    --color-page: #eef2f4;
-    --color-wa: #0b7a4b;
-    --color-wa-tint: #e0f3ea;
-  }
-  @layer base {
-    * { -webkit-tap-highlight-color: transparent; }
-    body { @apply bg-page text-ink antialiased; overscroll-behavior-y: contain; }
-    button, a, label { touch-action: manipulation; }
-    button { cursor: pointer; }
-    button:disabled { cursor: default; }
-    :focus-visible { outline: 3px solid #4b9ac8; outline-offset: 2px; }
-  }
-  @layer components {
-    .ico { @apply size-5 shrink-0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .field { @apply block w-full rounded-xl border border-line bg-white px-3.5 py-3 text-base text-ink; }
-    .field::placeholder { color: #7a8a95; }
-    .field:focus { @apply border-brand; outline: 2px solid #17496b; outline-offset: -1px; }
-    .field.bad { border-color: #c0261c; }
-    .lbl { @apply mb-1.5 block text-sm font-semibold text-ink; }
-    .err { @apply mt-1.5 text-sm font-medium text-red-700; }
-    .btn { @apply flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold transition-transform active:scale-[.98] disabled:opacity-60; }
-    .btn-main { @apply bg-brand text-white active:bg-brand-dark; }
-    .btn-soft { @apply bg-brand-tint text-brand-dark; }
-    .btn-line { @apply border border-line bg-white text-ink; }
-    .btn-wa { @apply bg-wa text-white; }
-    .btn-bad { @apply bg-red-700 text-white; }
-    .icon-btn { @apply grid size-11 place-items-center rounded-full active:bg-black/10; }
-    .act { @apply flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-1 text-[15px] font-semibold active:opacity-75; }
-    .act .ico { @apply size-[18px]; }
-    @media (max-width: 359px) { .act { @apply gap-1 text-[13px]; } }
-    .chip { @apply inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-medium text-ink whitespace-nowrap; }
-    .chip[aria-pressed="true"] { @apply border-brand bg-brand text-white; }
-    .badge { @apply inline-block rounded-md px-2 py-1 text-xs font-bold whitespace-nowrap; }
-    .tab { @apply flex min-h-16 flex-col items-center justify-center rounded-xl border-2 border-transparent bg-white px-1 text-sm font-semibold text-sub; }
-    .tab b { @apply text-2xl leading-7 font-bold tabular-nums; }
-    .tab[aria-selected="true"] { @apply text-ink; border-color: var(--c); background: var(--t); }
-    .st { @apply flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-3 text-sm font-medium; }
-    .st:has(input:checked) { @apply border-brand bg-brand-tint font-bold; box-shadow: inset 0 0 0 1px #17496b; }
-    .st:has(input:focus-visible) { outline: 3px solid #4b9ac8; outline-offset: 2px; }
-    .dot { @apply size-2.5 shrink-0 rounded-full; }
-    .sheet { @apply fixed inset-0 z-40 flex items-end justify-center sm:items-center; }
-    .back { @apply absolute inset-0 bg-[#0c1a24]/55; animation: fade .18s ease-out; }
-    .panel { @apply relative flex max-h-[94dvh] w-full max-w-lg flex-col rounded-t-2xl bg-page sm:rounded-2xl; animation: up .22s cubic-bezier(.2,.8,.3,1); }
-    .sheet-head { @apply flex items-center justify-between gap-2 pt-3 pr-2 pb-2 pl-5; }
-    .sheet-head h2 { @apply text-xl font-bold; }
-    .sheet-body { @apply min-h-0 flex-1 overflow-y-auto px-5 pt-2 pb-5; overscroll-behavior: contain; }
-    .sheet-foot { @apply border-t border-line bg-white px-5 pt-3 sm:rounded-b-2xl; padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
-    details[open] .chev { transform: rotate(180deg); }
-    summary { list-style: none; } summary::-webkit-details-marker { display: none; }
-    .key { @apply grid size-18 place-items-center rounded-full bg-white/10 text-3xl font-medium text-white active:bg-white/30; }
-    .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
-  }
-  @keyframes fade { from { opacity: 0; } }
-  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
-  @keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
-  @keyframes pulse-ring { 50% { box-shadow: 0 0 0 7px rgb(185 28 28 / .2); } }
-  .shake { animation: shake .4s; }
-  .listening { animation: pulse-ring 1.2s infinite; }
-  @media (prefers-reduced-motion: reduce) { .back, .panel, .shake, .listening { animation: none; } }
-</style>
+    /* HEADER */
+    .topbar {
+      background: var(--navy); color: #fff;
+      padding: 12px 16px; position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .topbar-left h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    .topbar-left small { font-size: 11px; color: #cbd5e1; display: block; margin-top: 2px; }
+    .topbar-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.14); color: #fff; border: none;
+      width: 36px; height: 36px; border-radius: 10px; font-size: 17px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:active { background: rgba(255,255,255,0.28); }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 12px; }
+
+    /* TABS */
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .tab-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center; cursor: pointer; transition: 0.15s;
+    }
+    .tab-card .count { font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .tab-card .label { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .tab-card.overdue .count { color: var(--red); }
+    .tab-card.today .count { color: var(--amber); }
+    .tab-card.all .count { color: var(--green); }
+    .tab-card.active.overdue { border-color: var(--red); background: var(--red-bg); }
+    .tab-card.active.today { border-color: var(--amber); background: var(--amber-bg); }
+    .tab-card.active.all { border-color: var(--navy); background: var(--blue-bg); }
+
+    /* STAFF BANNER */
+    .staff-banner {
+      background: #e0ecff; color: #1e3a8a; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 10px; font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .staff-banner button {
+      background: var(--navy); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    /* SEARCH */
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-row input, .search-row select {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      background: #fff; font-size: 14px; color: var(--text);
+    }
+    .search-row input { flex: 1; min-width: 0; }
+
+    /* LEAD CARDS */
+    .lead-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .lead-card.no-date { border-left: 4px solid var(--red); }
+    .lead-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .lead-name { font-size: 16px; font-weight: 700; margin: 0; }
+    .lead-phone { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      white-space: nowrap; display: inline-block;
+    }
+    .st-new { background: #e0f2fe; color: #0369a1; }
+    .st-follow { background: #fef3c7; color: #92400e; }
+    .st-visit { background: #ede9fe; color: #6d28d9; }
+    .st-nego { background: #ffedd5; color: #c2410c; }
+    .st-closed { background: #dcfce7; color: #166534; }
+    .st-dropped { background: #f1f5f9; color: #64748b; }
+
+    .lead-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12px;
+    }
+    .meta-pill {
+      background: #f8fafc; border: 1px solid var(--border);
+      padding: 3px 8px; border-radius: 8px; color: #334155;
+    }
+    .meta-pill.time-pill { background: var(--blue-bg); border-color: #bfdbfe; color: #1d4ed8; font-weight: 600; }
+    .meta-pill.due-now { background: var(--red-bg); border-color: #fecaca; color: var(--red); font-weight: 700; }
+    .meta-pill.red-pill { background: var(--red-bg); border-color: #fecaca; color: var(--red); font-weight: 600; }
+
+    .lead-notes {
+      margin-top: 8px; font-size: 13px; color: #334155;
+      background: #f8fafc; padding: 8px 10px; border-radius: 8px;
+      white-space: pre-wrap; line-height: 1.4;
+    }
+    .lead-actions {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .act-btn {
+      flex: 1; min-width: 72px; padding: 8px 6px; border-radius: 9px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-size: 12px; font-weight: 600; text-align: center; text-decoration: none;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .act-btn.call { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .act-btn.wa { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+    .act-btn.remind { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+    .act-btn.edit { background: #f8fafc; }
+
+    .empty-state {
+      text-align: center; padding: 48px 16px; color: var(--muted);
+    }
+    .empty-state strong { display: block; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+
+    /* BOTTOM BAR */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(255,255,255,0.96); border-top: 1px solid var(--border);
+      padding: 10px 12px; display: flex; justify-content: center; gap: 10px;
+    }
+    .bottom-btn {
+      flex: 1; max-width: 200px; padding: 12px 14px; border-radius: 12px;
+      border: none; font-size: 14px; font-weight: 700; cursor: pointer; color: #fff;
+    }
+    .btn-missed { background: #1e293b; }
+    .btn-add { background: var(--navy); }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.58);
+      z-index: 50; display: flex; align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal {
+      background: #fff; width: 100%; max-width: 540px; max-height: 92vh;
+      overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px;
+    }
+    @media (min-width: 640px) {
+      .modal { border-radius: 18px; }
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; }
+    .close-btn {
+      background: #f1f5f9; border: none; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 18px; cursor: pointer;
+    }
+
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 11px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 14px; font-family: inherit; background: #fff;
+    }
+    .form-group textarea { min-height: 76px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .ai-filled {
+      background: var(--yellow-bg) !important;
+      border-color: var(--yellow-border) !important;
+    }
+    .ai-banner {
+      background: var(--yellow-bg); border: 1.5px solid var(--yellow-border);
+      border-radius: 10px; padding: 9px 10px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; color: #854d0e; font-weight: 600;
+    }
+    .ai-banner button {
+      background: #fff; border: 1px solid #ca8a04; color: #854d0e;
+      border-radius: 7px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* AUDIO BOX */
+    .audio-box {
+      background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 12px;
+      padding: 11px; margin-bottom: 12px;
+    }
+    .audio-btn {
+      width: 100%; padding: 10px; border-radius: 9px; border: none;
+      background: #4f46e5; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .audio-status {
+      margin-top: 8px; font-size: 12px; padding: 8px 10px; border-radius: 8px;
+      line-height: 1.4; word-break: break-word;
+    }
+    .audio-status.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .audio-status.ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .audio-status.err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    details.heard-box {
+      margin-top: 8px; background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 12px;
+    }
+    details.heard-box summary { cursor: pointer; font-weight: 700; color: #334155; }
+    details.heard-box p { margin: 6px 0 0; color: #475569; white-space: pre-wrap; }
+
+    /* QUICK TIME CHIPS */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: #f8fafc; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer;
+    }
+    .chip:active, .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .dup-warn {
+      background: #fff7ed; border: 1px solid #fdba74; color: #9a3412;
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .dup-warn button {
+      background: #ea580c; color: #fff; border: none; border-radius: 6px;
+      padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .modal-footer { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-primary {
+      flex: 1; padding: 12px; border: none; border-radius: 10px;
+      background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .btn-danger {
+      padding: 12px 14px; border: 1px solid #fecaca; border-radius: 10px;
+      background: var(--red-bg); color: var(--red); font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-secondary {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      background: #f8fafc; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+      z-index: 60; background: #0f172a; color: #fff; border-radius: 12px;
+      padding: 10px 14px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      display: flex; align-items: center; gap: 10px; max-width: 92vw;
+    }
+    #toast a.toast-cal {
+      background: #f59e0b; color: #0f172a; text-decoration: none;
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      white-space: nowrap;
+    }
+  </style>
 </head>
 <body>
 
-<!-- Icons -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18.5 18.5 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1.9.3 1.8.6 2.6a1.5 1.5 0 0 1-.3 1.6L8 9.8a15 15 0 0 0 6.2 6.2l1.3-1.3a1.5 1.5 0 0 1 1.6-.3c.8.3 1.7.5 2.6.6a1.5 1.5 0 0 1 1.3 1.5z"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.8 8.8 0 1 1 8 19.6z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4l1.7-2M20 20v-5h-5"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.7M12 18.5v2.7M21.2 12h-2.7M5.5 12H2.8M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9M18.5 18.5l-1.9-1.9M7.4 7.4 5.5 5.5"/><circle cx="12" cy="12" r="6.5"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
-  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></symbol>
-  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12zM17 9l-5 6M12 9l5 6"/></symbol>
-  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.200 2 8 6"/></symbol>
-</svg>
+<!-- PIN LOCK SCREEN -->
+<section id="pinScreen">
+  <div class="pin-logo">🏠</div>
+  <h1 class="pin-title">Real Estate CRM</h1>
+  <p class="pin-sub">Enter your team PIN</p>
 
-<!-- Splash: hidden once styles are ready -->
-<div id="splash">
-  <div style="font-size:22px;font-weight:700">Real Estate CRM</div>
-  <div id="splashMsg"><span class="spin"></span></div>
-</div>
-
-<!-- PIN lock -->
-<main id="lock" hidden class="fixed inset-0 z-30 flex flex-col items-center justify-center gap-7 overflow-y-auto bg-brand px-6 py-8 text-white">
-  <div class="flex flex-col items-center gap-3 text-center">
-    <svg viewBox="0 0 120 84" class="h-20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M8 78h104M20 78V40M100 78V40M10 46 60 8l50 38M50 78V54h20v24M30 52h10v10H30zM80 52h10v10H80z"/>
-    </svg>
-    <h1 class="text-2xl font-bold">Real Estate CRM</h1>
-    <p class="text-white/85">Enter your team PIN</p>
+  <div id="urlSetupBox" class="url-setup-box hidden">
+    <strong>One-time Setup:</strong> Paste your Google Apps Script Web App URL below:
+    <input id="setupUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+    <button type="button" onclick="saveSetupUrl()">Save URL</button>
   </div>
-  <div class="flex flex-col items-center gap-3">
-    <div id="pinDots" class="flex gap-5" role="img" aria-label="0 of 4 digits entered"></div>
-    <div id="pinMsg" class="flex min-h-7 items-center gap-2 text-center text-base font-semibold" role="status" aria-live="assertive"></div>
-  </div>
-  <div id="keypad" class="grid grid-cols-3 gap-x-7 gap-y-4"></div>
-</main>
 
-<!-- App -->
-<div id="app" hidden>
-  <header class="sticky top-0 z-20 bg-page" style="padding-top:env(safe-area-inset-top)">
-    <div class="bg-brand text-white">
-      <div class="mx-auto flex max-w-5xl items-center justify-between py-1.5 pr-2 pl-4">
-        <div class="min-w-0">
-          <h1 class="truncate text-lg leading-6 font-bold">Real Estate CRM</h1>
-          <p id="syncText" class="truncate text-[13px] text-white/85"></p>
-        </div>
-        <div class="flex">
-          <button id="btnRefresh" class="icon-btn" aria-label="Refresh leads"><svg class="ico"><use href="#i-refresh"/></svg></button>
-          <button id="btnSettings" class="icon-btn" aria-label="Settings"><svg class="ico"><use href="#i-gear"/></svg></button>
-        </div>
-      </div>
+  <div class="pin-dots" id="pinDots">
+    <div class="pin-dot"></div><div class="pin-dot"></div>
+    <div class="pin-dot"></div><div class="pin-dot"></div>
+  </div>
+  <div class="pin-err" id="pinError"></div>
+
+  <div class="keypad">
+    <button class="key-btn" onclick="pressPin('1')">1</button>
+    <button class="key-btn" onclick="pressPin('2')">2</button>
+    <button class="key-btn" onclick="pressPin('3')">3</button>
+    <button class="key-btn" onclick="pressPin('4')">4</button>
+    <button class="key-btn" onclick="pressPin('5')">5</button>
+    <button class="key-btn" onclick="pressPin('6')">6</button>
+    <button class="key-btn" onclick="pressPin('7')">7</button>
+    <button class="key-btn" onclick="pressPin('8')">8</button>
+    <button class="key-btn" onclick="pressPin('9')">9</button>
+    <button class="key-btn empty"></button>
+    <button class="key-btn" onclick="pressPin('0')">0</button>
+    <button class="key-btn" onclick="backPin()">⌫</button>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+<section id="appScreen" class="hidden">
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Real Estate CRM</h1>
+      <small id="lastUpdated">Ready</small>
     </div>
-    <div class="mx-auto max-w-5xl px-3 pt-3 pb-2">
-      <div role="tablist" aria-label="Follow-ups" class="grid grid-cols-3 gap-2">
-        <button class="tab" role="tab" data-tab="overdue" style="--c:#c0261c;--t:#fdeceb"><b id="nOverdue" class="text-red-700">0</b>Overdue</button>
-        <button class="tab" role="tab" data-tab="today" style="--c:#b86a00;--t:#fff4df"><b id="nToday" class="text-amber-700">0</b>Today</button>
-        <button class="tab" role="tab" data-tab="all" style="--c:#15803d;--t:#e7f6ec"><b id="nAll" class="text-green-700">0</b>All Leads</button>
-      </div>
-      <div id="allTools" hidden class="pt-2">
-        <div class="relative">
-          <svg class="ico pointer-events-none absolute top-3.5 left-3.5 text-sub"><use href="#i-search"/></svg>
-          <input id="search" type="search" class="field" style="padding-left:2.75rem" placeholder="Name, phone, property or notes" aria-label="Search leads" autocomplete="off" enterkeyhint="search">
-        </div>
-        <div id="filters" class="no-bar -mx-3 mt-2 flex gap-2 overflow-x-auto px-3 pb-0.5"></div>
-      </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" title="Refresh" onclick="loadLeads(true)">↻</button>
+      <button class="icon-btn" title="Settings" onclick="openSettings()">⚙️</button>
     </div>
   </header>
 
-  <main class="mx-auto max-w-5xl px-3 pt-1" style="padding-bottom:calc(6.500rem + env(safe-area-inset-bottom))">
-    <div id="banner" hidden class="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950" role="status"></div>
-    <button id="staffNudge" hidden class="mb-3 flex w-full items-center justify-between gap-3 rounded-xl bg-brand-tint px-4 py-3 text-left text-sm font-medium text-brand-dark">
-      <span>Add your Staff Name so new leads are saved under you.</span><b class="shrink-0 underline">Add name</b>
-    </button>
-    <div id="list" class="grid items-start gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
-    <button id="btnMore" hidden class="btn btn-line mx-auto mt-4">Show more</button>
+  <main class="container">
+    <div class="tabs">
+      <div class="tab-card overdue active" id="tabOverdue" onclick="setTab('overdue')">
+        <div class="count" id="cntOverdue">0</div>
+        <div class="label">Overdue</div>
+      </div>
+      <div class="tab-card today" id="tabToday" onclick="setTab('today')">
+        <div class="count" id="cntToday">0</div>
+        <div class="label">Today</div>
+      </div>
+      <div class="tab-card all" id="tabAll" onclick="setTab('all')">
+        <div class="count" id="cntAll">0</div>
+        <div class="label">All Leads</div>
+      </div>
+    </div>
+
+    <div id="staffBanner" class="staff-banner hidden">
+      <span>Add your Staff Name so new leads are saved under you.</span>
+      <button onclick="openSettings()">Add name</button>
+    </div>
+
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Search name, phone, property..." oninput="renderLeads()" />
+      <select id="statusFilter" onchange="renderLeads()">
+        <option value="">All Status</option>
+        <option value="New Inquiry">New Inquiry</option>
+        <option value="Follow-up">Follow-up</option>
+        <option value="Site Visit">Site Visit</option>
+        <option value="Negotiation">Negotiation</option>
+        <option value="Closed">Closed</option>
+        <option value="Dropped">Dropped</option>
+      </select>
+    </div>
+
+    <div id="leadsList"></div>
   </main>
 
-  <nav class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white" aria-label="Add leads" style="padding-bottom:env(safe-area-inset-bottom)">
-    <div class="mx-auto grid max-w-lg grid-cols-2 gap-3 px-3 py-2.5">
-      <button id="btnMissed" class="btn bg-ink text-white whitespace-nowrap" style="padding-inline:.5rem;min-height:3.250rem"><svg class="ico"><use href="#i-plus"/></svg>Missed Call</button>
-      <button id="btnAdd" class="btn btn-main" style="min-height:3.250rem"><svg class="ico"><use href="#i-plus"/></svg>Add Lead</button>
-    </div>
-  </nav>
-</div>
+  <div class="bottom-bar">
+    <button class="bottom-btn btn-missed" onclick="openLeadModal(null, true)">+ Missed Call</button>
+    <button class="bottom-btn btn-add" onclick="openLeadModal(null, false)">+ Add Lead</button>
+  </div>
+</section>
 
-<!-- Missed call -->
-<div id="sheetMissed" class="sheet" role="dialog" aria-modal="true" aria-labelledby="missedTitle" hidden>
-  <div class="back" data-close></div>
-  <div class="panel">
-    <div class="sheet-head"><h2 id="missedTitle">Missed Call</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
-    <form id="missedForm" class="sheet-body" novalidate>
-      <label class="lbl" for="mPhone">Phone number</label>
-      <input id="mPhone" class="field" style="font-size:1.375rem;font-weight:600" type="tel" inputmode="tel" autocomplete="off" placeholder="98765 43210">
-      <p id="mPhoneErr" class="err" hidden></p>
-      <div id="mDup"></div>
-      <label class="lbl mt-4" for="mName">Name <span class="font-normal text-sub">(optional)</span></label>
-      <input id="mName" class="field" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done">
-      <button id="mSave" class="btn btn-main mt-5 w-full" type="submit">Save Missed Call</button>
-      <p class="mt-3 text-center text-sm text-sub">Goes into Today's follow-ups as Missed - Retry.</p>
+<!-- ADD / EDIT LEAD MODAL -->
+<div id="leadModalWrap" class="modal-backdrop hidden" onclick="if(event.target===this) closeLeadModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="leadModalTitle">Add Lead</h2>
+      <button class="close-btn" onclick="closeLeadModal()">✕</button>
+    </div>
+
+    <!-- AI AUDIO UPLOAD -->
+    <div class="audio-box">
+      <input type="file" id="audioFileInput" class="hidden"
+        accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.mp4,.opus,.webm,.flac"
+        onchange="handleAudioUpload(event)" />
+      <button type="button" class="audio-btn" onclick="triggerAudioPick()">
+        🎙️ Upload Call Audio (AI Auto-Fill)
+      </button>
+      <div id="audioStatus" class="audio-status hidden"></div>
+      <details id="aiHeardBox" class="heard-box hidden">
+        <summary>What AI Heard (tap to verify)</summary>
+        <p id="aiHeardText"></p>
+      </details>
+    </div>
+
+    <div id="aiReviewBanner" class="ai-banner hidden">
+      <span>AI filled the highlighted fields — check &amp; edit before saving</span>
+      <button type="button" onclick="undoAiFill()">Undo AI Fill</button>
+    </div>
+
+    <form id="leadForm" onsubmit="saveLead(event)">
+      <input type="hidden" id="fId" />
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Name *</label>
+          <input id="fName" type="text" placeholder="Customer name" required />
+        </div>
+        <div class="form-group">
+          <label>Phone *</label>
+          <input id="fPhone" type="tel" placeholder="10-digit number" required oninput="checkDuplicatePhone()" />
+        </div>
+      </div>
+      <div id="dupWarn" class="dup-warn hidden"></div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Property / Area</label>
+          <input id="fProperty" type="text" placeholder="e.g. 2BHK Vengamedu" />
+        </div>
+        <div class="form-group">
+          <label>Budget</label>
+          <input id="fBudget" type="text" placeholder="e.g. 45 to 50 Lakhs" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Status</label>
+          <select id="fStatus">
+            <option value="New Inquiry">New Inquiry</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Site Visit">Site Visit</option>
+            <option value="Negotiation">Negotiation</option>
+            <option value="Closed">Closed</option>
+            <option value="Dropped">Dropped</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Staff</label>
+          <input id="fStaff" type="text" placeholder="Staff name" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Follow-up Date</label>
+          <input id="fDate" type="date" />
+        </div>
+        <div class="form-group">
+          <label>Follow-up Time</label>
+          <input id="fTime" type="time" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="chip-row">
+          <button type="button" class="chip" onclick="setQuickTime('10:00')">10:00 AM</button>
+          <button type="button" class="chip" onclick="setQuickTime('12:00')">12:00 PM</button>
+          <button type="button" class="chip" onclick="setQuickTime('15:00')">3:00 PM</button>
+          <button type="button" class="chip" onclick="setQuickTime('17:00')">5:00 PM</button>
+          <button type="button" class="chip" onclick="setQuickTime('19:00')">7:00 PM</button>
+          <button type="button" class="chip" onclick="setPlus30Time()">+30 min</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="fNotes" placeholder="Call details, site visit requirement..."></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="deleteBtn" class="btn-danger hidden" onclick="deleteCurrentLead()">Delete</button>
+        <button type="submit" id="saveLeadBtn" class="btn-primary">Save Lead</button>
+      </div>
     </form>
-    <div id="missedDone" class="sheet-body" hidden>
-      <div class="flex items-center gap-3 rounded-xl bg-green-50 px-4 py-3 text-green-900">
-        <svg class="ico"><use href="#i-check"/></svg><p id="mDoneText" class="font-semibold"></p>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settingsModalWrap" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettings()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Settings</h2>
+      <button class="close-btn" onclick="closeSettings()">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label>Your Staff Name</label>
+      <input id="sStaff" type="text" placeholder="e.g. Karna" />
+    </div>
+
+    <div class="form-group">
+      <label>Business Name (WhatsApp Signature)</label>
+      <input id="sCompany" type="text" placeholder="Seyon Illam" />
+    </div>
+
+    <div class="form-group">
+      <label>WhatsApp Message Language</label>
+      <select id="sWaLang">
+        <option value="tanglish">Tanglish</option>
+        <option value="tamil">Tamil</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Gemini API Key (for Call Audio AI)</label>
+      <div style="display:flex; gap:8px;">
+        <input id="sGeminiKey" type="password" placeholder="AIza..." style="flex:1;" />
+        <button type="button" class="btn-secondary" onclick="testGeminiKey()">Test Key</button>
       </div>
-      <a id="mWa" class="btn btn-wa mt-4 w-full" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Send WhatsApp message</a>
-      <button class="btn btn-line mt-3 w-full" data-close>Done</button>
+      <div id="keyTestStatus" class="audio-status hidden"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Google Apps Script Web App URL</label>
+      <input id="sApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-danger" onclick="lockApp()">Lock App</button>
+      <button type="button" class="btn-primary" onclick="saveSettings()">Save Settings</button>
     </div>
   </div>
 </div>
 
-<!-- Add / edit lead -->
-<div id="sheetLead" class="sheet" role="dialog" aria-modal="true" aria-labelledby="leadTitle" hidden>
-  <div class="back" data-close></div>
-  <form id="leadForm" class="panel" novalidate>
-    <div class="sheet-head"><h2 id="leadTitle" class="truncate">Add Lead</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
-    <div id="aiBanner" hidden class="flex items-center justify-between gap-3 border-y border-yellow-400 bg-yellow-50 py-2 pr-3 pl-5" role="status">
-      <p class="text-sm font-semibold text-yellow-950">AI filled the highlighted fields — check &amp; edit before saving</p>
-      <button type="button" id="btnUndoAi" class="flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-yellow-600 bg-white px-3 text-sm font-bold whitespace-nowrap text-yellow-950 active:bg-yellow-100"><svg class="ico" style="width:1.1rem;height:1.1rem"><use href="#i-undo"/></svg>Undo AI Fill</button>
-    </div>
-    <div class="sheet-body" id="leadBody">
-      <div class="mb-5">
-        <button type="button" id="btnAudio" class="btn w-full border border-[#cdbdf0] bg-[#f3eefd] text-[#4c2a94]"><svg class="ico"><use href="#i-wave"/></svg><span id="audioLabel">Upload Call Audio (AI Auto-Fill)</span></button>
-        <input id="audioFile" type="file" hidden accept="audio/*,.mp3,.m4a,.wav,.amr,.ogg,.aac">
-        <p id="audioNote" class="mt-1.5 text-center text-[13px] text-sub">The recording is sent to Google Gemini using your own API key.</p>
-        <p id="audioErr" hidden class="mt-2 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-900" role="alert"></p>
-        <details id="heard" hidden class="mt-2 rounded-xl border border-line bg-white">
-          <summary class="flex min-h-11 cursor-pointer items-center justify-between px-4 text-sm font-bold">What AI Heard<svg class="ico chev"><use href="#i-down"/></svg></summary>
-          <div id="heardBody" class="border-t border-line px-4 py-3 text-sm"></div>
-        </details>
-      </div>
-
-      <div id="blockWho" class="space-y-4 pb-5">
-        <div>
-          <label class="lbl" for="fPhone">Phone</label>
-          <input id="fPhone" class="field" type="tel" inputmode="tel" autocomplete="off" placeholder="98765 43210">
-          <p id="fPhoneErr" class="err" hidden></p>
-          <div id="fDup"></div>
-        </div>
-        <div><label class="lbl" for="fName">Name</label><input id="fName" class="field" type="text" autocomplete="off" autocapitalize="words"></div>
-        <div><label class="lbl" for="fProperty">Property</label><input id="fProperty" class="field" type="text" autocomplete="off" placeholder="2 BHK, Avinashi Road" list="propList"><datalist id="propList"></datalist></div>
-        <div class="grid grid-cols-2 gap-3">
-          <div><label class="lbl" for="fBudget">Budget</label><input id="fBudget" class="field" type="text" autocomplete="off" placeholder="45 Lakhs"></div>
-          <div><label class="lbl" for="fStaff">Staff</label><input id="fStaff" class="field" type="text" autocomplete="off" autocapitalize="words"></div>
-        </div>
-      </div>
-
-      <div id="blockNext" class="space-y-4 pb-5">
-        <fieldset>
-          <legend class="lbl">Status</legend>
-          <div id="statusGrid" class="grid grid-cols-2 gap-2 rounded-xl"></div>
-        </fieldset>
-        <div>
-          <label class="lbl" for="fDate">Next Follow-up Date <span id="dateOpt" class="font-normal text-sub" hidden>(not needed for Dropped)</span></label>
-          <div id="quickDates" class="mb-2 flex flex-wrap gap-2"></div>
-          <input id="fDate" class="field" type="date">
-          <p id="fDateErr" class="err" hidden></p>
-          <p id="fDateHint" class="mt-1.5 text-sm text-sub"></p>
-        </div>
-        <div>
-          <div class="mb-1.5 flex items-center justify-between gap-2">
-            <label class="text-sm font-semibold" for="fNotes">Notes</label>
-            <div class="flex rounded-full bg-white p-0.5 text-sm font-semibold" role="group" aria-label="Voice typing language">
-              <button type="button" class="min-h-9 rounded-full px-3.5" data-lang="ta-IN">தமிழ்</button>
-              <button type="button" class="min-h-9 rounded-full px-3.5" data-lang="en-IN">English</button>
-            </div>
-          </div>
-          <textarea id="fNotes" class="field" rows="4" placeholder="What did the customer say?"></textarea>
-          <button type="button" id="btnMic" class="btn btn-soft mt-2 w-full"></button>
-        </div>
-      </div>
-      <button type="button" id="btnDelete" class="btn w-full border border-red-300 bg-white text-red-700"><svg class="ico"><use href="#i-trash"/></svg>Delete lead</button>
-    </div>
-    <div class="sheet-foot"><button id="leadSave" type="submit" class="btn btn-main w-full">Save Lead</button></div>
-  </form>
-</div>
-
-<!-- WhatsApp templates -->
-<div id="sheetWa" class="sheet" role="dialog" aria-modal="true" aria-labelledby="waTitle" hidden>
-  <div class="back" data-close></div>
-  <div class="panel">
-    <div class="sheet-head"><h2 id="waTitle" class="truncate">WhatsApp</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
-    <div class="sheet-body">
-      <div class="mb-3 flex items-center justify-between gap-3">
-        <p class="text-sm text-sub">Tap a message to open it in WhatsApp.</p>
-        <div class="flex shrink-0 rounded-full bg-white p-0.5 text-sm font-semibold" role="group" aria-label="Message language">
-          <button class="min-h-9 rounded-full px-3" data-walang="tanglish">Tanglish</button>
-          <button class="min-h-9 rounded-full px-3" data-walang="tamil">தமிழ்</button>
-        </div>
-      </div>
-      <div id="waList" class="space-y-3"></div>
-    </div>
-  </div>
-</div>
-
-<!-- Settings -->
-<div id="sheetSettings" class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
-  <div class="back" data-close></div>
-  <form id="settingsForm" class="panel" novalidate autocomplete="off">
-    <div class="sheet-head"><h2 id="setTitle">Settings</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
-    <div class="sheet-body space-y-5">
-      <div><label class="lbl" for="sStaff">Staff Name</label><input id="sStaff" class="field" type="text" autocapitalize="words" autocomplete="off"><p class="mt-1.5 text-sm text-sub">Fills the Staff field on new leads and signs your WhatsApp messages.</p></div>
-      <div><label class="lbl" for="sBiz">Business name in WhatsApp messages</label><input id="sBiz" class="field" type="text" autocomplete="off"></div>
-      <div>
-        <label class="lbl" for="sKey">Gemini API Key <span class="font-normal text-sub">(optional)</span></label>
-        <div class="flex gap-2"><input id="sKey" class="field" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="sShow" class="btn btn-line">Show</button></div>
-        <p class="mt-1.5 text-sm text-sub">For call audio auto-fill. Stays on this phone only. <a class="font-semibold text-brand underline" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key</a></p>
-      </div>
-      <button type="submit" class="btn btn-main w-full">Save Settings</button>
-      <button type="button" id="btnLogout" class="btn btn-line w-full"><svg class="ico"><use href="#i-lock"/></svg>Logout / Lock App</button>
-    </div>
-  </form>
-</div>
-
-<!-- Confirm -->
-<div id="sheetConfirm" class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cTitle" aria-describedby="cText" hidden>
-  <div class="back" data-close></div>
-  <div class="panel" style="padding-bottom:env(safe-area-inset-bottom)">
-    <div class="p-5">
-      <h2 id="cTitle" class="text-xl font-bold"></h2>
-      <p id="cText" class="mt-2 text-sub"></p>
-      <div class="mt-5 grid grid-cols-2 gap-3"><button id="cNo" class="btn btn-line" data-close></button><button id="cYes" class="btn"></button></div>
-    </div>
-  </div>
-</div>
-
-<div id="toasts" class="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center gap-2 px-4" style="padding-top:calc(.75rem + env(safe-area-inset-top))" role="status" aria-live="polite"></div>
+<!-- TOAST -->
+<div id="toast" class="hidden"></div>
 
 <script>
-"use strict";
+  // =========================================================================
+  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW (between the quotes)
+  // Example: "https://script.google.com/macros/s/AKfycb.../exec"
+  // =========================================================================
+  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz2zlXYbetlzxXnLCfUb2RuqGv5vwIRkcefkJ-SpmUd83jbYjMsFPK6n0SsoriC-Gc4/exec";
 
-/* ============ Configuration ============ */
-const API_URL = "https://script.google.com/macros/s/AKfycbz2zlXYbetlzxXnLCfUb2RuqGv5vwIRkcefkJ-SpmUd83jbYjMsFPK6n0SsoriC-Gc4/exec";
-const DEFAULT_BUSINESS = "Seyon Illam";
-// Tried in order. Google limits 2.5 Flash to keys that used it before, so newer models follow.
-const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-3.8-flash", "gemini-3.6-flash"];
-const MAX_AUDIO_BYTES = 14 * 1024 * 1024; // Gemini inline requests max out at 20 MB after base64
-const PAGE_SIZE = 60;
-
-// Names must match the Google Sheet dropdown exactly
-const STATUSES = [
-  { name: "Missed - Retry",    dot: "#d6336c", bg: "#fde6ee", fg: "#97174a", rank: 2 },
-  { name: "New Inquiry",       dot: "#1c7ed6", bg: "#e0effb", fg: "#0f4f8a", rank: 3 },
-  { name: "Warm - Discussion", dot: "#e8930c", bg: "#fdf0d5", fg: "#7a4a00", rank: 4 },
-  { name: "Visit Scheduled",   dot: "#7c4fd0", bg: "#eee7fb", fg: "#4c2a94", rank: 1 },
-  { name: "Hot - Post Visit",  dot: "#d9480f", bg: "#d9480f", fg: "#ffffff", rank: 0 },
-  { name: "Dropped",           dot: "#7b8a94", bg: "#e2e8eb", fg: "#45545e", rank: 5 }
-];
-const DROPPED = "Dropped", MISSED = "Missed - Retry", VISIT = "Visit Scheduled";
-
-/* ============ Small helpers ============ */
-const $ = id => document.getElementById(id);
-const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-
-const store = {
-  get(k) { try { return localStorage.getItem("recrm_" + k) || ""; } catch { return ""; } },
-  set(k, v) { try { v ? localStorage.setItem("recrm_" + k, v) : localStorage.removeItem("recrm_" + k); return true; } catch { return false; } }
-};
-
-/* Dates are always IST calendar days written as YYYY-MM-DD */
-const IST = 5.5 * 3600e3, DAY = 86400e3;
-const istDay = ms => new Date(ms + IST).toISOString().slice(0, 10);
-const today = () => istDay(Date.now());
-const toUtc = ymd => Date.parse(ymd + "T00:00:00Z");
-const addDays = (ymd, n) => new Date(toUtc(ymd) + n * DAY).toISOString().slice(0, 10);
-const dayDiff = (a, b) => Math.round((toUtc(a) - toUtc(b)) / DAY);
-const isYmd = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(toUtc(s)) && new Date(toUtc(s)).toISOString().slice(0, 10) === s;
-
-function normDate(v) {
-  const s = String(v ?? "").trim();
-  if (!s) return "";
-  if (isYmd(s)) return s;
-  const m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/); // DD/MM/YYYY, the Indian order
-  if (m) {
-    let d = +m[1], mo = +m[2];
-    if (mo > 12) [d, mo] = [mo, d];
-    const y = `${m[3]}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-    return isYmd(y) ? y : "";
-  }
-  const t = Date.parse(s); // full timestamps that Sheets date cells turn into
-  return isNaN(t) ? "" : istDay(t);
-}
-function fmtDate(ymd) {
-  const o = { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" };
-  if (ymd.slice(0, 4) !== today().slice(0, 4)) o.year = "numeric";
-  return new Date(toUtc(ymd)).toLocaleDateString("en-IN", o);
-}
-
-/* Phone: Indian numbers become 10 digits; other countries keep their code */
-function phoneDigits(v) {
-  let d = String(v ?? "").replace(/\D/g, "").replace(/^00/, "");
-  if (d.length === 11 && d[0] === "0") d = d.slice(1);
-  if (d.length === 13 && d.startsWith("910")) d = d.slice(3);
-  if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
-  return d;
-}
-const phoneOk = v => { const d = phoneDigits(v); return d.length === 10 || (d.length > 10 && d.length <= 15); };
-const waNumber = v => { const d = phoneDigits(v); return d.length === 10 ? "91" + d : d; };
-const telHref = v => "tel:+" + waNumber(v);
-const phoneShow = v => { const d = phoneDigits(v); return d.length === 10 ? d.slice(0, 5) + " " + d.slice(5) : d.length > 10 ? "+" + d : String(v ?? ""); };
-const phoneSave = v => { const d = phoneDigits(v); return d.length === 10 ? d : "+" + d; };
-
-const statusOf = n => STATUSES.find(s => s.name === n);
-const plainStatus = s => String(s ?? "").toLowerCase().replace(/[^a-z]/g, "");
-const matchStatus = v => STATUSES.find(s => plainStatus(s.name) === plainStatus(v))?.name || "";
-
-/* ============ State ============ */
-let pin = store.get("pin");
-let leads = [];
-let tab = "overdue", filter = "", query = "", shown = PAGE_SIZE;
-let loadedOnce = false, lastSync = 0, lastDay = today();
-let writes = 0, pendingWrites = 0; // stop a slow refresh from undoing a newer save
-let tmpKey = 0;
-
-function normLead(raw) {
-  const m = {};
-  for (const k in raw) m[k.toLowerCase().replace(/[^a-z]/g, "")] = raw[k];
-  const pick = (...ks) => { for (const k of ks) if (m[k] != null && m[k] !== "") return String(m[k]).trim(); return ""; };
-  const id = raw.id ?? raw.ID ?? raw.Id ?? null;
-  return {
-    id, key: id === null || id === "" ? "tmp" + (++tmpKey) : String(id),
-    name: pick("name", "customername"), phone: pick("phone", "phonenumber", "mobile"),
-    property: pick("property"), budget: pick("budget"),
-    status: matchStatus(m.status) || pick("status"),
-    followUpDate: normDate(pick("followupdate", "nextfollowupdate", "followup")),
-    notes: pick("notes"), staff: pick("staff", "staffname")
+  const LS = {
+    API_URL: "seyon_crm_api_url",
+    STAFF: "seyon_crm_staff",
+    COMPANY: "seyon_crm_company",
+    WA_LANG: "seyon_crm_wa_lang",
+    GEMINI_KEY: "seyon_crm_gemini_key",
+    GEMINI_MODEL: "seyon_crm_gemini_model",
+    LEADS_CACHE: "seyon_crm_leads_cache"
   };
-}
-const isRealLead = l => l.name || l.phone || l.property || l.notes;
 
-/* ============ Backend ============ */
-class ApiError extends Error { constructor(msg, kind) { super(msg); this.kind = kind; } }
+  let currentPin = "";
+  let enteredPin = "";
+  let leads = [];
+  let activeTab = "overdue";
+  let editingLeadId = null;
+  let preAiSnapshot = null;
+  let toastTimer = null;
 
-async function call(url, opts, ms) {
-  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
-  let text;
-  try {
-    const r = await fetch(url, { ...opts, signal: ac.signal, redirect: "follow", cache: "no-store" });
-    text = await r.text();
-  } catch {
-    throw new ApiError(navigator.onLine === false ? "You are offline. Check your internet." : "Couldn't reach the Google Sheet. Check your internet and try again.", "network");
-  } finally { clearTimeout(t); }
-  let data;
-  try { data = JSON.parse(text); } catch { throw new ApiError("The Google Sheet script gave an unexpected reply. Check its deployment.", "server"); }
-  if (!data || data.status === "error" || data.error) {
-    const msg = String(data?.message || data?.error || "The Google Sheet reported an error.");
-    throw new ApiError(msg, /\bpin\b/i.test(msg) ? "pin" : "server");
-  }
-  return data;
-}
-const apiGet = p => call(`${API_URL}?pin=${encodeURIComponent(p)}`, { method: "GET" }, 40000);
-
-async function apiPost(body) {
-  writes++; pendingWrites++;
-  try {
-    // text/plain avoids the CORS preflight that Apps Script cannot answer
-    return await call(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ pin, ...body }) }, 45000);
-  } catch (e) {
-    if (e.kind === "pin") lockApp("PIN has changed. Enter the new PIN.");
-    throw e;
-  } finally { writes++; pendingWrites--; }
-}
-
-function applyLeads(data) {
-  leads = (Array.isArray(data.leads) ? data.leads : []).map(normLead).filter(isRealLead);
-  lastSync = Date.now();
-  saveCache();
-}
-function saveCache() { store.set("cache", JSON.stringify({ at: lastSync, leads })); }
-
-let refreshing = null;
-function refresh(manual) {
-  if (refreshing) return refreshing;
-  refreshing = (async () => {
-    const usedPin = pin;
-    $("btnRefresh").innerHTML = '<span class="spin"></span>';
-    $("btnRefresh").disabled = true;
-    $("syncText").textContent = "Updating…";
-    try {
-      for (;;) {
-        const w = writes, data = await apiGet(usedPin);
-        if (pin !== usedPin) return false;
-        if (w !== writes || pendingWrites) { await new Promise(r => setTimeout(r, 400)); continue; }
-        applyLeads(data);
-        break;
-      }
-      setBanner("");
-      if (manual) toast("Leads updated");
-      return true;
-    } catch (e) {
-      if (pin !== usedPin) return false;
-      if (e.kind === "pin") { lockApp("PIN has changed. Enter the new PIN."); return false; }
-      setBanner(lastSync ? `${e.message} Showing the list saved at ${clock(lastSync)}.` : e.message);
-      return false;
-    } finally {
-      refreshing = null;
-      $("btnRefresh").innerHTML = ico("refresh");
-      $("btnRefresh").disabled = false;
-      if (pin) {
-        if (!loadedOnce && lastSync) { loadedOnce = true; pickFirstTab(); }
-        render();
-      }
+  function getApiUrl() {
+    const saved = (localStorage.getItem(LS.API_URL) || "").trim();
+    if (saved) return saved;
+    if (DEFAULT_API_URL && !DEFAULT_API_URL.includes("PASTE_YOUR_APPS_SCRIPT_URL")) {
+      return DEFAULT_API_URL.trim();
     }
-  })();
-  return refreshing;
-}
-const clock = ms => new Date(ms).toLocaleString("en-IN", { ...(istDay(ms) !== today() && { day: "numeric", month: "short" }), hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
-function setBanner(msg) { $("banner").textContent = msg; $("banner").hidden = !msg; }
-
-/* Adds a lead. If the reply is lost, checks the sheet before asking for a retry, so leads are not doubled. */
-async function addLead(lead) {
-  const before = new Set(leads.filter(l => phoneDigits(l.phone) === phoneDigits(lead.phone)).map(l => l.key));
-  try {
-    const res = await apiPost({ action: "add", lead });
-    const id = res.id ?? res.lead?.id ?? null;
-    leads.push(normLead({ ...lead, id }));
-    saveCache(); render(); refresh();
-  } catch (e) {
-    if (e.kind !== "network") throw e;
-    let data;
-    try { data = await apiGet(pin); }
-    catch { throw new ApiError("No internet, so this may not be saved. Your entry is still here. Try again when you're back online.", "network"); }
-    applyLeads(data); render();
-    if (!leads.some(l => phoneDigits(l.phone) === phoneDigits(lead.phone) && !before.has(l.key)))
-      throw new ApiError("Not saved because the connection dropped. Tap Save again.", "network");
+    return "";
   }
-}
 
-/* ============ Toasts ============ */
-function toast(msg, bad) {
-  const t = document.createElement("div");
-  t.className = `pointer-events-auto flex max-w-md items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-semibold text-white shadow-lg ${bad ? "bg-red-700" : "bg-ink"}`;
-  t.innerHTML = ico(bad ? "close" : "check") + `<span>${esc(msg)}</span>`;
-  t.onclick = () => t.remove();
-  while ($("toasts").children.length) $("toasts").firstChild.remove();
-  $("toasts").append(t);
-  setTimeout(() => t.remove(), bad ? 6000 : 2600);
-}
-function busy(btn, on, label) {
-  if (on) { btn.dataset.html = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span>${esc(label)}`; }
-  else if (btn.dataset.html) { btn.innerHTML = btn.dataset.html; btn.disabled = false; delete btn.dataset.html; }
-}
+  // ---------- IST DATE & TIME HELPERS ----------
+  function getNowIST() {
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    return new Date(utc + 5.5 * 3600000);
+  }
+  function getTodayIST() {
+    const d = getNowIST();
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+  function getPlus30IST() {
+    const d = new Date(getNowIST().getTime() + 30 * 60000);
+    let mins = Math.ceil(d.getMinutes() / 5) * 5;
+    let hrs = d.getHours();
+    if (mins >= 60) { mins = 0; hrs = (hrs + 1) % 24; }
+    return String(hrs).padStart(2, "0") + ":" + String(mins).padStart(2, "0");
+  }
+  function getShortTodayLabel() {
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const d = getNowIST();
+    return d.getDate() + " " + months[d.getMonth()];
+  }
+  function formatDateShort(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || "";
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const [y, m, d] = dateStr.split("-").map(Number);
+    return d + " " + months[m - 1];
+  }
+  function formatTime12(timeStr) {
+    if (!timeStr || !/^\d{2}:\d{2}$/.test(timeStr)) return "";
+    let [h, m] = timeStr.split(":").map(Number);
+    const ampm = h >= 12 ? "PM" : "AM";
+    h = h % 12; if (h === 0) h = 12;
+    return h + ":" + String(m).padStart(2, "0") + " " + ampm;
+  }
+  function isTimePassedTodayIST(timeStr) {
+    if (!timeStr || !/^\d{2}:\d{2}$/.test(timeStr)) return false;
+    const now = getNowIST();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const [h, m] = timeStr.split(":").map(Number);
+    return (h * 60 + m) <= nowMin;
+  }
 
-/* ============ Sheets, with phone back-button support ============ */
-const stack = []; // { el, focus, canClose, onClose }
-let sentinel = false;
-function pushSentinel() { if (!sentinel) { history.pushState({ sheet: 1 }, ""); sentinel = true; } }
-function layer() {
-  const top = stack[stack.length - 1]?.el;
-  $("app").inert = !!top;
-  stack.forEach((s, i) => { s.el.inert = s.el !== top; s.el.style.zIndex = 40 + i; });
-  document.documentElement.style.overflow = top ? "hidden" : "";
-}
-function openSheet(id, opts = {}) {
-  const el = $(id);
-  if (stack.some(s => s.el === el)) return;
-  stack.push({ el, focus: document.activeElement, ...opts });
-  el.hidden = false;
-  layer(); pushSentinel();
-  el.querySelector(".sheet-body")?.scrollTo(0, 0);
-  if (opts.focusOn) $(opts.focusOn).focus();
-  else { const p = el.querySelector(".panel"); p.tabIndex = -1; p.style.outline = "none"; p.focus({ preventScroll: true }); }
-}
-function closeSheet(force) {
-  const s = stack[stack.length - 1];
-  if (!s) return;
-  if (!force && s.canClose && !s.canClose()) return;
-  stack.pop();
-  s.el.hidden = true;
-  layer();
-  if (s.focus?.isConnected) s.focus.focus({ preventScroll: true });
-  s.onClose?.();
-}
-function closeAll() { while (stack.length) closeSheet(true); }
-window.addEventListener("popstate", () => {
-  sentinel = false;
-  if (!stack.length) { history.back(); return; }
-  closeSheet();
-  if (stack.length) pushSentinel();
-});
-document.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && stack.length) closeSheet(); });
+  // ---------- [TIME:HH:mm] TAG STORAGE IN NOTES (ZERO BACKEND CHANGES) ----------
+  function extractTimeFromNotes(rawNotes) {
+    const text = String(rawNotes || "");
+    const match = text.match(/\[TIME:(\d{2}:\d{2})\]/);
+    const time = match ? match[1] : "";
+    const cleanNotes = text.replace(/\s*\[TIME:\d{2}:\d{2}\]\s*/g, " ").trim();
+    return { cleanNotes, time };
+  }
+  function attachTimeToNotes(cleanNotes, time) {
+    const stripped = String(cleanNotes || "").replace(/\s*\[TIME:\d{2}:\d{2}\]\s*/g, " ").trim();
+    if (time && /^\d{2}:\d{2}$/.test(time)) {
+      return stripped ? (stripped + "\n[TIME:" + time + "]") : ("[TIME:" + time + "]");
+    }
+    return stripped;
+  }
 
-function confirmBox({ title, text, yes, no = "Cancel", bad }) {
-  return new Promise(res => {
-    let ans = false;
-    $("cTitle").textContent = title; $("cText").textContent = text;
-    $("cNo").textContent = no; $("cYes").textContent = yes;
-    $("cYes").className = "btn " + (bad ? "btn-bad" : "btn-main");
-    $("cYes").onclick = () => { ans = true; closeSheet(); };
-    openSheet("sheetConfirm", { focusOn: "cNo", onClose: () => res(ans) });
-  });
-}
+  function sanitizeBudget(val) {
+    return String(val || "").trim().replace(/(\d+)\s*-\s*(\d+)/g, "$1 to $2");
+  }
+  function cleanPhoneDigits(p) {
+    return String(p || "").replace(/\D/g, "");
+  }
+  function escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
 
-/* ============ PIN lock ============ */
-let typed = "", checking = false;
-$("keypad").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "x"].map(k =>
-  k === "" ? "<span></span>" : `<button class="key" data-key="${k}" ${k === "x" ? 'aria-label="Delete digit" style="background:none"' : ""}>${k === "x" ? '<svg class="ico" style="width:1.750rem;height:1.750rem"><use href="#i-back"/></svg>' : k}</button>`).join("");
-function drawPin() {
-  $("pinDots").innerHTML = [0, 1, 2, 3].map(i => `<span class="size-4 rounded-full border-2 border-white ${i < typed.length ? "bg-white" : ""}"></span>`).join("");
-  $("pinDots").setAttribute("aria-label", `${typed.length} of 4 digits entered`);
-}
-async function pinKey(k) {
-  if (checking) return;
-  if (k === "x") typed = typed.slice(0, -1);
-  else if (typed.length < 4) typed += k;
-  $("pinMsg").textContent = "";
-  drawPin();
-  if (typed.length < 4) return;
-  checking = true;
-  $("pinMsg").innerHTML = '<span class="spin"></span>Checking…';
-  try {
-    const data = await apiGet(typed);
-    if (!Array.isArray(data.leads)) throw new ApiError("The Google Sheet script gave an unexpected reply. Check its deployment.", "server");
-    pin = typed;
-    store.set("pin", pin);
-    applyLeads(data);
-    loadedOnce = true; pickFirstTab();
-    $("pinMsg").textContent = "";
-    showApp();
-  } catch (e) {
-    $("pinMsg").textContent = e.kind === "pin" ? "Wrong PIN" : e.message;
-    $("pinDots").classList.remove("shake"); void $("pinDots").offsetWidth; $("pinDots").classList.add("shake");
-    navigator.vibrate?.(120);
-  } finally { typed = ""; checking = false; drawPin(); }
-}
-$("keypad").addEventListener("click", e => { const b = e.target.closest("[data-key]"); if (b) pinKey(b.dataset.key); });
-document.addEventListener("keydown", e => {
-  if ($("lock").hidden || e.ctrlKey || e.metaKey) return;
-  if (/^\d$/.test(e.key)) pinKey(e.key); else if (e.key === "Backspace") pinKey("x");
-});
-function lockApp(msg = "") {
-  pin = ""; store.set("pin", ""); store.set("cache", "");
-  leads = []; lastSync = 0; loadedOnce = false; typed = "";
-  tab = "overdue"; filter = query = ""; $("search").value = "";
-  closeAll(); setBanner(""); render();
-  $("app").hidden = true; $("lock").hidden = false;
-  drawPin(); $("pinMsg").textContent = msg;
-}
-function showApp() { $("lock").hidden = true; $("app").hidden = false; window.scrollTo(0, 0); render(); }
+  // ---------- GOOGLE CALENDAR 1-TAP REMINDER URL ----------
+  function buildCalendarUrl(lead) {
+    const dateStr = lead.followUpDate;
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return "";
+    const timeStr = (lead.followUpTime && /^\d{2}:\d{2}$/.test(lead.followUpTime)) ? lead.followUpTime : "10:00";
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const [hh, mm] = timeStr.split(":").map(Number);
+    const startDt = new Date(y, m - 1, d, hh, mm, 0);
+    const endDt = new Date(startDt.getTime() + 15 * 60000);
+    const fmt = dt =>
+      dt.getFullYear().toString() +
+      String(dt.getMonth() + 1).padStart(2, "0") +
+      String(dt.getDate()).padStart(2, "0") + "T" +
+      String(dt.getHours()).padStart(2, "0") +
+      String(dt.getMinutes()).padStart(2, "0") + "00";
 
-/* ============ Dashboard ============ */
-function groups() {
-  const t = today();
-  const live = leads.filter(l => l.status !== DROPPED && l.followUpDate);
-  const rank = l => statusOf(l.status)?.rank ?? 6;
-  return {
-    overdue: live.filter(l => l.followUpDate < t).sort((a, b) => a.followUpDate.localeCompare(b.followUpDate) || rank(a) - rank(b)),
-    today: live.filter(l => l.followUpDate === t).sort((a, b) => rank(a) - rank(b)),
-    all: leads.slice().reverse() // newest rows first
-  };
-}
-function pickFirstTab() { const g = groups(); tab = !g.overdue.length && g.today.length ? "today" : "overdue"; }
+    const title = "Follow-up: " + (lead.name || lead.phone || "Lead") + (lead.status ? " (" + lead.status + ")" : "");
+    const details = [
+      "Phone: " + (lead.phone || "-"),
+      "Property: " + (lead.property || "-"),
+      "Budget: " + (lead.budget || "-"),
+      "Status: " + (lead.status || "-"),
+      "Notes: " + (lead.cleanNotes || "-")
+    ].join("\n");
 
-function dueLine(l) {
-  if (!l.followUpDate) return l.status === DROPPED ? "" : `<span class="font-semibold text-red-700">No follow-up date</span>`;
-  const n = dayDiff(l.followUpDate, today()), d = fmtDate(l.followUpDate);
-  if (l.status === DROPPED) return `<span>${d}</span>`;
-  if (n < 0) return `<span class="font-semibold text-red-700">${d} (${-n} day${n < -1 ? "s" : ""} overdue)</span>`;
-  if (n === 0) return `<span class="font-semibold text-amber-800">Today</span>`;
-  return `<span>${n === 1 ? "Tomorrow" : d}</span>`;
-}
-function card(l) {
-  const s = statusOf(l.status) || { bg: "#e2e8eb", fg: "#45545e" };
-  const ok = phoneOk(l.phone), k = esc(l.key), due = dueLine(l);
-  const row = (i, html) => `<div class="flex min-w-0 items-center gap-2"><span class="text-sub">${ico(i).replace('class="ico"', 'class="ico" style="width:1.050rem;height:1.050rem"')}</span><span class="min-w-0 break-words">${html}</span></div>`;
-  return `<article class="rounded-2xl border border-line bg-white p-4">
-    <div class="flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        <h3 class="text-lg leading-6 font-bold break-words">${esc(l.name) || "No name"}</h3>
-        <p class="mt-0.5 text-base text-sub tabular-nums">${esc(phoneShow(l.phone)) || "No phone number"}</p>
-      </div>
-      <span class="badge" style="background:${s.bg};color:${s.fg}">${esc(l.status) || "No status"}</span>
-    </div>
-    <div class="mt-3 space-y-1.5 text-[15px]">
-      ${l.property || l.budget ? row("pin", [l.property && `<span>${esc(l.property)}</span>`, l.budget && `<b>${esc(l.budget)}</b>`].filter(Boolean).join(", ")) : ""}
-      ${due ? row("cal", due) : ""}
-      ${l.staff ? row("user", esc(l.staff)) : ""}
-    </div>
-    ${l.notes ? `<div class="mt-3 rounded-lg bg-page px-3 py-2"><p class="line-clamp-2 text-[15px] break-words whitespace-pre-line">${esc(l.notes)}</p></div>` : ""}
-    <div class="mt-3.5 grid grid-cols-[1fr_1.4fr_1.15fr] gap-2">
-      ${ok ? `<a class="act bg-brand text-white" href="${telHref(l.phone)}">${ico("phone")}Call</a>` : `<button class="act bg-brand text-white opacity-50" data-act="nophone">${ico("phone")}Call</button>`}
-      <button class="act bg-wa-tint text-wa" data-act="${ok ? "wa" : "nophone"}" data-k="${k}">${ico("chat")}WhatsApp</button>
-      <button class="act border border-line" data-act="edit" data-k="${k}">${ico("edit")}Update</button>
-    </div>
-  </article>`;
-}
-const skeleton = () => `<div class="animate-pulse rounded-2xl border border-line bg-white p-4"><div class="h-5 w-2/5 rounded bg-page"></div><div class="mt-2 h-4 w-1/3 rounded bg-page"></div><div class="mt-4 h-4 w-3/4 rounded bg-page"></div><div class="mt-4 h-11 rounded-xl bg-page"></div></div>`;
-const empty = (h, p, btn = "") => `<div class="col-span-full px-6 py-14 text-center"><p class="text-lg font-bold">${h}</p><p class="mt-1 text-sub">${p}</p>${btn}</div>`;
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(title) +
+      "&dates=" + fmt(startDt) + "/" + fmt(endDt) +
+      "&ctz=Asia/Kolkata" +
+      "&details=" + encodeURIComponent(details);
+  }
 
-function render() {
-  const g = groups();
-  $("nOverdue").textContent = g.overdue.length;
-  $("nToday").textContent = g.today.length;
-  $("nAll").textContent = g.all.length;
-  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
-  $("allTools").hidden = tab !== "all";
-  $("staffNudge").hidden = !!store.get("staff");
-  if (!refreshing) $("syncText").textContent = lastSync ? `Updated ${clock(lastSync)}` : "Not updated yet";
+  // ---------- WHATSAPP LINK ----------
+  function buildWhatsAppUrl(lead) {
+    let digits = cleanPhoneDigits(lead.phone);
+    if (digits.length === 10) digits = "91" + digits;
+    const company = (localStorage.getItem(LS.COMPANY) || "Seyon Illam").trim();
+    const lang = localStorage.getItem(LS.WA_LANG) || "tanglish";
+    const name = lead.name ? lead.name.trim() : "Sir/Madam";
+    const prop = lead.property ? ` (${lead.property})` : "";
 
-  let rows = g[tab];
-  if (tab === "all") {
-    const count = n => leads.filter(l => l.status === n).length;
-    const x = $("filters").scrollLeft;
-    $("filters").innerHTML = `<button class="chip" data-filter="" aria-pressed="${!filter}">All</button>` + STATUSES.map(s =>
-      `<button class="chip" data-filter="${s.name}" aria-pressed="${filter === s.name}"><span class="dot" style="background:${s.dot}"></span>${s.name} <span class="tabular-nums opacity-75">${count(s.name)}</span></button>`).join("");
-    $("filters").scrollLeft = x;
-    if (filter) rows = rows.filter(l => l.status === filter);
-    const q = query.trim().toLowerCase();
+    let msg = "";
+    if (lang === "tamil") {
+      msg = `வணக்கம் ${name}, ${company}-லிருந்து பேசுகிறோம். உங்களின் சொத்து விவரம்${prop} குறித்து தொடர்பு கொண்டோம். உங்களுக்கு வசதியான நேரத்தில் அழைக்கவும்.`;
+    } else {
+      msg = `Vanakkam ${name}, ${company}-la irunthu pesurom. Unga property requirement${prop} pathi follow up panna message panninom. Free-a irukkum pothu call/reply pannunga.`;
+    }
+    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(msg);
+  }
+
+  // ---------- PIN & LOGIN ----------
+  function initApp() {
+    if (!getApiUrl()) {
+      document.getElementById("urlSetupBox").classList.remove("hidden");
+    }
+    const savedPin = sessionStorage.getItem("seyon_session_pin");
+    if (savedPin && getApiUrl()) {
+      currentPin = savedPin;
+      showAppScreen();
+      loadLeads(false);
+    }
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("pinScreen").classList.contains("hidden")) {
+        if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+        if (/^[0-9]$/.test(e.key)) pressPin(e.key);
+        else if (e.key === "Backspace") backPin();
+      }
+    });
+  }
+
+  function saveSetupUrl() {
+    const v = document.getElementById("setupUrlInput").value.trim();
+    if (!v.startsWith("https://script.google.com/")) {
+      document.getElementById("pinError").textContent = "Please paste a valid https://script.google.com/... URL";
+      return;
+    }
+    localStorage.setItem(LS.API_URL, v);
+    document.getElementById("urlSetupBox").classList.add("hidden");
+    document.getElementById("pinError").textContent = "";
+    showToast("URL saved! Now enter your PIN.");
+  }
+
+  function renderPinDots() {
+    const dots = document.querySelectorAll("#pinDots .pin-dot");
+    dots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
+  }
+  function pressPin(digit) {
+    if (enteredPin.length >= 4) return;
+    enteredPin += digit;
+    renderPinDots();
+    if (enteredPin.length === 4) verifyPin(enteredPin);
+  }
+  function backPin() {
+    enteredPin = enteredPin.slice(0, -1);
+    renderPinDots();
+    document.getElementById("pinError").textContent = "";
+  }
+
+  async function verifyPin(pin) {
+    const url = getApiUrl();
+    if (!url) {
+      document.getElementById("pinError").textContent = "First paste your Apps Script URL above.";
+      enteredPin = ""; renderPinDots();
+      return;
+    }
+    document.getElementById("pinError").textContent = "Checking PIN...";
+    try {
+      const res = await fetch(url + "?pin=" + encodeURIComponent(pin), { redirect: "follow" });
+      const data = await res.json();
+      if (data.status === "success") {
+        currentPin = pin;
+        sessionStorage.setItem("seyon_session_pin", pin);
+        applyLoadedLeads(data.leads || []);
+        showAppScreen();
+      } else {
+        document.getElementById("pinError").textContent = data.message || "Wrong PIN. Try again.";
+        enteredPin = ""; renderPinDots();
+      }
+    } catch (err) {
+      document.getElementById("pinError").textContent = "Couldn't reach Google Sheet. Check internet & URL.";
+      enteredPin = ""; renderPinDots();
+    }
+  }
+
+  function showAppScreen() {
+    document.getElementById("pinScreen").classList.add("hidden");
+    document.getElementById("appScreen").classList.remove("hidden");
+    updateStaffBanner();
+  }
+
+  function lockApp() {
+    sessionStorage.removeItem("seyon_session_pin");
+    currentPin = ""; enteredPin = ""; renderPinDots();
+    closeSettings();
+    document.getElementById("appScreen").classList.add("hidden");
+    document.getElementById("pinScreen").classList.remove("hidden");
+    document.getElementById("pinError").textContent = "";
+  }
+
+  function updateStaffBanner() {
+    const staff = (localStorage.getItem(LS.STAFF) || "").trim();
+    document.getElementById("staffBanner").classList.toggle("hidden", !!staff);
+  }
+
+  // ---------- DATA SYNC ----------
+  function normalizeLeads(rawList) {
+    return (rawList || []).map(item => {
+      const parsed = extractTimeFromNotes(item.notes);
+      return {
+        ...item,
+        cleanNotes: parsed.cleanNotes,
+        followUpTime: item.followUpTime || parsed.time || ""
+      };
+    });
+  }
+
+  function applyLoadedLeads(rawList) {
+    leads = normalizeLeads(rawList);
+    localStorage.setItem(LS.LEADS_CACHE, JSON.stringify(rawList || []));
+    const now = getNowIST();
+    const t = formatTime12(String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0"));
+    document.getElementById("lastUpdated").textContent = "Updated " + t.toLowerCase();
+    renderLeads();
+  }
+
+  async function loadLeads(showMessage) {
+    const url = getApiUrl();
+    if (!url || !currentPin) return;
+    document.getElementById("lastUpdated").textContent = "Syncing...";
+    try {
+      const res = await fetch(url + "?pin=" + encodeURIComponent(currentPin), { redirect: "follow" });
+      const data = await res.json();
+      if (data.status === "success") {
+        applyLoadedLeads(data.leads || []);
+        if (showMessage) showToast("Synced with Google Sheet");
+      } else {
+        showToast(data.message || "Sync failed");
+      }
+    } catch (err) {
+      const cached = localStorage.getItem(LS.LEADS_CACHE);
+      if (cached) {
+        leads = normalizeLeads(JSON.parse(cached));
+        document.getElementById("lastUpdated").textContent = "Offline (cached)";
+        renderLeads();
+      }
+      showToast("Offline — showing last saved leads");
+    }
+  }
+
+  async function postApi(payload) {
+    const url = getApiUrl();
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ pin: currentPin, ...payload }),
+      redirect: "follow"
+    });
+    return await res.json();
+  }
+
+  // ---------- RENDER LEADS ----------
+  function setTab(tab) {
+    activeTab = tab;
+    document.getElementById("tabOverdue").classList.toggle("active", tab === "overdue");
+    document.getElementById("tabToday").classList.toggle("active", tab === "today");
+    document.getElementById("tabAll").classList.toggle("active", tab === "all");
+    renderLeads();
+  }
+
+  function statusClass(st) {
+    const s = (st || "").toLowerCase();
+    if (s.includes("new")) return "st-new";
+    if (s.includes("follow")) return "st-follow";
+    if (s.includes("visit")) return "st-visit";
+    if (s.includes("nego")) return "st-nego";
+    if (s.includes("closed")) return "st-closed";
+    return "st-dropped";
+  }
+
+  function renderLeads() {
+    const today = getTodayIST();
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const stFilter = document.getElementById("statusFilter").value;
+
+    const isActive = l => l.status !== "Dropped" && l.status !== "Closed";
+    const overdueList = leads.filter(l => isActive(l) && l.followUpDate && l.followUpDate < today);
+    const todayList = leads.filter(l => isActive(l) && l.followUpDate === today);
+
+    document.getElementById("cntOverdue").textContent = overdueList.length;
+    document.getElementById("cntToday").textContent = todayList.length;
+    document.getElementById("cntAll").textContent = leads.length;
+
+    let list = activeTab === "overdue" ? [...overdueList]
+             : activeTab === "today" ? [...todayList]
+             : [...leads];
+
     if (q) {
-      const d = /^[\d\s+\-()]+$/.test(q) ? q.replace(/\D/g, "").replace(/^0/, "") : "";
-      rows = rows.filter(l => `${l.name}\n${l.phone}\n${l.property}\n${l.notes}`.toLowerCase().includes(q) || (d && phoneDigits(l.phone).includes(d)));
+      list = list.filter(l =>
+        (l.name || "").toLowerCase().includes(q) ||
+        (l.phone || "").toLowerCase().includes(q) ||
+        (l.property || "").toLowerCase().includes(q) ||
+        (l.cleanNotes || "").toLowerCase().includes(q) ||
+        (l.staff || "").toLowerCase().includes(q)
+      );
+    }
+    if (stFilter) list = list.filter(l => l.status === stFilter);
+
+    if (activeTab === "today") {
+      list.sort((a, b) => {
+        const ta = a.followUpTime || "99:99";
+        const tb = b.followUpTime || "99:99";
+        return ta.localeCompare(tb);
+      });
+    } else if (activeTab === "overdue") {
+      list.sort((a, b) => (a.followUpDate || "").localeCompare(b.followUpDate || ""));
+    } else {
+      list.sort((a, b) => String(b.id || "").localeCompare(String(a.id || "")));
+    }
+
+    const wrap = document.getElementById("leadsList");
+    if (!list.length) {
+      const msg = activeTab === "overdue" ? ["Nothing overdue", "Every follow-up is on time."]
+                : activeTab === "today" ? ["No follow-ups today", "Add a lead or check All Leads."]
+                : ["No leads found", "Tap + Add Lead below to get started."];
+      wrap.innerHTML = `<div class="empty-state"><strong>${msg[0]}</strong>${msg[1]}</div>`;
+      return;
+    }
+
+    wrap.innerHTML = list.map(l => {
+      const noDate = isActive(l) && !l.followUpDate;
+      const dateLabel = l.followUpDate ? formatDateShort(l.followUpDate) : "";
+      const timeLabel = l.followUpTime ? formatTime12(l.followUpTime) : "";
+      const dueNow = isActive(l) && l.followUpDate === today && isTimePassedTodayIST(l.followUpTime);
+      const showCal = l.followUpDate && l.status !== "Dropped";
+      const calUrl = showCal ? buildCalendarUrl(l) : "";
+      const waUrl = buildWhatsAppUrl(l);
+
+      return `
+        <article class="lead-card ${noDate ? "no-date" : ""}">
+          <div class="lead-head">
+            <div>
+              <h3 class="lead-name">${escHtml(l.name || "Unnamed Lead")}</h3>
+              <div class="lead-phone">${escHtml(l.phone || "")} ${l.staff ? "• " + escHtml(l.staff) : ""}</div>
+            </div>
+            <span class="badge ${statusClass(l.status)}">${escHtml(l.status || "New Inquiry")}</span>
+          </div>
+
+          <div class="lead-meta">
+            ${l.property ? `<span class="meta-pill">📍 ${escHtml(l.property)}</span>` : ""}
+            ${l.budget ? `<span class="meta-pill">💰 ${escHtml(l.budget)}</span>` : ""}
+            ${dateLabel ? `
+              <span class="meta-pill ${dueNow ? "due-now" : "time-pill"}">
+                ${l.followUpTime ? "🔔 " : "📅 "}${escHtml(dateLabel)}${timeLabel ? ", " + escHtml(timeLabel) : ""}${dueNow ? " • Due now" : ""}
+              </span>` : ""}
+            ${noDate ? `<span class="meta-pill red-pill">No follow-up date</span>` : ""}
+          </div>
+
+          ${l.cleanNotes ? `<div class="lead-notes">${escHtml(l.cleanNotes)}</div>` : ""}
+
+          <div class="lead-actions">
+            <a class="act-btn call" href="tel:${escHtml(cleanPhoneDigits(l.phone))}">📞 Call</a>
+            <a class="act-btn wa" href="${waUrl}" target="_blank" rel="noopener">💬 WhatsApp</a>
+            ${showCal ? `<a class="act-btn remind" href="${calUrl}" target="_blank" rel="noopener">🔔 Remind</a>` : ""}
+            <button type="button" class="act-btn edit" onclick="openLeadModal('${escHtml(l.id)}', false)">✏️ Edit</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  // ---------- LEAD MODAL ----------
+  function clearAiVisuals() {
+    ["fName","fPhone","fProperty","fBudget","fStatus","fDate","fTime","fNotes"].forEach(id => {
+      document.getElementById(id).classList.remove("ai-filled");
+    });
+    document.getElementById("aiReviewBanner").classList.add("hidden");
+    document.getElementById("audioStatus").className = "audio-status hidden";
+    document.getElementById("audioStatus").textContent = "";
+    document.getElementById("aiHeardBox").classList.add("hidden");
+    document.getElementById("aiHeardText").textContent = "";
+    preAiSnapshot = null;
+  }
+
+  function openLeadModal(leadId, isMissedCall) {
+    clearAiVisuals();
+    document.getElementById("dupWarn").classList.add("hidden");
+    editingLeadId = leadId || null;
+
+    const lead = leadId ? leads.find(l => l.id === leadId) : null;
+    document.getElementById("leadModalTitle").textContent = lead ? "Edit Lead" : (isMissedCall ? "Quick Missed Call" : "Add Lead");
+    document.getElementById("deleteBtn").classList.toggle("hidden", !lead);
+
+    document.getElementById("fId").value = lead ? lead.id : "";
+    document.getElementById("fName").value = lead ? (lead.name || "") : (isMissedCall ? "Missed Call" : "");
+    document.getElementById("fPhone").value = lead ? (lead.phone || "") : "";
+    document.getElementById("fProperty").value = lead ? (lead.property || "") : "";
+    document.getElementById("fBudget").value = lead ? (lead.budget || "") : "";
+    document.getElementById("fStatus").value = lead ? (lead.status || "New Inquiry") : (isMissedCall ? "Follow-up" : "New Inquiry");
+    document.getElementById("fStaff").value = lead ? (lead.staff || "") : (localStorage.getItem(LS.STAFF) || "");
+    document.getElementById("fDate").value = lead ? (lead.followUpDate || "") : getTodayIST();
+    document.getElementById("fTime").value = lead ? (lead.followUpTime || "") : (isMissedCall ? getPlus30IST() : "");
+    document.getElementById("fNotes").value = lead ? (lead.cleanNotes || "") : (isMissedCall ? "Missed call — callback required." : "");
+
+    document.getElementById("leadModalWrap").classList.remove("hidden");
+  }
+
+  function closeLeadModal() {
+    document.getElementById("leadModalWrap").classList.add("hidden");
+  }
+
+  function setQuickTime(hhmm) {
+    if (!document.getElementById("fDate").value) document.getElementById("fDate").value = getTodayIST();
+    document.getElementById("fTime").value = hhmm;
+  }
+  function setPlus30Time() {
+    document.getElementById("fDate").value = getTodayIST();
+    document.getElementById("fTime").value = getPlus30IST();
+  }
+
+  function checkDuplicatePhone() {
+    const digits = cleanPhoneDigits(document.getElementById("fPhone").value);
+    const box = document.getElementById("dupWarn");
+    if (digits.length < 10) { box.classList.add("hidden"); return; }
+    const last10 = digits.slice(-10);
+    const match = leads.find(l => l.id !== editingLeadId && cleanPhoneDigits(l.phone).slice(-10) === last10);
+    if (match) {
+      box.innerHTML = `<span>Already saved: <strong>${escHtml(match.name)}</strong> (${escHtml(match.status)})</span>
+        <button type="button" onclick="openLeadModal('${escHtml(match.id)}', false)">Open</button>`;
+      box.classList.remove("hidden");
+    } else {
+      box.classList.add("hidden");
     }
   }
-  if (!loadedOnce && !leads.length) $("list").innerHTML = refreshing ? skeleton().repeat(3) : empty("Leads not loaded", "Check your internet, then tap the refresh button.");
-  else if (rows.length) $("list").innerHTML = rows.slice(0, shown).map(card).join("");
-  else if (tab === "overdue") $("list").innerHTML = empty("Nothing overdue", "Every follow-up is on time.");
-  else if (tab === "today") $("list").innerHTML = empty("No follow-ups today", "Leads you schedule for today will show here.");
-  else if (leads.length) $("list").innerHTML = empty("No matching leads", "Try another word or status.", `<button class="btn btn-line mx-auto mt-4" data-act="clear">Clear search</button>`);
-  else $("list").innerHTML = empty("No leads yet", "Tap Add Lead to save your first customer.");
-  $("btnMore").hidden = rows.length <= shown;
-}
 
-document.querySelector("[role=tablist]").addEventListener("click", e => {
-  const b = e.target.closest("[data-tab]"); if (!b) return;
-  tab = b.dataset.tab; shown = PAGE_SIZE; window.scrollTo(0, 0); render();
-});
-$("filters").addEventListener("click", e => { const b = e.target.closest("[data-filter]"); if (b) { filter = b.dataset.filter; shown = PAGE_SIZE; window.scrollTo(0, 0); render(); } });
-$("search").addEventListener("input", e => { query = e.target.value; shown = PAGE_SIZE; render(); });
-$("btnMore").onclick = () => { shown += PAGE_SIZE; render(); };
-$("btnRefresh").onclick = () => refresh(true);
-$("list").addEventListener("click", e => {
-  const b = e.target.closest("[data-act]"); if (!b) return;
-  const act = b.dataset.act;
-  if (act === "clear") { query = filter = ""; $("search").value = ""; return render(); }
-  if (act === "nophone") return toast("This lead has no valid phone number", true);
-  const l = leads.find(x => x.key === b.dataset.k); if (!l) return;
-  if (act === "wa") openWa(l);
-  if (act === "edit") openLead(l);
-});
+  async function saveLead(e) {
+    e.preventDefault();
+    const btn = document.getElementById("saveLeadBtn");
+    const followUpDate = document.getElementById("fDate").value;
+    const followUpTime = document.getElementById("fTime").value;
+    const cleanNotes = document.getElementById("fNotes").value.trim();
 
-/* ============ WhatsApp templates ============ */
-function waTexts(l, lang) {
-  const who = store.get("staff"), biz = store.get("biz") || DEFAULT_BUSINESS;
-  const n = l.name ? " " + l.name : "", p = l.property;
-  const visitOn = l.status === VISIT && l.followUpDate >= today() ? l.followUpDate : "";
-  const gap = visitOn ? dayDiff(visitOn, today()) : -1;
-  if (lang === "tamil") {
-    const hi = `வணக்கம்${n} 🙏\n${biz} நிறுவனத்திலிருந்து ${who ? who + " " : ""}பேசுகிறேன்.\n\n`;
-    const when = gap === 0 ? "இன்று " : gap === 1 ? "நாளை " : visitOn ? fmtDate(visitOn) + " அன்று " : "";
-    return [
-      ["Missed Call", hi + `உங்கள் அழைப்பை எடுக்க முடியவில்லை, மன்னிக்கவும். ${p ? `${p} பற்றி கேட்க அழைத்தீர்களா?` : "எந்த இடம் அல்லது வீடு பற்றி கேட்க அழைத்தீர்கள்?"} உங்களுக்கு வசதியான நேரத்தை சொல்லுங்கள், நானே அழைக்கிறேன்.`],
-      ["First Inquiry Info", hi + `${p ? p + " பற்றி" : "எங்கள் property பற்றி"} விசாரித்ததற்கு நன்றி. Location, விலை, photos எல்லாம் அனுப்புகிறேன். உங்கள் budget எவ்வளவு, எப்போது வாங்க திட்டம் என்று சொன்னால், உங்களுக்கு பொருத்தமானதை காட்டுகிறேன்.`],
-      ["Site Visit Reminder", hi + `${when}${p ? p + " " : ""}நேரில் பார்க்க வருவதை நினைவூட்டுகிறேன். எத்தனை மணிக்கு வருவீர்கள் என்று சொல்லுங்கள், location map அனுப்புகிறேன். நேரம் மாற்ற வேண்டுமென்றால் முன்பே சொல்லிவிடுங்கள்.`],
-      ["Post-Visit Follow-up", hi + `${p ? p + " " : ""}நேரில் பார்க்க வந்ததற்கு நன்றி. உங்களுக்கும் குடும்பத்தினருக்கும் பிடித்திருந்ததா? விலை, loan, documents பற்றி சந்தேகம் இருந்தால் கேளுங்கள். அடுத்து என்ன செய்யலாம் என்று பேசலாம்.`]
-    ];
-  }
-  const hi = `Vanakkam${n} 🙏\n${biz}-la irundhu ${who ? who + " " : ""}pesuren.\n\n`;
-  const when = gap === 0 ? "Innaikku " : gap === 1 ? "Naalaikku " : visitOn ? fmtDate(visitOn) + " annaikku " : "";
-  return [
-    ["Missed Call", hi + `Unga call-a attend panna mudiyala, sorry. ${p ? `${p} pathi kekka call pannineengala?` : "Endha property pathi kekka call pannineenga?"} Neenga free-ah irukkura time sollunga, naane call panren.`],
-    ["First Inquiry Info", hi + `${p || "Namma property"} pathi visaarichadhukku nandri. Location, price, photos ellam anuppuren. Unga budget evlo, eppo vaanga plan-nu sonneenga-na, ungalukku set aagura maadhiri kaatturen.`],
-    ["Site Visit Reminder", hi + `${when}${p ? p + " " : ""}site visit irukku, oru chinna reminder. Eththana manikku varuveenga-nu sollunga, location map anuppuren. Time maathanum-na munnadiye sollidunga.`],
-    ["Post-Visit Follow-up", hi + `${p ? p + " " : "Site "}paakka vandhadhukku nandri. Ungalukkum family-kkum pidichirundhucha? Price, loan, documents pathi edhavadhu doubt irundha kelunga. Adutha step pathi pesalaam.`]
-  ];
-}
-const waLink = (phone, text) => `https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(text)}`;
-const waLang = () => store.get("walang") || "tanglish";
-let waLead = null;
-function openWa(l) { waLead = l; $("waTitle").textContent = "WhatsApp " + (l.name || phoneShow(l.phone)); drawWa(); openSheet("sheetWa"); }
-function drawWa() {
-  const lang = waLang();
-  document.querySelectorAll("[data-walang]").forEach(b => toggleSeg(b, b.dataset.walang === lang));
-  $("waList").innerHTML = waTexts(waLead, lang).map(([t, m]) =>
-    `<a class="block rounded-xl border border-line bg-white p-4 active:bg-wa-tint" target="_blank" rel="noopener" href="${esc(waLink(waLead.phone, m))}">
-      <span class="flex items-center justify-between gap-2 font-bold text-wa">${t}${ico("chat")}</span>
-      <span class="mt-1.5 block text-[15px] whitespace-pre-line">${esc(m)}</span></a>`).join("");
-}
-function toggleSeg(b, on) { b.setAttribute("aria-pressed", on); b.classList.toggle("bg-brand", on); b.classList.toggle("text-white", on); }
-document.querySelectorAll("[data-walang]").forEach(b => b.onclick = () => { store.set("walang", b.dataset.walang); drawWa(); });
+    const leadObj = {
+      id: editingLeadId || "",
+      name: document.getElementById("fName").value.trim(),
+      phone: document.getElementById("fPhone").value.trim(),
+      property: document.getElementById("fProperty").value.trim(),
+      budget: sanitizeBudget(document.getElementById("fBudget").value),
+      status: document.getElementById("fStatus").value,
+      followUpDate: followUpDate,
+      notes: attachTimeToNotes(cleanNotes, followUpTime),
+      staff: document.getElementById("fStaff").value.trim()
+    };
 
-/* ============ Already-in-CRM hint ============ */
-function dupHint(input, box, skipKey) {
-  const d = phoneDigits(input.value);
-  const l = d.length >= 10 && leads.slice().reverse().find(x => x.key !== skipKey && phoneDigits(x.phone) === d);
-  box.innerHTML = l ? `<button type="button" class="mt-2 flex w-full items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-left text-sm text-amber-950" data-dup="${esc(l.key)}"><span>Already saved: <b>${esc(l.name) || "No name"}</b>, ${esc(l.status)}</span><b class="shrink-0 underline">Open</b></button>` : "";
-}
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-dup]"); if (!b) return;
-  const l = leads.find(x => x.key === b.dataset.dup);
-  closeSheet(true);
-  if (l) openLead(l);
-});
-
-/* ============ Missed call ============ */
-$("btnMissed").onclick = () => {
-  $("missedForm").reset(); $("missedForm").hidden = false; $("missedDone").hidden = true;
-  $("mDup").innerHTML = ""; fieldErr("mPhone", "");
-  openSheet("sheetMissed", { focusOn: "mPhone", canClose: () => !$("mSave").disabled });
-};
-function fieldErr(id, msg) { $(id + "Err").textContent = msg; $(id + "Err").hidden = !msg; $(id).classList.toggle("bad", !!msg); $(id).setAttribute("aria-invalid", !!msg); }
-$("mPhone").oninput = () => { fieldErr("mPhone", ""); dupHint($("mPhone"), $("mDup")); };
-$("missedForm").onsubmit = async e => {
-  e.preventDefault();
-  if ($("mSave").disabled) return;
-  if (!phoneOk($("mPhone").value)) { fieldErr("mPhone", "Enter a 10-digit phone number"); $("mPhone").focus(); return; }
-  const lead = { name: $("mName").value.trim(), phone: phoneSave($("mPhone").value), property: "", budget: "", status: MISSED, followUpDate: today(), notes: "", staff: store.get("staff") };
-  busy($("mSave"), true, "Saving…");
-  try {
-    await addLead(lead);
-    toast("Lead Saved");
-    $("mDoneText").textContent = `${lead.name || phoneShow(lead.phone)} saved for follow-up today`;
-    $("mWa").href = waLink(lead.phone, waTexts(lead, waLang())[0][1]);
-    document.activeElement?.blur();
-    $("missedForm").hidden = true; $("missedDone").hidden = false;
-  } catch (err) { toast(err.message, true); }
-  finally { busy($("mSave"), false); }
-};
-
-/* ============ Add / edit lead form ============ */
-let editing = null, formStart = "", formRun = 0;
-$("statusGrid").innerHTML = STATUSES.map(s => `<label class="st"><input type="radio" name="status" value="${s.name}" class="sr-only"><span class="dot" style="background:${s.dot}"></span>${s.name}</label>`).join("");
-const QUICK = [["Today", 0], ["Tomorrow", 1], ["+2 Days", 2], ["+3 Days", 3], ["+1 Week", 7]];
-$("quickDates").innerHTML = QUICK.map(([t, n]) => `<button type="button" class="chip grow justify-center" data-plus="${n}">${t}</button>`).join("");
-
-const formStatus = () => document.querySelector("#statusGrid input:checked")?.value || "";
-const setStatus = v => document.querySelectorAll("#statusGrid input").forEach(r => r.checked = r.value === v);
-// "10-12" would be turned into a date by Google Sheets, so it is stored as "10 to 12"
-const cleanBudget = v => v.trim().replace(/^(\d{1,2})\s*[-\/]\s*(\d{1,4})$/, "$1 to $2");
-const readForm = () => ({
-  name: $("fName").value.trim(), phone: $("fPhone").value.trim(), property: $("fProperty").value.trim(), budget: cleanBudget($("fBudget").value),
-  status: formStatus(), followUpDate: $("fDate").value, notes: $("fNotes").value.trim(), staff: $("fStaff").value.trim()
-});
-function drawDate() {
-  const v = $("fDate").value, t = today(), dropped = formStatus() === DROPPED;
-  document.querySelectorAll("[data-plus]").forEach(b => b.setAttribute("aria-pressed", v === addDays(t, +b.dataset.plus)));
-  $("dateOpt").hidden = !dropped;
-  $("fDateHint").textContent = !v ? "" : v < t && !dropped ? `${fmtDate(v)} has passed. Pick the next date.` : fmtDate(v);
-}
-function openLead(l) {
-  if (l && (l.id === null || l.id === "")) { toast("Still syncing this lead. Try again in a moment."); refresh(); return; }
-  editing = l || null; formRun++;
-  const v = l || { name: "", phone: "", property: "", budget: "", status: "New Inquiry", followUpDate: "", notes: "", staff: store.get("staff") };
-  $("leadTitle").textContent = l ? `Update ${l.name || phoneShow(l.phone)}` : "Add Lead";
-  $("leadSave").textContent = l ? "Save Changes" : "Save Lead";
-  $("btnDelete").hidden = !l;
-  // Updating is mostly status, date and notes, so those come first
-  if (l) $("leadBody").insertBefore($("blockNext"), $("blockWho")); else $("leadBody").insertBefore($("blockWho"), $("blockNext"));
-  $("fName").value = v.name; $("fPhone").value = l && phoneOk(v.phone) ? phoneShow(v.phone) : v.phone;
-  $("fProperty").value = v.property; $("fBudget").value = v.budget; $("fStaff").value = v.staff;
-  $("fDate").value = v.followUpDate; $("fNotes").value = v.notes; setStatus(v.status);
-  $("propList").innerHTML = [...new Set(leads.map(x => x.property).filter(Boolean))].slice(-40).map(p => `<option value="${esc(p)}">`).join("");
-  $("fDup").innerHTML = ""; fieldErr("fPhone", ""); fieldErr("fDate", ""); clearAi(); drawDate(); drawMic();
-  formStart = JSON.stringify(readForm());
-  openSheet("sheetLead", {
-    canClose() {
-      if ($("leadSave").disabled) return false;
-      if (JSON.stringify(readForm()) === formStart && !aiAbort) return true;
-      confirmBox({ title: "Discard what you entered?", text: "This lead has changes that are not saved.", yes: "Discard", no: "Keep editing", bad: true }).then(y => y && closeSheet(true));
-      return false;
-    },
-    onClose() { stopMic(); formRun++; aiAbort?.abort(); clearAi(); }
-  });
-}
-$("btnAdd").onclick = () => openLead(null);
-$("fPhone").oninput = () => { fieldErr("fPhone", ""); dupHint($("fPhone"), $("fDup"), editing?.key); };
-$("fDate").onchange = $("fDate").oninput = () => { fieldErr("fDate", ""); drawDate(); };
-$("statusGrid").onchange = () => { fieldErr("fDate", ""); drawDate(); };
-$("quickDates").onclick = e => { const b = e.target.closest("[data-plus]"); if (b) { $("fDate").value = addDays(today(), +b.dataset.plus); fieldErr("fDate", ""); drawDate(); } };
-
-$("leadForm").onsubmit = async e => {
-  e.preventDefault();
-  if ($("leadSave").disabled) return;
-  stopMic();
-  const f = readForm(), old = editing;
-  let bad = null;
-  if (!f.status) { toast("Choose a status", true); bad = $("statusGrid"); }
-  if (f.status !== DROPPED && !f.followUpDate) { fieldErr("fDate", "Pick the next follow-up date"); bad = $("fDate"); }
-  else if (f.status !== DROPPED && f.followUpDate < today() && f.followUpDate !== old?.followUpDate) { fieldErr("fDate", "Pick today or a later date"); bad = $("fDate"); }
-  const samePhone = old && phoneDigits(f.phone) === phoneDigits(old.phone);
-  if (!phoneOk(f.phone) && !samePhone) { fieldErr("fPhone", "Enter a 10-digit phone number"); if (!old || !bad) bad = $("fPhone"); }
-  if (bad) { bad.scrollIntoView({ block: "center", behavior: "smooth" }); bad.focus?.({ preventScroll: true }); return; }
-  f.phone = phoneOk(f.phone) ? phoneSave(f.phone) : old.phone;
-
-  busy($("leadSave"), true, "Saving…");
-  try {
-    if (old) {
-      await apiPost({ action: "update", lead: { id: old.id, ...f } });
-      const cur = leads.find(x => x.key === old.key);
-      if (cur) Object.assign(cur, f);
-      saveCache(); render(); refresh();
-    } else await addLead(f);
-    busy($("leadSave"), false);
-    if (stack.some(s => s.el === $("sheetLead"))) closeSheet(true);
-    toast(old ? "Updated" : "Lead Saved");
-  } catch (err) { toast(err.message, true); }
-  finally { busy($("leadSave"), false); }
-};
-$("btnDelete").onclick = async () => {
-  const l = editing;
-  if (!await confirmBox({ title: `Delete ${l.name || phoneShow(l.phone)}?`, text: "This removes the lead from the Google Sheet for the whole team.", yes: "Delete", bad: true })) return;
-  busy($("btnDelete"), true, "Deleting…"); $("leadSave").disabled = true;
-  try {
-    await apiPost({ action: "delete", id: l.id });
-    leads = leads.filter(x => x.key !== l.key);
-    saveCache(); render(); refresh();
-    closeSheet(true); toast("Lead Deleted");
-  } catch (err) { toast(err.message, true); }
-  finally { busy($("btnDelete"), false); $("leadSave").disabled = false; }
-};
-
-/* ============ Voice typing ============ */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, micOn = false, micSilent = 0;
-const micLang = () => store.get("miclang") || "ta-IN";
-function drawMic() {
-  document.querySelectorAll("[data-lang]").forEach(b => toggleSeg(b, b.dataset.lang === micLang()));
-  $("btnMic").innerHTML = micOn ? `${ico("stop")}Listening, tap to stop` : `${ico("mic")}Speak notes`;
-  $("btnMic").classList.toggle("listening", micOn);
-  $("btnMic").style.cssText = micOn ? "background:#b91c1c;color:#fff" : "";
-}
-function listen() {
-  // One phrase per session, restarted until stopped: Android repeats words in continuous mode
-  const r = rec = new SR(), base = $("fNotes").value.replace(/\s+$/, "");
-  let heard = false;
-  r.lang = micLang(); r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
-  r.onresult = ev => {
-    if (rec !== r) return;
-    const said = Array.from(ev.results).map(x => x[0].transcript).join("").trim();
-    if (!said) return;
-    heard = true; micSilent = 0;
-    $("fNotes").value = base + (base ? " " : "") + said;
-    $("fNotes").scrollTop = $("fNotes").scrollHeight;
-  };
-  r.onerror = ev => {
-    if (rec !== r || ev.error === "no-speech" || ev.error === "aborted") return;
-    stopMic();
-    toast(ev.error === "not-allowed" || ev.error === "service-not-allowed" ? "Allow microphone access for this app in your phone settings" :
-      ev.error === "network" ? "Voice typing needs internet" :
-      ev.error === "language-not-supported" ? "This phone doesn't support voice typing in this language" : "Voice typing stopped. Try again.", true);
-  };
-  r.onend = () => {
-    if (rec !== r || !micOn) return;
-    if (!heard && ++micSilent >= 2) return stopMic();
-    try { listen(); } catch { stopMic(); }
-  };
-  r.start();
-}
-function stopMic() { if (!micOn) return; micOn = false; const r = rec; try { r?.stop(); } catch {} setTimeout(() => { if (rec === r) rec = null; }, 700); drawMic(); }
-$("btnMic").onclick = () => {
-  if (micOn) return stopMic();
-  if (!SR) return toast("Voice typing isn't available in this browser. Use Chrome, or the mic on your keyboard.", true);
-  try { rec?.abort(); } catch {}
-  micOn = true; micSilent = 0;
-  try { listen(); } catch { micOn = false; toast("Couldn't start the microphone. Try again.", true); }
-  drawMic();
-};
-document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { const on = micOn; stopMic(); store.set("miclang", b.dataset.lang); drawMic(); if (on) $("btnMic").click(); });
-
-/* ============ AI call audio auto-fill ============ */
-let aiAbort = null;
-const MIME = { mp3: "audio/mp3", m4a: "audio/mp4", mp4: "audio/mp4", wav: "audio/wav", amr: "audio/amr", ogg: "audio/ogg", opus: "audio/ogg", aac: "audio/aac", flac: "audio/flac", "3gp": "audio/3gpp" };
-const extOf = n => (n.match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
-const AI_MARK = ["bg-yellow-50", "border-yellow-400", "ring-1", "ring-yellow-400"];
-let aiUndo = null; // values the form held before AI touched them, by field id
-function aiMark(id, on) {
-  const el = $(id);
-  AI_MARK.forEach(c => el.classList.toggle(c, on));
-  if (id === "statusGrid") ["border", "p-2"].forEach(c => el.classList.toggle(c, on));
-}
-function audioError(msg) { $("audioErr").textContent = msg; $("audioErr").hidden = !msg; }
-function clearAi() {
-  for (const id in aiUndo) aiMark(id, false);
-  aiUndo = null;
-  $("aiBanner").hidden = true; $("heard").hidden = true; $("heardBody").innerHTML = "";
-  audioError("");
-}
-const formatNote = ext => `This ${ext ? "." + ext : "audio"} recording can't be read. Set your call recorder to save as MP3 or M4A, or convert this file to MP3 or M4A, then upload it again. You can still type the details below.`;
-
-$("btnAudio").onclick = async () => {
-  if (aiAbort) { aiAbort.abort(); return; }
-  if (!store.get("gemini")) {
-    if (await confirmBox({ title: "Gemini API key needed", text: "Add your free Gemini API key in Settings to fill leads from call recordings.", yes: "Open Settings", no: "Not now" })) openSettings("sKey");
-    return;
-  }
-  $("audioFile").value = ""; $("audioFile").click();
-};
-$("audioFile").onchange = async e => {
-  const file = e.target.files[0]; if (!file) return;
-  const ext = extOf(file.name);
-  audioError("");
-  if (!MIME[ext] && !file.type.startsWith("audio/")) return audioError(formatNote(ext));
-  if (!file.size) return toast("This audio file is empty", true);
-  if (file.size > MAX_AUDIO_BYTES) return toast("This recording is over 14 MB. Choose a shorter one.", true);
-  stopMic();
-  const run = formRun, ac = aiAbort = new AbortController();
-  const timer = setTimeout(() => ac.abort("timeout"), 180000);
-  $("audioLabel").textContent = "Listening to the call… tap to cancel";
-  $("btnAudio").querySelector("svg").outerHTML = '<span class="spin"></span>';
-  try {
-    const out = await readCall(file, MIME[ext] || file.type, ac.signal);
-    if (run === formRun) fillFromAi(out);
-  } catch (err) {
-    if (run === formRun) {
-      if (!ac.signal.aborted) {
-        const bad = err.unreadable || (["amr", "3gp"].includes(ext) && err.code >= 500);
-        audioError(bad ? formatNote(ext) : err.message);
-        toast(bad ? `Can't read this .${ext || "audio"} file. Use MP3 or M4A.` : err.message, true);
-      }
-      else if (ac.signal.reason === "timeout") toast("Gemini took too long. Try again.", true);
-    }
-  } finally {
-    clearTimeout(timer);
-    if (aiAbort === ac) aiAbort = null;
-    $("audioLabel").textContent = "Upload Call Audio (AI Auto-Fill)";
-    const s = $("btnAudio").querySelector(".spin"); if (s) s.outerHTML = ico("wave");
-  }
-};
-const toBase64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = () => no(new Error("Couldn't read this audio file")); r.readAsDataURL(blob); });
-
-function aiPrompt() {
-  const t = today(), day = new Date(toUtc(t)).toLocaleDateString("en-IN", { weekday: "long", timeZone: "UTC" });
-  return `You are helping a real estate sales team in Tamil Nadu, India. Listen to this phone call between our staff and a property buyer. They speak Tamil, Tanglish or English.
-Today is ${day}, ${t} (India time).
-
-Return ONLY valid JSON with these keys:
-- "name": the BUYER's name in English letters. Not the staff member's name.
-- "phone": the BUYER's phone number, digits only, and only if it is spoken in full in the call.
-- "property": the property discussed (type, size, location), short, in English letters.
-- "budget": the buyer's budget, for example "45 Lakhs" or "40 to 50 Lakhs". Not the seller's asking price.
-- "status": exactly one of ${STATUSES.map(s => `"${s.name}"`).join(", ")}.
-  Missed - Retry = no real conversation happened. New Inquiry = first enquiry. Warm - Discussion = interested, still discussing. Visit Scheduled = a site visit date was fixed. Hot - Post Visit = already visited and still interested. Dropped = clearly not interested.
-- "followUpDate": YYYY-MM-DD, the next contact date or site visit date agreed in the call. Work out words like "naalaikku", "Sunday" or "next week" from today's date. If no day was said, use null. Do not choose one yourself.
-- "notes": a short 2-line summary in Tamil or Tanglish. Line 1: what the buyer needs. Line 2: objections or doubts. Do not add a date or heading.
-- "propertyWords", "budgetWords", "statusWords", "dateWords": the exact words spoken in the call that prove each value above, as said (maximum 12 words each). Use null if the call has no clear words for it.
-- "heard": the 2 to 4 most important sentences of the call as spoken, in Tamil or Tanglish, keeping every number, price and date exactly as said.
-
-Use null for anything not said in the call. Do not guess names, numbers or prices.`;
-}
-async function askGemini(b64, mime, signal) {
-  const key = store.get("gemini");
-  const str = { type: "STRING", nullable: true };
-  const body = JSON.stringify({
-    contents: [{ role: "user", parts: [{ inline_data: { mime_type: mime, data: b64 } }, { text: aiPrompt() }] }],
-    generationConfig: {
-      responseMimeType: "application/json",
-      responseSchema: { type: "OBJECT", properties: { name: str, phone: str, property: str, budget: str, status: { ...str, enum: STATUSES.map(s => s.name) }, followUpDate: str, notes: str, propertyWords: str, budgetWords: str, statusWords: str, dateWords: str, heard: str } }
-    }
-  });
-  const saved = store.get("model");
-  const models = [...new Set([GEMINI_MODELS.includes(saved) ? saved : GEMINI_MODELS[0], ...GEMINI_MODELS])];
-  let last;
-  for (const model of models) {
-    let r, data;
+    btn.disabled = true; btn.textContent = "Saving...";
     try {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal });
-      data = await r.json();
-    } catch (e) { if (signal.aborted) throw e; throw new Error("Couldn't reach Gemini. Check your internet and try again."); }
-    if (r.ok) {
-      const c = data.candidates?.[0];
-      const text = (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
-      const a = text.indexOf("{"), z = text.lastIndexOf("}");
-      try { const out = JSON.parse(text.slice(a, z + 1)); store.set("model", model); return out; }
-      catch { throw new Error("Gemini couldn't understand this call. Try again or type the details."); }
+      const action = editingLeadId ? "update" : "add";
+      const res = await postApi({ action, lead: leadObj });
+      if (res.status === "success") {
+        closeLeadModal();
+        await loadLeads(false);
+        const toastLead = { ...leadObj, cleanNotes, followUpTime };
+        if (followUpDate && leadObj.status !== "Dropped") {
+          showToast("Lead saved!", buildCalendarUrl(toastLead));
+        } else {
+          showToast("Lead saved!");
+        }
+      } else {
+        alert("Save error: " + (res.message || "Unknown error"));
+      }
+    } catch (err) {
+      alert("Network error while saving. Please check internet and try again.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Save Lead";
     }
-    const msg = data.error?.message || "";
-    if (/api.?key/i.test(msg) && r.status !== 404) throw new Error("Gemini rejected the API key. Check it in Settings.");
-    last = { code: r.status, msg };
-    if (r.status === 404 && models.indexOf(model) < models.length - 1) store.set("model", models[models.indexOf(model) + 1]); // skip it next time
-    if (r.status === 400) break;                 // audio format problem, another model won't help
-    if (![403, 404, 429, 500, 503].includes(r.status)) break;
-  }
-  const err = new Error(last.code === 429 ? "Gemini's usage limit is reached for this key. Try again later." :
-    last.code >= 500 ? "Gemini is busy right now. Try again in a minute." :
-    last.code === 403 || last.code === 404 ? "This API key can't use the Gemini audio models." : "Gemini couldn't read this audio file.");
-  err.format = last.code === 400; err.code = last.code;
-  throw err;
-}
-async function readCall(file, mime, signal) {
-  try { return await askGemini(await toBase64(file), mime, signal); }
-  catch (e) {
-    if (!e.format || mime === "audio/wav") throw e;
-    let wav;
-    try { wav = await toWav(file); }
-    catch { throw Object.assign(new Error("This recording can't be read."), { unreadable: true }); }
-    if (wav.size > MAX_AUDIO_BYTES) throw new Error("This recording is too long. Choose a shorter one.");
-    return askGemini(await toBase64(wav), "audio/wav", signal);
-  }
-}
-async function toWav(file) {
-  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
-  let src;
-  try { src = await ctx.decodeAudioData(await file.arrayBuffer()); } finally { ctx.close(); }
-  const rate = src.duration > 400 ? 8000 : 16000;
-  const off = new OfflineAudioContext(1, Math.ceil(src.duration * rate), rate), n = off.createBufferSource();
-  n.buffer = src; n.connect(off.destination); n.start();
-  const pcm = (await off.startRendering()).getChannelData(0);
-  const v = new DataView(new ArrayBuffer(44 + pcm.length * 2));
-  const s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
-  s(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, pcm.length * 2, true);
-  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
-  return new Blob([v], { type: "audio/wav" });
-}
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const callTag = () => { const [, m, d] = today().split("-"); return `[${+d} ${MONTHS[m - 1]} Call]`; };
-const getField = id => id === "statusGrid" ? formStatus() : $(id).value;
-const setField = (id, v) => { if (id === "statusGrid") setStatus(v); else $(id).value = v; };
-// Voice typing rewrites Notes from its own copy, so it must be fully off before Notes changes here
-function dropMic() { stopMic(); try { rec?.abort(); } catch {} rec = null; }
-
-/* Only fills the form. Nothing is sent to the Google Sheet until the user taps Save. */
-function fillFromAi(o) {
-  dropMic();
-  const clean = v => v == null || /^(null|n\/a|unknown|not mentioned|none)$/i.test(String(v).trim()) ? "" : String(v).trim();
-  const ai = {}; for (const k in o) ai[k] = clean(o[k]);
-  const updating = !!editing, before = {}, rows = [];
-
-  const put = (id, val) => {
-    const old = getField(id);
-    if (old === val) return;
-    before[id] = old; setField(id, val); aiMark(id, true);
-  };
-  // Shows what was heard, and says so when the form value was kept
-  const row = (label, val, words, kept) => rows.push({ label, val, words, kept });
-
-  // Name and Phone: only into an empty box
-  for (const [id, label, val] of [["fName", "Name", ai.name], ["fPhone", "Phone", phoneOk(ai.phone) ? phoneSave(ai.phone) : ""]]) {
-    if (!val) continue;
-    const old = getField(id).trim();
-    if (!old) put(id, val);
-    const same = id === "fPhone" ? phoneDigits(old) === phoneDigits(val) : old.toLowerCase() === val.toLowerCase();
-    row(label, id === "fPhone" ? phoneShow(val) : val, "", old && !same ? old : "");
-  }
-  // Property and Budget: a saved or typed value changes only when the call has clear words for it
-  for (const [id, label, val, words] of [["fProperty", "Property", ai.property, ai.propertyWords], ["fBudget", "Budget", cleanBudget(ai.budget || ""), ai.budgetWords]]) {
-    const old = getField(id).trim(), use = val && (words || (!updating && !old));
-    if (use && val !== old) put(id, val);
-    row(label, val, words, val && !use && val !== old ? old || "blank" : "");
-  }
-  const day = isYmd(ai.followUpDate) ? ai.followUpDate : "", oldDay = getField("fDate");
-  const useDay = day >= today() && (ai.dateWords || (!updating && !oldDay));
-  if (useDay) put("fDate", day);
-  row("Follow-up", day && fmtDate(day), ai.dateWords, day && !useDay && day !== oldDay ? (oldDay ? fmtDate(oldDay) : "blank") : "");
-  const st = matchStatus(ai.status), oldSt = formStatus();
-  if (st) {
-    const use = ai.statusWords || !updating;
-    if (use) put("statusGrid", st);
-    row("Status", st, ai.statusWords, !use && st !== oldSt ? oldSt || "blank" : "");
-  }
-  // Notes: always added below what is already there
-  if (ai.notes) {
-    const old = getField("fNotes"), line = `${callTag()} ${ai.notes.replace(/^\[[^\]]*\]\s*/, "")}`;
-    put("fNotes", old.trim() ? old.replace(/\n?$/, "\n") + line : line);
   }
 
-  // A second recording keeps the first "before" values, so Undo goes back to before any AI fill
-  if (Object.keys(before).length) aiUndo = { ...before, ...aiUndo };
-  $("aiBanner").hidden = !aiUndo;
-  for (const [id, err] of [["fPhone", "fPhone"], ["fDate", "fDate"]]) if (id in before) fieldErr(err, "");
-  drawDate(); dupHint($("fPhone"), $("fDup"), editing?.key);
-
-  $("heardBody").innerHTML = `<dl class="space-y-2">${rows.map(x => `<div class="grid grid-cols-[5.25rem_1fr] gap-2"><dt class="text-sub">${x.label}</dt><dd class="min-w-0 break-words">${x.val ? `<b>${esc(x.val)}</b>` : '<span class="text-sub">Not mentioned</span>'}${x.words ? `<span class="block text-sub">“${esc(x.words)}”</span>` : ""}${x.kept ? `<span class="block font-medium text-amber-800">Not used. Kept: ${esc(x.kept)}</span>` : ""}</dd></div>`).join("")}</dl>${ai.heard ? `<p class="mt-3 border-t border-line pt-3 break-words whitespace-pre-line">${esc(ai.heard)}</p>` : ""}`;
-  $("heard").hidden = false; $("heard").open = true;
-  if (!Object.keys(before).length) toast("Nothing new to fill from this call");
-}
-$("btnUndoAi").onclick = () => {
-  if (!aiUndo) return;
-  dropMic();
-  for (const id in aiUndo) { setField(id, aiUndo[id]); aiMark(id, false); }
-  aiUndo = null;
-  $("aiBanner").hidden = true;
-  drawDate(); dupHint($("fPhone"), $("fDup"), editing?.key);
-  $("btnAudio").focus({ preventScroll: true });
-  toast("AI fill undone");
-};
-
-/* ============ Settings ============ */
-function openSettings(focusOn) {
-  $("sStaff").value = store.get("staff"); $("sBiz").value = store.get("biz") || DEFAULT_BUSINESS; $("sKey").value = store.get("gemini");
-  $("sKey").type = "password"; $("sShow").textContent = "Show";
-  openSheet("sheetSettings", { focusOn });
-}
-$("btnSettings").onclick = () => openSettings();
-$("staffNudge").onclick = () => openSettings("sStaff");
-$("sShow").onclick = () => { const p = $("sKey").type === "password"; $("sKey").type = p ? "text" : "password"; $("sShow").textContent = p ? "Hide" : "Show"; };
-$("settingsForm").onsubmit = e => {
-  e.preventDefault();
-  const staff = $("sStaff").value.trim(), key = $("sKey").value.trim();
-  if (key !== store.get("gemini")) store.set("model", "");
-  const ok = [store.set("staff", staff), store.set("biz", $("sBiz").value.trim()), store.set("gemini", key)].every(Boolean);
-  closeSheet(true); render();
-  toast(ok ? "Settings Saved" : "This browser is blocking saved settings. Turn off private mode.", !ok);
-};
-$("btnLogout").onclick = async () => {
-  if (await confirmBox({ title: "Lock the app?", text: "You'll need the PIN to open it again. Your Staff Name and Gemini key stay on this phone.", yes: "Lock App" })) lockApp();
-};
-
-/* ============ Start-up ============ */
-// Home Screen install details, built here because this is a single-file app
-(() => {
-  if (!location.protocol.startsWith("http")) return;
-  const url = location.origin + location.pathname;
-  const icon = document.querySelector('link[rel="icon"]').href;
-  const m = { id: url, name: "Real Estate CRM", short_name: "Real Estate CRM", start_url: url, scope: new URL("./", url).href, display: "standalone", orientation: "portrait", background_color: "#17496b", theme_color: "#17496b",
-    icons: [{ src: icon, sizes: "192x192", type: "image/png", purpose: "any" }, { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAMAAADDpiTIAAAAYFBMVEX////+/////v/+/v/+/v79/v78/f37/Pz5+vvz9ffx9Pa9y9WLpLVegZgjU3MdTm8bTG4ZS20YSmwYSmsXSmwYSWwXSWwXSWsWSWsVR2oTRmkSRmkRRGcKP2MEOl8ANVt7K41bAAAIdklEQVR42u3di3Li2BWG0T0zIDAgg+hMMLTA7/+WkStV6YxvXKy2j89e3wN0q6RlpL9cFrFT6sIpAEAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAAAHAKABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAAfKO2HQCpr//+uAEgb5v+vj2tfwCQ9fof+2W0j9stAEmvf7uMSbPqDh0ACVuf2j+j+WMay37fAZDu8W9zaqfTWUTMBwH9BoBcdQ/HtplM46lZLNdpBSQF0B1+LmM6if/WxGIYAwAkevzbD4//TfyvJpqsczDSzr9Z/F/TSZN0DkbW+feP6z8IiKRzMLLOv3jWJOkcjLzz73k552Aknn/PSzkHI/P8e17GORip599LAenmYOSef8/LNwcj+fx7ISDbHIzs8y/7HAzzb4Q5uDkXACXPvw/Pwf3pXHsASp5/H5yD+/XqXOs9ACXPvw/Nwe3h/uw/eH/YAlDy/PvIHBwALGbz2dvNZwsASp9/H5iDA4C7eO/uMok7AIqff7fPQQAqmX+3zkEAapl/N85BAKqZf7fNQQDqmX83zUEAKpp/t8xBAGqafzfMQQCqmn/Xz0EAKpt/185BAGqbf1fOQQCqm3/XzUEA6pt/V81BACqcf9fMQQBqnH9XzEEAqpx/l89BACqdf5fOQQBqnX8XzkEAqp1/l81BAOqdfxfNQQAqnn+XzEEAap5/F8xBAKqef+fnIACVz79zcxCA2uffmTkIQPXz7/05CED98+/dOQhAgvn33hwEIMP8e2cOApBi/r09BwFIMv/emoMAZJl/b8xBANLMv9fnIAB55t/rcxCAPPPv1Tm4ByDP/HttDu7XAOSZf6/NwfUCgETz75UxAECq+ffyNnDmQwKAyubfCwF/AJBr/l35mABAdfMPgOzzD4Av60cZ8w+Ar5p/28dC5h8AX/P4362amAYAOQF0T4//xcw/AD798a8frv88AoCcADb9+ls9/gOwG/u3P4tv9fgPwNjzr/mO1x+A0eZfKb/9AcD8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8AyD5/PsFYNE9AJBv/v36A+L5BV9CDkB18++XgElTrIAw/z5FwLQ9bbYA5Jp/8c9XyRwfOgBSzb/nLxL5eegAyDT/4tkbxYY3i24ASDT/4sWrZPrjBoA88+8VAW1xAsL8+8y7wJ/FzcEw/z7zM2Ba3BwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/cc/CwAXb9fzWfz2ZlS/HHouebDHDx1dQHY7u+XfravqO27ugD07eqSltW/ICLmF52I1WZf1y1g25/Od3xc1b4ShzeH948XnIpTfQ+Bm/OtjwkA3N3/e33Bucj5kqhTCgBFfXkEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAFwKYzK6uAaAeAFOfAKkBNLFYXd0yJhMAqgAwvIB9fbq64/By+wkAFQB4egF/v7m+U3s3/rcbAfDpAIa38677W968un78LUcDwCcDmMXqtm/iGl5xfzf6TQCALwFw06uXtwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgEwKR6AAsA3j7lP3/DKS8LwM1HkwPAfr0AIDGA33IPKArAZFrYHaAwAE/3gOmkYgDFfQAUBmDXHduxd0BJAGaxfHjYAvDeWT8uY14IgNGfSGZN0x7L+gAoD8BDv4ymGfGsN7E8djc9kBzbeTMigL+Gj7birn9xAHbdz241icmsmYxVE+1pfcP1PwwUZ3+NdRSz4fIvy7v+5QHYbf9+bJcjL4H2cXv908hh5KNYrP5V3vUvEMButz4e29XybnE3Uou7xWrzcCXDvl3ORzuC4RhWq/vTrrzrXySAXbc9nvb3o7a9EsDfI///96fTYfNjB8ClBDa7w5j1Vx/Bj0M/5gHsN5ttkWe6UABPH8Kj9h0PIDkAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAABwCgAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIgPT9Bwe/WMD1j5JHAAAAAElFTkSuQmCC", sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
-  const l = document.createElement("link");
-  l.rel = "manifest"; l.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
-  document.head.append(l);
-})();
-
-window.addEventListener("online", () => { if (pin) refresh(); });
-window.addEventListener("offline", () => { if (pin) setBanner(lastSync ? `You are offline. Showing the list saved at ${clock(lastSync)}.` : "You are offline."); });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) return stopMic();
-  if (pin && Date.now() - lastSync > 120000) refresh();
-});
-setInterval(() => { if (today() !== lastDay) { lastDay = today(); if (pin) { render(); refresh(); } } }, 30000); // roll over at midnight IST
-
-function start() {
-  $("splash").remove();
-  drawPin();
-  if (!pin) { $("lock").hidden = false; return; }
-  try {
-    const c = JSON.parse(store.get("cache"));
-    leads = c.leads; lastSync = c.at;
-    if (lastSync) { loadedOnce = true; pickFirstTab(); }
-  } catch { leads = []; }
-  showApp();
-  refresh(); render();
-}
-(function waitForStyles(tries) {
-  // Tailwind is ready once a utility class takes effect
-  if (getComputedStyle($("toasts")).position === "fixed") return start();
-  if (window.__twFailed || tries > 200) {
-    $("splashMsg").innerHTML = 'Couldn\'t load the app. Check your internet.<br><button onclick="location.reload()" style="margin-top:18px;padding:12px 26px;border:0;border-radius:12px;background:#fff;color:#17496b;font:600 16px system-ui">Try again</button>';
-    return;
+  async function deleteCurrentLead() {
+    if (!editingLeadId) return;
+    if (!confirm("Delete this lead permanently from Google Sheet?")) return;
+    const btn = document.getElementById("deleteBtn");
+    btn.disabled = true; btn.textContent = "Deleting...";
+    try {
+      const res = await postApi({ action: "delete", id: editingLeadId });
+      if (res.status === "success") {
+        closeLeadModal();
+        await loadLeads(false);
+        showToast("Lead deleted");
+      } else {
+        alert("Delete failed: " + (res.message || "Unknown error"));
+      }
+    } catch (err) {
+      alert("Network error while deleting.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Delete";
+    }
   }
-  setTimeout(waitForStyles, 50, tries + 1);
-})(0);
+
+  // ---------- GEMINI AUDIO AI AUTO-FILL (MOBILE-SAFE & EDITABLE) ----------
+  function setAudioStatus(type, msg) {
+    const el = document.getElementById("audioStatus");
+    el.className = "audio-status " + type;
+    el.textContent = msg;
+  }
+
+  function triggerAudioPick() {
+    const key = (localStorage.getItem(LS.GEMINI_KEY) || "").trim();
+    if (!key) {
+      setAudioStatus("err", "Gemini API Key not set. Open Settings (⚙️) → paste your Gemini API key → Save.");
+      return;
+    }
+    document.getElementById("audioFileInput").click();
+  }
+
+  function getSafeAudioMime(file) {
+    const name = (file.name || "").toLowerCase();
+    const ext = name.includes(".") ? name.split(".").pop() : "";
+    if (ext === "amr" || ext === "3gp") {
+      return { error: "AMR/3GP recording format is not supported by Gemini AI. Please change your call recorder format to MP3 or M4A." };
+    }
+    const map = {
+      mp3: "audio/mp3",
+      m4a: "audio/mp4",
+      mp4: "audio/mp4",
+      wav: "audio/wav",
+      aac: "audio/aac",
+      ogg: "audio/ogg",
+      opus: "audio/ogg",
+      webm: "audio/webm",
+      flac: "audio/flac"
+    };
+    if (map[ext]) return { mime: map[ext] };
+    if (file.type && file.type.startsWith("audio/") && file.type !== "audio/x-m4a") {
+      return { mime: file.type };
+    }
+    return { mime: "audio/mp4" };
+  }
+
+  function readFileBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        const idx = res.indexOf(",");
+        if (idx === -1) reject(new Error("Could not read audio data."));
+        else resolve(res.slice(idx + 1));
+      };
+      reader.onerror = () => reject(new Error("Failed to read audio file from device."));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function detectWorkingFlashModel(apiKey, forceRefresh) {
+    const cached = localStorage.getItem(LS.GEMINI_MODEL);
+    if (cached && !forceRefresh) return cached;
+
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}: ${(data.error && data.error.message) || "Invalid Gemini API key"}`);
+    }
+    const models = (data.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+      .map(m => m.name.replace(/^models\//, ""));
+
+    const preferred = [
+      "gemini-2.5-flash",
+      "gemini-2.0-flash",
+      "gemini-2.5-flash-lite",
+      "gemini-2.0-flash-lite"
+    ];
+    let chosen = preferred.find(p => models.includes(p));
+    if (!chosen) chosen = models.find(m => m.includes("flash") && !m.includes("tts") && !m.includes("image"));
+    if (!chosen) chosen = models[0];
+    if (!chosen) throw new Error("No compatible Gemini models found for this API key.");
+
+    localStorage.setItem(LS.GEMINI_MODEL, chosen);
+    return chosen;
+  }
+
+  async function handleAudioUpload(event) {
+    const input = event.target;
+    const file = input.files && input.files[0];
+    input.value = ""; // allow re-picking same file
+    if (!file) return;
+
+    const apiKey = (localStorage.getItem(LS.GEMINI_KEY) || "").trim();
+    if (!apiKey) {
+      setAudioStatus("err", "Gemini API Key missing. Open Settings (⚙️) to add it.");
+      return;
+    }
+
+    const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+    if (file.size > 15 * 1024 * 1024) {
+      setAudioStatus("err", `File is too large (${sizeMB} MB). Please upload audio under 15 MB.`);
+      return;
+    }
+
+    const mimeCheck = getSafeAudioMime(file);
+    if (mimeCheck.error) {
+      setAudioStatus("err", mimeCheck.error);
+      return;
+    }
+
+    try {
+      setAudioStatus("info", `1/3 Reading audio file (${sizeMB} MB, ${mimeCheck.mime})...`);
+      const base64Audio = await readFileBase64(file);
+
+      setAudioStatus("info", "2/3 Connecting to Gemini AI...");
+      let model = await detectWorkingFlashModel(apiKey, false);
+
+      const todayIST = getTodayIST();
+      const promptText = `You are a Tamil/Tanglish Real Estate CRM assistant in Tamil Nadu (IST timezone). Today's date is ${todayIST}.
+Listen carefully to this phone call audio and return ONLY valid JSON with these exact keys (use empty string "" if not clearly mentioned):
+{
+  "name": "Customer name if clearly spoken",
+  "phone": "10-digit phone number if spoken",
+  "property": "Property type/location (e.g. 2BHK Vengamedu, 5 cent plot Palladam)",
+  "budget": "Budget in plain words without hyphen (use '40 to 50 Lakhs' instead of '40-50')",
+  "status": "One of: New Inquiry, Follow-up, Site Visit, Negotiation, Closed, Dropped (or empty string)",
+  "followUpDate": "YYYY-MM-DD based on today ${todayIST} if callback/visit date mentioned, else empty string",
+  "followUpTime": "24-hour HH:mm if a specific callback/visit time is mentioned (e.g. '4 manikku' -> '16:00', 'evening 6:30' -> '18:30'), else empty string",
+  "summary": "Short 1-2 line Tamil/Tanglish summary of what customer wants and next step",
+  "heard": "Brief transcript/points of key Tamil/Tanglish details heard (budget, area, date/time) so user can verify"
+}`;
+
+      const callGemini = async (modelName) => {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inline_data: { mime_type: mimeCheck.mime, data: base64Audio } }
+              ]
+            }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        const json = await resp.json();
+        return { resp, json };
+      };
+
+      setAudioStatus("info", `2/3 Sending audio to Gemini AI (${model})...`);
+      let { resp, json } = await callGemini(model);
+
+      if (resp.status === 404 || resp.status === 400) {
+        model = await detectWorkingFlashModel(apiKey, true);
+        setAudioStatus("info", `2/3 Retrying with ${model}...`);
+        ({ resp, json } = await callGemini(model));
+      }
+
+      if (!resp.ok) {
+        const errMsg = (json && json.error && json.error.message) ? json.error.message : JSON.stringify(json).slice(0, 220);
+        throw new Error(`HTTP ${resp.status}: ${errMsg}`);
+      }
+
+      setAudioStatus("info", "3/3 Extracting lead details...");
+      const parts = (json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts) || [];
+      const rawText = parts.filter(p => !p.thought && p.text).map(p => p.text).join("\n").trim();
+      const cleanedJson = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+
+      let extracted;
+      try {
+        extracted = JSON.parse(cleanedJson);
+      } catch (parseErr) {
+        throw new Error("Could not parse AI JSON. Raw output: " + rawText.slice(0, 200));
+      }
+
+      applyAiExtractedData(extracted);
+      setAudioStatus("ok", `Done (${model})! Check yellow highlighted fields and tap Save Lead.`);
+    } catch (err) {
+      setAudioStatus("err", "AI Audio Failed — " + (err.message || String(err)));
+    }
+  }
+
+  function applyAiExtractedData(ai) {
+    // Save snapshot for Undo
+    preAiSnapshot = {
+      fName: document.getElementById("fName").value,
+      fPhone: document.getElementById("fPhone").value,
+      fProperty: document.getElementById("fProperty").value,
+      fBudget: document.getElementById("fBudget").value,
+      fStatus: document.getElementById("fStatus").value,
+      fDate: document.getElementById("fDate").value,
+      fTime: document.getElementById("fTime").value,
+      fNotes: document.getElementById("fNotes").value
+    };
+
+    const isExisting = !!editingLeadId;
+    let changedAny = false;
+
+    const setField = (id, val, protectIfFilled) => {
+      const clean = String(val || "").trim();
+      if (!clean) return;
+      const el = document.getElementById(id);
+      if (protectIfFilled && el.value.trim() !== "") return;
+      if (el.value !== clean) {
+        el.value = clean;
+        el.classList.add("ai-filled");
+        changedAny = true;
+      }
+    };
+
+    // Never overwrite existing Name or Phone on existing leads
+    setField("fName", ai.name, isExisting);
+    setField("fPhone", ai.phone, isExisting);
+    setField("fProperty", ai.property, false);
+    setField("fBudget", sanitizeBudget(ai.budget), false);
+
+    const validStatuses = ["New Inquiry","Follow-up","Site Visit","Negotiation","Closed","Dropped"];
+    if (ai.status && validStatuses.includes(ai.status.trim())) {
+      setField("fStatus", ai.status.trim(), false);
+    }
+    if (ai.followUpDate && /^\d{4}-\d{2}-\d{2}$/.test(ai.followUpDate.trim())) {
+      setField("fDate", ai.followUpDate.trim(), false);
+    }
+    if (ai.followUpTime && /^\d{2}:\d{2}$/.test(ai.followUpTime.trim())) {
+      setField("fTime", ai.followUpTime.trim(), false);
+    }
+
+    // Never overwrite old notes — append with date tag
+    const summary = String(ai.summary || "").trim();
+    if (summary) {
+      const notesEl = document.getElementById("fNotes");
+      const entry = `[${getShortTodayLabel()} Call] ${summary}`;
+      notesEl.value = notesEl.value.trim() ? (notesEl.value.trim() + "\n" + entry) : entry;
+      notesEl.classList.add("ai-filled");
+      changedAny = true;
+    }
+
+    if (ai.heard) {
+      document.getElementById("aiHeardText").textContent = ai.heard;
+      document.getElementById("aiHeardBox").classList.remove("hidden");
+    }
+    if (changedAny) {
+      document.getElementById("aiReviewBanner").classList.remove("hidden");
+      checkDuplicatePhone();
+    }
+  }
+
+  function undoAiFill() {
+    if (!preAiSnapshot) return;
+    Object.keys(preAiSnapshot).forEach(id => {
+      const el = document.getElementById(id);
+      el.value = preAiSnapshot[id];
+      el.classList.remove("ai-filled");
+    });
+    document.getElementById("aiReviewBanner").classList.add("hidden");
+    preAiSnapshot = null;
+    showToast("AI changes undone");
+  }
+
+  // ---------- SETTINGS & TEST KEY ----------
+  function openSettings() {
+    document.getElementById("sStaff").value = localStorage.getItem(LS.STAFF) || "";
+    document.getElementById("sCompany").value = localStorage.getItem(LS.COMPANY) || "Seyon Illam";
+    document.getElementById("sWaLang").value = localStorage.getItem(LS.WA_LANG) || "tanglish";
+    document.getElementById("sGeminiKey").value = localStorage.getItem(LS.GEMINI_KEY) || "";
+    document.getElementById("sApiUrl").value = getApiUrl();
+    document.getElementById("keyTestStatus").className = "audio-status hidden";
+    document.getElementById("settingsModalWrap").classList.remove("hidden");
+  }
+  function closeSettings() {
+    document.getElementById("settingsModalWrap").classList.add("hidden");
+  }
+  function saveSettings() {
+    localStorage.setItem(LS.STAFF, document.getElementById("sStaff").value.trim());
+    localStorage.setItem(LS.COMPANY, document.getElementById("sCompany").value.trim() || "Seyon Illam");
+    localStorage.setItem(LS.WA_LANG, document.getElementById("sWaLang").value);
+    localStorage.setItem(LS.GEMINI_KEY, document.getElementById("sGeminiKey").value.trim());
+    const apiUrl = document.getElementById("sApiUrl").value.trim();
+    if (apiUrl) localStorage.setItem(LS.API_URL, apiUrl);
+    localStorage.removeItem(LS.GEMINI_MODEL);
+    updateStaffBanner();
+    closeSettings();
+    showToast("Settings saved!");
+  }
+
+  async function testGeminiKey() {
+    const key = document.getElementById("sGeminiKey").value.trim();
+    const box = document.getElementById("keyTestStatus");
+    if (!key) {
+      box.className = "audio-status err";
+      box.textContent = "Please paste a Gemini API key first.";
+      return;
+    }
+    box.className = "audio-status info";
+    box.textContent = "Testing API key...";
+    try {
+      const model = await detectWorkingFlashModel(key, true);
+      localStorage.setItem(LS.GEMINI_KEY, key);
+      box.className = "audio-status ok";
+      box.textContent = "Working! Found model: " + model;
+    } catch (err) {
+      box.className = "audio-status err";
+      box.textContent = "Key Error — " + (err.message || String(err));
+    }
+  }
+
+  // ---------- TOAST ----------
+  function showToast(msg, calUrl) {
+    const el = document.getElementById("toast");
+    clearTimeout(toastTimer);
+    el.innerHTML = `<span>${escHtml(msg)}</span>` +
+      (calUrl ? `<a class="toast-cal" href="${calUrl}" target="_blank" rel="noopener">🔔 Set Reminder</a>` : "");
+    el.classList.remove("hidden");
+    toastTimer = setTimeout(() => el.classList.add("hidden"), calUrl ? 6500 : 2800);
+  }
+
+  initApp();
 </script>
 </body>
 </html>
