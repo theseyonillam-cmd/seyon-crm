@@ -55,8 +55,6 @@
     .field::placeholder { color: #7a8a95; }
     .field:focus { @apply border-brand; outline: 2px solid #17496b; outline-offset: -1px; }
     .field.bad { border-color: #c0261c; }
-    .field.ai { box-shadow: 0 0 0 2px #7c4fd0; border-color: #7c4fd0; }
-    .ai-ring { outline: 2px solid #7c4fd0; outline-offset: 5px; }
     .lbl { @apply mb-1.5 block text-sm font-semibold text-ink; }
     .err { @apply mt-1.5 text-sm font-medium text-red-700; }
     .btn { @apply flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold transition-transform active:scale-[.98] disabled:opacity-60; }
@@ -86,6 +84,8 @@
     .sheet-head h2 { @apply text-xl font-bold; }
     .sheet-body { @apply min-h-0 flex-1 overflow-y-auto px-5 pt-2 pb-5; overscroll-behavior: contain; }
     .sheet-foot { @apply border-t border-line bg-white px-5 pt-3 sm:rounded-b-2xl; padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+    details[open] .chev { transform: rotate(180deg); }
+    summary { list-style: none; } summary::-webkit-details-marker { display: none; }
     .key { @apply grid size-18 place-items-center rounded-full bg-white/10 text-3xl font-medium text-white active:bg-white/30; }
     .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
   }
@@ -116,6 +116,8 @@
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12zM17 9l-5 6M12 9l5 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
@@ -222,11 +224,20 @@
   <div class="back" data-close></div>
   <form id="leadForm" class="panel" novalidate>
     <div class="sheet-head"><h2 id="leadTitle" class="truncate">Add Lead</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div id="aiBanner" hidden class="flex items-center justify-between gap-3 border-y border-yellow-400 bg-yellow-50 py-2 pr-3 pl-5" role="status">
+      <p class="text-sm font-semibold text-yellow-950">AI filled the highlighted fields — check &amp; edit before saving</p>
+      <button type="button" id="btnUndoAi" class="flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-yellow-600 bg-white px-3 text-sm font-bold whitespace-nowrap text-yellow-950 active:bg-yellow-100"><svg class="ico" style="width:1.1rem;height:1.1rem"><use href="#i-undo"/></svg>Undo AI Fill</button>
+    </div>
     <div class="sheet-body" id="leadBody">
       <div class="mb-5">
         <button type="button" id="btnAudio" class="btn w-full border border-[#cdbdf0] bg-[#f3eefd] text-[#4c2a94]"><svg class="ico"><use href="#i-wave"/></svg><span id="audioLabel">Upload Call Audio (AI Auto-Fill)</span></button>
         <input id="audioFile" type="file" hidden accept="audio/*,.mp3,.m4a,.wav,.amr,.ogg,.aac">
         <p id="audioNote" class="mt-1.5 text-center text-[13px] text-sub">The recording is sent to Google Gemini using your own API key.</p>
+        <p id="audioErr" hidden class="mt-2 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-900" role="alert"></p>
+        <details id="heard" hidden class="mt-2 rounded-xl border border-line bg-white">
+          <summary class="flex min-h-11 cursor-pointer items-center justify-between px-4 text-sm font-bold">What AI Heard<svg class="ico chev"><use href="#i-down"/></svg></summary>
+          <div id="heardBody" class="border-t border-line px-4 py-3 text-sm"></div>
+        </details>
       </div>
 
       <div id="blockWho" class="space-y-4 pb-5">
@@ -859,7 +870,7 @@ function openLead(l) {
       confirmBox({ title: "Discard what you entered?", text: "This lead has changes that are not saved.", yes: "Discard", no: "Keep editing", bad: true }).then(y => y && closeSheet(true));
       return false;
     },
-    onClose() { stopMic(); formRun++; aiAbort?.abort(); }
+    onClose() { stopMic(); formRun++; aiAbort?.abort(); clearAi(); }
   });
 }
 $("btnAdd").onclick = () => openLead(null);
@@ -961,7 +972,21 @@ document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { const 
 let aiAbort = null;
 const MIME = { mp3: "audio/mp3", m4a: "audio/mp4", mp4: "audio/mp4", wav: "audio/wav", amr: "audio/amr", ogg: "audio/ogg", opus: "audio/ogg", aac: "audio/aac", flac: "audio/flac", "3gp": "audio/3gpp" };
 const extOf = n => (n.match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
-function clearAi() { document.querySelectorAll(".ai, .ai-ring").forEach(x => x.classList.remove("ai", "ai-ring")); $("audioNote").textContent = "The recording is sent to Google Gemini using your own API key."; }
+const AI_MARK = ["bg-yellow-50", "border-yellow-400", "ring-1", "ring-yellow-400"];
+let aiUndo = null; // values the form held before AI touched them, by field id
+function aiMark(id, on) {
+  const el = $(id);
+  AI_MARK.forEach(c => el.classList.toggle(c, on));
+  if (id === "statusGrid") ["border", "p-2"].forEach(c => el.classList.toggle(c, on));
+}
+function audioError(msg) { $("audioErr").textContent = msg; $("audioErr").hidden = !msg; }
+function clearAi() {
+  for (const id in aiUndo) aiMark(id, false);
+  aiUndo = null;
+  $("aiBanner").hidden = true; $("heard").hidden = true; $("heardBody").innerHTML = "";
+  audioError("");
+}
+const formatNote = ext => `This ${ext ? "." + ext : "audio"} recording can't be read. Set your call recorder to save as MP3 or M4A, or convert this file to MP3 or M4A, then upload it again. You can still type the details below.`;
 
 $("btnAudio").onclick = async () => {
   if (aiAbort) { aiAbort.abort(); return; }
@@ -974,10 +999,11 @@ $("btnAudio").onclick = async () => {
 $("audioFile").onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
   const ext = extOf(file.name);
-  if (!MIME[ext] && !file.type.startsWith("audio/")) return toast("Choose an audio file (mp3, m4a, wav, amr, ogg or aac)", true);
+  audioError("");
+  if (!MIME[ext] && !file.type.startsWith("audio/")) return audioError(formatNote(ext));
   if (!file.size) return toast("This audio file is empty", true);
   if (file.size > MAX_AUDIO_BYTES) return toast("This recording is over 14 MB. Choose a shorter one.", true);
-  stopMic(); clearAi();
+  stopMic();
   const run = formRun, ac = aiAbort = new AbortController();
   const timer = setTimeout(() => ac.abort("timeout"), 180000);
   $("audioLabel").textContent = "Listening to the call… tap to cancel";
@@ -987,7 +1013,11 @@ $("audioFile").onchange = async e => {
     if (run === formRun) fillFromAi(out);
   } catch (err) {
     if (run === formRun) {
-      if (!ac.signal.aborted) toast(err.message, true);
+      if (!ac.signal.aborted) {
+        const bad = err.unreadable || (["amr", "3gp"].includes(ext) && err.code >= 500);
+        audioError(bad ? formatNote(ext) : err.message);
+        toast(bad ? `Can't read this .${ext || "audio"} file. Use MP3 or M4A.` : err.message, true);
+      }
       else if (ac.signal.reason === "timeout") toast("Gemini took too long. Try again.", true);
     }
   } finally {
@@ -1006,12 +1036,15 @@ Today is ${day}, ${t} (India time).
 
 Return ONLY valid JSON with these keys:
 - "name": the BUYER's name in English letters. Not the staff member's name.
+- "phone": the BUYER's phone number, digits only, and only if it is spoken in full in the call.
 - "property": the property discussed (type, size, location), short, in English letters.
-- "budget": the buyer's budget, for example "45 Lakhs" or "40 to 50 Lakhs".
+- "budget": the buyer's budget, for example "45 Lakhs" or "40 to 50 Lakhs". Not the seller's asking price.
 - "status": exactly one of ${STATUSES.map(s => `"${s.name}"`).join(", ")}.
   Missed - Retry = no real conversation happened. New Inquiry = first enquiry. Warm - Discussion = interested, still discussing. Visit Scheduled = a site visit date was fixed. Hot - Post Visit = already visited and still interested. Dropped = clearly not interested.
-- "followUpDate": YYYY-MM-DD, the next date to contact the buyer or the site visit date. Work out words like "naalaikku", "Sunday" or "next week" from today's date. If none was said, choose a sensible date within 3 days. Never earlier than today.
-- "notes": a short 2-line summary in Tamil or Tanglish. Line 1: what the buyer needs. Line 2: objections or doubts.
+- "followUpDate": YYYY-MM-DD, the next contact date or site visit date agreed in the call. Work out words like "naalaikku", "Sunday" or "next week" from today's date. If no day was said, use null. Do not choose one yourself.
+- "notes": a short 2-line summary in Tamil or Tanglish. Line 1: what the buyer needs. Line 2: objections or doubts. Do not add a date or heading.
+- "propertyWords", "budgetWords", "statusWords", "dateWords": the exact words spoken in the call that prove each value above, as said (maximum 12 words each). Use null if the call has no clear words for it.
+- "heard": the 2 to 4 most important sentences of the call as spoken, in Tamil or Tanglish, keeping every number, price and date exactly as said.
 
 Use null for anything not said in the call. Do not guess names, numbers or prices.`;
 }
@@ -1022,7 +1055,7 @@ async function askGemini(b64, mime, signal) {
     contents: [{ role: "user", parts: [{ inline_data: { mime_type: mime, data: b64 } }, { text: aiPrompt() }] }],
     generationConfig: {
       responseMimeType: "application/json",
-      responseSchema: { type: "OBJECT", properties: { name: str, property: str, budget: str, status: { ...str, enum: STATUSES.map(s => s.name) }, followUpDate: str, notes: str } }
+      responseSchema: { type: "OBJECT", properties: { name: str, phone: str, property: str, budget: str, status: { ...str, enum: STATUSES.map(s => s.name) }, followUpDate: str, notes: str, propertyWords: str, budgetWords: str, statusWords: str, dateWords: str, heard: str } }
     }
   });
   const saved = store.get("model");
@@ -1051,7 +1084,7 @@ async function askGemini(b64, mime, signal) {
   const err = new Error(last.code === 429 ? "Gemini's usage limit is reached for this key. Try again later." :
     last.code >= 500 ? "Gemini is busy right now. Try again in a minute." :
     last.code === 403 || last.code === 404 ? "This API key can't use the Gemini audio models." : "Gemini couldn't read this audio file.");
-  err.format = last.code === 400;
+  err.format = last.code === 400; err.code = last.code;
   throw err;
 }
 async function readCall(file, mime, signal) {
@@ -1060,7 +1093,7 @@ async function readCall(file, mime, signal) {
     if (!e.format || mime === "audio/wav") throw e;
     let wav;
     try { wav = await toWav(file); }
-    catch { throw new Error(`This .${extOf(file.name) || "audio"} recording can't be read. Set your call recorder to save as MP3 or M4A.`); }
+    catch { throw Object.assign(new Error("This recording can't be read."), { unreadable: true }); }
     if (wav.size > MAX_AUDIO_BYTES) throw new Error("This recording is too long. Choose a shorter one.");
     return askGemini(await toBase64(wav), "audio/wav", signal);
   }
@@ -1080,22 +1113,78 @@ async function toWav(file) {
   for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
   return new Blob([v], { type: "audio/wav" });
 }
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const callTag = () => { const [, m, d] = today().split("-"); return `[${+d} ${MONTHS[m - 1]} Call]`; };
+const getField = id => id === "statusGrid" ? formStatus() : $(id).value;
+const setField = (id, v) => { if (id === "statusGrid") setStatus(v); else $(id).value = v; };
+// Voice typing rewrites Notes from its own copy, so it must be fully off before Notes changes here
+function dropMic() { stopMic(); try { rec?.abort(); } catch {} rec = null; }
+
+/* Only fills the form. Nothing is sent to the Google Sheet until the user taps Save. */
 function fillFromAi(o) {
+  dropMic();
   const clean = v => v == null || /^(null|n\/a|unknown|not mentioned|none)$/i.test(String(v).trim()) ? "" : String(v).trim();
-  let n = 0;
-  const put = (id, val) => { if (val) { $(id).value = val; $(id).classList.add("ai"); n++; } };
-  if (!$("fName").value.trim()) put("fName", clean(o.name)); // never replace a name you already have
-  put("fProperty", clean(o.property)); put("fBudget", clean(o.budget));
-  const st = matchStatus(o.status);
-  if (st) { setStatus(st); $("statusGrid").classList.add("ai-ring"); n++; }
-  const d = clean(o.followUpDate);
-  if (isYmd(d) && d >= today()) { put("fDate", d); fieldErr("fDate", ""); }
-  const notes = clean(o.notes), had = $("fNotes").value.trim();
-  if (notes) put("fNotes", had ? had + "\n" + notes : notes);
-  drawDate();
-  if (n) { $("audioNote").textContent = "Filled from the call. Check the purple fields, then tap Save."; toast("Details filled from the call"); }
-  else toast("No lead details were found in this call", true);
+  const ai = {}; for (const k in o) ai[k] = clean(o[k]);
+  const updating = !!editing, before = {}, rows = [];
+
+  const put = (id, val) => {
+    const old = getField(id);
+    if (old === val) return;
+    before[id] = old; setField(id, val); aiMark(id, true);
+  };
+  // Shows what was heard, and says so when the form value was kept
+  const row = (label, val, words, kept) => rows.push({ label, val, words, kept });
+
+  // Name and Phone: only into an empty box
+  for (const [id, label, val] of [["fName", "Name", ai.name], ["fPhone", "Phone", phoneOk(ai.phone) ? phoneSave(ai.phone) : ""]]) {
+    if (!val) continue;
+    const old = getField(id).trim();
+    if (!old) put(id, val);
+    const same = id === "fPhone" ? phoneDigits(old) === phoneDigits(val) : old.toLowerCase() === val.toLowerCase();
+    row(label, id === "fPhone" ? phoneShow(val) : val, "", old && !same ? old : "");
+  }
+  // Property and Budget: a saved or typed value changes only when the call has clear words for it
+  for (const [id, label, val, words] of [["fProperty", "Property", ai.property, ai.propertyWords], ["fBudget", "Budget", cleanBudget(ai.budget || ""), ai.budgetWords]]) {
+    const old = getField(id).trim(), use = val && (words || (!updating && !old));
+    if (use && val !== old) put(id, val);
+    row(label, val, words, val && !use && val !== old ? old || "blank" : "");
+  }
+  const day = isYmd(ai.followUpDate) ? ai.followUpDate : "", oldDay = getField("fDate");
+  const useDay = day >= today() && (ai.dateWords || (!updating && !oldDay));
+  if (useDay) put("fDate", day);
+  row("Follow-up", day && fmtDate(day), ai.dateWords, day && !useDay && day !== oldDay ? (oldDay ? fmtDate(oldDay) : "blank") : "");
+  const st = matchStatus(ai.status), oldSt = formStatus();
+  if (st) {
+    const use = ai.statusWords || !updating;
+    if (use) put("statusGrid", st);
+    row("Status", st, ai.statusWords, !use && st !== oldSt ? oldSt || "blank" : "");
+  }
+  // Notes: always added below what is already there
+  if (ai.notes) {
+    const old = getField("fNotes"), line = `${callTag()} ${ai.notes.replace(/^\[[^\]]*\]\s*/, "")}`;
+    put("fNotes", old.trim() ? old.replace(/\n?$/, "\n") + line : line);
+  }
+
+  // A second recording keeps the first "before" values, so Undo goes back to before any AI fill
+  if (Object.keys(before).length) aiUndo = { ...before, ...aiUndo };
+  $("aiBanner").hidden = !aiUndo;
+  for (const [id, err] of [["fPhone", "fPhone"], ["fDate", "fDate"]]) if (id in before) fieldErr(err, "");
+  drawDate(); dupHint($("fPhone"), $("fDup"), editing?.key);
+
+  $("heardBody").innerHTML = `<dl class="space-y-2">${rows.map(x => `<div class="grid grid-cols-[5.25rem_1fr] gap-2"><dt class="text-sub">${x.label}</dt><dd class="min-w-0 break-words">${x.val ? `<b>${esc(x.val)}</b>` : '<span class="text-sub">Not mentioned</span>'}${x.words ? `<span class="block text-sub">“${esc(x.words)}”</span>` : ""}${x.kept ? `<span class="block font-medium text-amber-800">Not used. Kept: ${esc(x.kept)}</span>` : ""}</dd></div>`).join("")}</dl>${ai.heard ? `<p class="mt-3 border-t border-line pt-3 break-words whitespace-pre-line">${esc(ai.heard)}</p>` : ""}`;
+  $("heard").hidden = false; $("heard").open = true;
+  if (!Object.keys(before).length) toast("Nothing new to fill from this call");
 }
+$("btnUndoAi").onclick = () => {
+  if (!aiUndo) return;
+  dropMic();
+  for (const id in aiUndo) { setField(id, aiUndo[id]); aiMark(id, false); }
+  aiUndo = null;
+  $("aiBanner").hidden = true;
+  drawDate(); dupHint($("fPhone"), $("fDup"), editing?.key);
+  $("btnAudio").focus({ preventScroll: true });
+  toast("AI fill undone");
+};
 
 /* ============ Settings ============ */
 function openSettings(focusOn) {
