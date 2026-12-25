@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Real Estate CRM</title>
+<meta name="description" content="Lead follow-up tracker for the sales team">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+
+<!-- Add to Home Screen -->
+<meta name="application-name" content="Real Estate CRM">
+<meta name="apple-mobile-web-app-title" content="Real Estate CRM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#17496b">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAYFBMVEX////+///9/v78/f38/P37/P37/Pzn7PDAztefs8GLpLVsjKFTeJExXnwcTW4bTG4bTG0aTG0aS20ZS2wZSmwYSmsYSWsXSWsWSWsUR2kPQ2YNQWULP2MJPmIGPGAFO2D5fc3bAAAEBElEQVR42u3c63KbMBAF4EVczB0MyLa4vv9bVjhpgm1MQQUiMuf8bIaxvgG2Wgmg68FDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAd/KcHxnAeVXdiuMCeNH6XiWyowLya+MTuUKkxwSkovTIdsiN6/iIgKSKXbKIbDpFbXw8QFJHJzl4ugvCJj0aIG7+jp/IJBZ06XM5vaSDcM0APOlCRw78M4yR3/HHcnoR7SCCawUoeBswYkQDwVM5vYjYHyRSFmwByEXl92MexLDJy8vBjVCU0fDvYZPpAzjfy6dBj+nLaZUMAfZXHDus9QHEffl06CV9OW3i0TPASCPAvfxYNBJTltMu0R2QtuFX+XwVOEH7OTvVFMDl+Afl8znMoKD5KKd6AnjWBWQwehtmkdfcMl0BmWiey+dLLHKvfTnVEXAubx6ZBk3HJjeqEx0BaTlePsfKaZ3oB4j72eeM8fdXkSynsW6AuJPl06RZ6ctpJ7QCyPIzVT5fihHJ2alOAF40ARGj2WEm+ZGlDeDevJsLxi9npya5ji6AdHT2OeMy0gQg1xzc8dnbbMGPApJB86uanwQkTfjf4/9BAE+7wJ5fPrUDFLzzGWN0VEDWl58Vxv9TgLO4KZRPfQDvmvejAOL2XfOuBKj2BiT97HOl8csy5ncZ3xPAs2bJ7HPGKfBrOaXaDVDk7XTzrnAOVLeiSK1598hac/z3VvlWJvsA0pJ7K14+38sVkcpWFKltHdm0eu5rp8n2gPnN+/Jz4ITLN9Now+Z9eS0yR7aiVgX0a4fOVuP/2IpqF5bTRYDiWi9r3hUEXrmsnC4B5Ld6afOuUk4vZboNQDbvcvZm0LZZurNPmzfvy4vRKeri9QFrNO+zBWGbrg3I+q0jh33G2OgW/ogtd/ZbzlcF5P3a4Z7x68uagLwKTsNs8j+x8/ATfsnXPAO3KB6k8ta/G+RiqRj+RlSsew+IQYpuG0D98Csr38QX/p243QZQnQc/wjdsaNKtAPlOHRkAAAAAAAAA/HYAs0zrIaZlHgnAZv+jngCDTu5ryDgKoJ/aN3XzkLpupleE9QLINc7sKfHjs8aaA4L6/LKqdyxAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD7AD5bH8Bcpbc4lJ5er8PJh4+VAI585jXd7f2BSj7+/T7yQx2vYymqyJ4KnWKl76soAbiQT2BOxX0dSy6/tzJ5SFTm+72CUogq9KcSPT/xxkU0eUAoymzPl4B4UcuvAnXjkX8YuRrE+wPkEaqv0Ki/hpWnUxm7ms9TB2T4VCEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAv/MHax+W2MuYxaMAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAYFBMVEX////+///9/v78/f38/P37/P37/Pzn7PDAztefs8GLpLVsjKFTeJExXnwcTW4bTG4bTG0aTG0aS20ZS2wZSmwYSmsYSWsXSWsWSWsUR2kPQ2YNQWULP2MJPmIGPGAFO2D5fc3bAAAEBElEQVR42u3c63KbMBAF4EVczB0MyLa4vv9bVjhpgm1MQQUiMuf8bIaxvgG2Wgmg68FDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAd/KcHxnAeVXdiuMCeNH6XiWyowLya+MTuUKkxwSkovTIdsiN6/iIgKSKXbKIbDpFbXw8QFJHJzl4ugvCJj0aIG7+jp/IJBZ06XM5vaSDcM0APOlCRw78M4yR3/HHcnoR7SCCawUoeBswYkQDwVM5vYjYHyRSFmwByEXl92MexLDJy8vBjVCU0fDvYZPpAzjfy6dBj+nLaZUMAfZXHDus9QHEffl06CV9OW3i0TPASCPAvfxYNBJTltMu0R2QtuFX+XwVOEH7OTvVFMDl+Afl8znMoKD5KKd6AnjWBWQwehtmkdfcMl0BmWiey+dLLHKvfTnVEXAubx6ZBk3HJjeqEx0BaTlePsfKaZ3oB4j72eeM8fdXkSynsW6AuJPl06RZ6ctpJ7QCyPIzVT5fihHJ2alOAF40ARGj2WEm+ZGlDeDevJsLxi9npya5ji6AdHT2OeMy0gQg1xzc8dnbbMGPApJB86uanwQkTfjf4/9BAE+7wJ5fPrUDFLzzGWN0VEDWl58Vxv9TgLO4KZRPfQDvmvejAOL2XfOuBKj2BiT97HOl8csy5ncZ3xPAs2bJ7HPGKfBrOaXaDVDk7XTzrnAOVLeiSK1598hac/z3VvlWJvsA0pJ7K14+38sVkcpWFKltHdm0eu5rp8n2gPnN+/Jz4ITLN9Now+Z9eS0yR7aiVgX0a4fOVuP/2IpqF5bTRYDiWi9r3hUEXrmsnC4B5Ld6afOuUk4vZboNQDbvcvZm0LZZurNPmzfvy4vRKeri9QFrNO+zBWGbrg3I+q0jh33G2OgW/ogtd/ZbzlcF5P3a4Z7x68uagLwKTsNs8j+x8/ATfsnXPAO3KB6k8ta/G+RiqRj+RlSsew+IQYpuG0D98Csr38QX/p243QZQnQc/wjdsaNKtAPlOHRkAAAAAAAAA/HYAs0zrIaZlHgnAZv+jngCDTu5ryDgKoJ/aN3XzkLpupleE9QLINc7sKfHjs8aaA4L6/LKqdyxAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD7AD5bH8Bcpbc4lJ5er8PJh4+VAI585jXd7f2BSj7+/T7yQx2vYymqyJ4KnWKl76soAbiQT2BOxX0dSy6/tzJ5SFTm+72CUogq9KcSPT/xxkU0eUAoymzPl4B4UcuvAnXjkX8YuRrE+wPkEaqv0Ki/hpWnUxm7ms9TB2T4VCEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAv/MHax+W2MuYxaMAAAAASUVORK5CYII=">
+
+<style>
+  /* Needed before Tailwind arrives */
+  html { background: #eef2f4; color-scheme: light; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif; }
+  [hidden] { display: none !important; }
+  #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 14px; background: #17496b; color: #fff; text-align: center; padding: 24px; }
+  .spin { width: 1.25em; height: 1.25em; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; display: inline-block; flex: none; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5" onerror="window.__twFailed=true"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-brand: #17496b;
+    --color-brand-dark: #103650;
+    --color-brand-tint: #e3edf3;
+    --color-ink: #14212b;
+    --color-sub: #51626e;
+    --color-line: #d5dee3;
+    --color-page: #eef2f4;
+    --color-wa: #0b7a4b;
+    --color-wa-tint: #e0f3ea;
+  }
+  @layer base {
+    * { -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-page text-ink antialiased; overscroll-behavior-y: contain; }
+    button, a, label { touch-action: manipulation; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 3px solid #4b9ac8; outline-offset: 2px; }
+  }
+  @layer components {
+    .ico { @apply size-5 shrink-0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .field { @apply block w-full rounded-xl border border-line bg-white px-3.5 py-3 text-base text-ink; }
+    .field::placeholder { color: #7a8a95; }
+    .field:focus { @apply border-brand; outline: 2px solid #17496b; outline-offset: -1px; }
+    .field.bad { border-color: #c0261c; }
+    .field.ai { box-shadow: 0 0 0 2px #7c4fd0; border-color: #7c4fd0; }
+    .ai-ring { outline: 2px solid #7c4fd0; outline-offset: 5px; }
+    .lbl { @apply mb-1.5 block text-sm font-semibold text-ink; }
+    .err { @apply mt-1.5 text-sm font-medium text-red-700; }
+    .btn { @apply flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold transition-transform active:scale-[.98] disabled:opacity-60; }
+    .btn-main { @apply bg-brand text-white active:bg-brand-dark; }
+    .btn-soft { @apply bg-brand-tint text-brand-dark; }
+    .btn-line { @apply border border-line bg-white text-ink; }
+    .btn-wa { @apply bg-wa text-white; }
+    .btn-bad { @apply bg-red-700 text-white; }
+    .icon-btn { @apply grid size-11 place-items-center rounded-full active:bg-black/10; }
+    .act { @apply flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-1 text-[15px] font-semibold active:opacity-75; }
+    .act .ico { @apply size-[18px]; }
+    @media (max-width: 359px) { .act { @apply gap-1 text-[13px]; } }
+    .chip { @apply inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-medium text-ink whitespace-nowrap; }
+    .chip[aria-pressed="true"] { @apply border-brand bg-brand text-white; }
+    .badge { @apply inline-block rounded-md px-2 py-1 text-xs font-bold whitespace-nowrap; }
+    .tab { @apply flex min-h-16 flex-col items-center justify-center rounded-xl border-2 border-transparent bg-white px-1 text-sm font-semibold text-sub; }
+    .tab b { @apply text-2xl leading-7 font-bold tabular-nums; }
+    .tab[aria-selected="true"] { @apply text-ink; border-color: var(--c); background: var(--t); }
+    .st { @apply flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-3 text-sm font-medium; }
+    .st:has(input:checked) { @apply border-brand bg-brand-tint font-bold; box-shadow: inset 0 0 0 1px #17496b; }
+    .st:has(input:focus-visible) { outline: 3px solid #4b9ac8; outline-offset: 2px; }
+    .dot { @apply size-2.5 shrink-0 rounded-full; }
+    .sheet { @apply fixed inset-0 z-40 flex items-end justify-center sm:items-center; }
+    .back { @apply absolute inset-0 bg-[#0c1a24]/55; animation: fade .18s ease-out; }
+    .panel { @apply relative flex max-h-[94dvh] w-full max-w-lg flex-col rounded-t-2xl bg-page sm:rounded-2xl; animation: up .22s cubic-bezier(.2,.8,.3,1); }
+    .sheet-head { @apply flex items-center justify-between gap-2 pt-3 pr-2 pb-2 pl-5; }
+    .sheet-head h2 { @apply text-xl font-bold; }
+    .sheet-body { @apply min-h-0 flex-1 overflow-y-auto px-5 pt-2 pb-5; overscroll-behavior: contain; }
+    .sheet-foot { @apply border-t border-line bg-white px-5 pt-3 sm:rounded-b-2xl; padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+    .key { @apply grid size-18 place-items-center rounded-full bg-white/10 text-3xl font-medium text-white active:bg-white/30; }
+    .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+  }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+  @keyframes pulse-ring { 50% { box-shadow: 0 0 0 7px rgb(185 28 28 / .2); } }
+  .shake { animation: shake .4s; }
+  .listening { animation: pulse-ring 1.2s infinite; }
+  @media (prefers-reduced-motion: reduce) { .back, .panel, .shake, .listening { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- Icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18.5 18.5 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1.9.3 1.8.6 2.6a1.5 1.5 0 0 1-.3 1.6L8 9.8a15 15 0 0 0 6.2 6.2l1.3-1.3a1.5 1.5 0 0 1 1.6-.3c.8.3 1.7.5 2.6.6a1.5 1.5 0 0 1 1.3 1.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.8 8.8 0 1 1 8 19.6z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4l1.7-2M20 20v-5h-5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.7M12 18.5v2.7M21.2 12h-2.7M5.5 12H2.8M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9M18.5 18.5l-1.9-1.9M7.4 7.4 5.5 5.5"/><circle cx="12" cy="12" r="6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12zM17 9l-5 6M12 9l5 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.200 2 8 6"/></symbol>
+</svg>
+
+<!-- Splash: hidden once styles are ready -->
+<div id="splash">
+  <div style="font-size:22px;font-weight:700">Real Estate CRM</div>
+  <div id="splashMsg"><span class="spin"></span></div>
+</div>
+
+<!-- PIN lock -->
+<main id="lock" hidden class="fixed inset-0 z-30 flex flex-col items-center justify-center gap-7 overflow-y-auto bg-brand px-6 py-8 text-white">
+  <div class="flex flex-col items-center gap-3 text-center">
+    <svg viewBox="0 0 120 84" class="h-20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 78h104M20 78V40M100 78V40M10 46 60 8l50 38M50 78V54h20v24M30 52h10v10H30zM80 52h10v10H80z"/>
+    </svg>
+    <h1 class="text-2xl font-bold">Real Estate CRM</h1>
+    <p class="text-white/85">Enter your team PIN</p>
+  </div>
+  <div class="flex flex-col items-center gap-3">
+    <div id="pinDots" class="flex gap-5" role="img" aria-label="0 of 4 digits entered"></div>
+    <div id="pinMsg" class="flex min-h-7 items-center gap-2 text-center text-base font-semibold" role="status" aria-live="assertive"></div>
+  </div>
+  <div id="keypad" class="grid grid-cols-3 gap-x-7 gap-y-4"></div>
+</main>
+
+<!-- App -->
+<div id="app" hidden>
+  <header class="sticky top-0 z-20 bg-page" style="padding-top:env(safe-area-inset-top)">
+    <div class="bg-brand text-white">
+      <div class="mx-auto flex max-w-5xl items-center justify-between py-1.5 pr-2 pl-4">
+        <div class="min-w-0">
+          <h1 class="truncate text-lg leading-6 font-bold">Real Estate CRM</h1>
+          <p id="syncText" class="truncate text-[13px] text-white/85"></p>
+        </div>
+        <div class="flex">
+          <button id="btnRefresh" class="icon-btn" aria-label="Refresh leads"><svg class="ico"><use href="#i-refresh"/></svg></button>
+          <button id="btnSettings" class="icon-btn" aria-label="Settings"><svg class="ico"><use href="#i-gear"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="mx-auto max-w-5xl px-3 pt-3 pb-2">
+      <div role="tablist" aria-label="Follow-ups" class="grid grid-cols-3 gap-2">
+        <button class="tab" role="tab" data-tab="overdue" style="--c:#c0261c;--t:#fdeceb"><b id="nOverdue" class="text-red-700">0</b>Overdue</button>
+        <button class="tab" role="tab" data-tab="today" style="--c:#b86a00;--t:#fff4df"><b id="nToday" class="text-amber-700">0</b>Today</button>
+        <button class="tab" role="tab" data-tab="all" style="--c:#15803d;--t:#e7f6ec"><b id="nAll" class="text-green-700">0</b>All Leads</button>
+      </div>
+      <div id="allTools" hidden class="pt-2">
+        <div class="relative">
+          <svg class="ico pointer-events-none absolute top-3.5 left-3.5 text-sub"><use href="#i-search"/></svg>
+          <input id="search" type="search" class="field" style="padding-left:2.75rem" placeholder="Name, phone, property or notes" aria-label="Search leads" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div id="filters" class="no-bar -mx-3 mt-2 flex gap-2 overflow-x-auto px-3 pb-0.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-3 pt-1" style="padding-bottom:calc(6.500rem + env(safe-area-inset-bottom))">
+    <div id="banner" hidden class="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950" role="status"></div>
+    <button id="staffNudge" hidden class="mb-3 flex w-full items-center justify-between gap-3 rounded-xl bg-brand-tint px-4 py-3 text-left text-sm font-medium text-brand-dark">
+      <span>Add your Staff Name so new leads are saved under you.</span><b class="shrink-0 underline">Add name</b>
+    </button>
+    <div id="list" class="grid items-start gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+    <button id="btnMore" hidden class="btn btn-line mx-auto mt-4">Show more</button>
+  </main>
+
+  <nav class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white" aria-label="Add leads" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="mx-auto grid max-w-lg grid-cols-2 gap-3 px-3 py-2.5">
+      <button id="btnMissed" class="btn bg-ink text-white whitespace-nowrap" style="padding-inline:.5rem;min-height:3.250rem"><svg class="ico"><use href="#i-plus"/></svg>Missed Call</button>
+      <button id="btnAdd" class="btn btn-main" style="min-height:3.250rem"><svg class="ico"><use href="#i-plus"/></svg>Add Lead</button>
+    </div>
+  </nav>
+</div>
+
+<!-- Missed call -->
+<div id="sheetMissed" class="sheet" role="dialog" aria-modal="true" aria-labelledby="missedTitle" hidden>
+  <div class="back" data-close></div>
+  <div class="panel">
+    <div class="sheet-head"><h2 id="missedTitle">Missed Call</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <form id="missedForm" class="sheet-body" novalidate>
+      <label class="lbl" for="mPhone">Phone number</label>
+      <input id="mPhone" class="field" style="font-size:1.375rem;font-weight:600" type="tel" inputmode="tel" autocomplete="off" placeholder="98765 43210">
+      <p id="mPhoneErr" class="err" hidden></p>
+      <div id="mDup"></div>
+      <label class="lbl mt-4" for="mName">Name <span class="font-normal text-sub">(optional)</span></label>
+      <input id="mName" class="field" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+      <button id="mSave" class="btn btn-main mt-5 w-full" type="submit">Save Missed Call</button>
+      <p class="mt-3 text-center text-sm text-sub">Goes into Today's follow-ups as Missed - Retry.</p>
+    </form>
+    <div id="missedDone" class="sheet-body" hidden>
+      <div class="flex items-center gap-3 rounded-xl bg-green-50 px-4 py-3 text-green-900">
+        <svg class="ico"><use href="#i-check"/></svg><p id="mDoneText" class="font-semibold"></p>
+      </div>
+      <a id="mWa" class="btn btn-wa mt-4 w-full" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Send WhatsApp message</a>
+      <button class="btn btn-line mt-3 w-full" data-close>Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / edit lead -->
+<div id="sheetLead" class="sheet" role="dialog" aria-modal="true" aria-labelledby="leadTitle" hidden>
+  <div class="back" data-close></div>
+  <form id="leadForm" class="panel" novalidate>
+    <div class="sheet-head"><h2 id="leadTitle" class="truncate">Add Lead</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="sheet-body" id="leadBody">
+      <div class="mb-5">
+        <button type="button" id="btnAudio" class="btn w-full border border-[#cdbdf0] bg-[#f3eefd] text-[#4c2a94]"><svg class="ico"><use href="#i-wave"/></svg><span id="audioLabel">Upload Call Audio (AI Auto-Fill)</span></button>
+        <input id="audioFile" type="file" hidden accept="audio/*,.mp3,.m4a,.wav,.amr,.ogg,.aac">
+        <p id="audioNote" class="mt-1.5 text-center text-[13px] text-sub">The recording is sent to Google Gemini using your own API key.</p>
+      </div>
+
+      <div id="blockWho" class="space-y-4 pb-5">
+        <div>
+          <label class="lbl" for="fPhone">Phone</label>
+          <input id="fPhone" class="field" type="tel" inputmode="tel" autocomplete="off" placeholder="98765 43210">
+          <p id="fPhoneErr" class="err" hidden></p>
+          <div id="fDup"></div>
+        </div>
+        <div><label class="lbl" for="fName">Name</label><input id="fName" class="field" type="text" autocomplete="off" autocapitalize="words"></div>
+        <div><label class="lbl" for="fProperty">Property</label><input id="fProperty" class="field" type="text" autocomplete="off" placeholder="2 BHK, Avinashi Road" list="propList"><datalist id="propList"></datalist></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="lbl" for="fBudget">Budget</label><input id="fBudget" class="field" type="text" autocomplete="off" placeholder="45 Lakhs"></div>
+          <div><label class="lbl" for="fStaff">Staff</label><input id="fStaff" class="field" type="text" autocomplete="off" autocapitalize="words"></div>
+        </div>
+      </div>
+
+      <div id="blockNext" class="space-y-4 pb-5">
+        <fieldset>
+          <legend class="lbl">Status</legend>
+          <div id="statusGrid" class="grid grid-cols-2 gap-2 rounded-xl"></div>
+        </fieldset>
+        <div>
+          <label class="lbl" for="fDate">Next Follow-up Date <span id="dateOpt" class="font-normal text-sub" hidden>(not needed for Dropped)</span></label>
+          <div id="quickDates" class="mb-2 flex flex-wrap gap-2"></div>
+          <input id="fDate" class="field" type="date">
+          <p id="fDateErr" class="err" hidden></p>
+          <p id="fDateHint" class="mt-1.5 text-sm text-sub"></p>
+        </div>
+        <div>
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <label class="text-sm font-semibold" for="fNotes">Notes</label>
+            <div class="flex rounded-full bg-white p-0.5 text-sm font-semibold" role="group" aria-label="Voice typing language">
+              <button type="button" class="min-h-9 rounded-full px-3.5" data-lang="ta-IN">தமிழ்</button>
+              <button type="button" class="min-h-9 rounded-full px-3.5" data-lang="en-IN">English</button>
+            </div>
+          </div>
+          <textarea id="fNotes" class="field" rows="4" placeholder="What did the customer say?"></textarea>
+          <button type="button" id="btnMic" class="btn btn-soft mt-2 w-full"></button>
+        </div>
+      </div>
+      <button type="button" id="btnDelete" class="btn w-full border border-red-300 bg-white text-red-700"><svg class="ico"><use href="#i-trash"/></svg>Delete lead</button>
+    </div>
+    <div class="sheet-foot"><button id="leadSave" type="submit" class="btn btn-main w-full">Save Lead</button></div>
+  </form>
+</div>
+
+<!-- WhatsApp templates -->
+<div id="sheetWa" class="sheet" role="dialog" aria-modal="true" aria-labelledby="waTitle" hidden>
+  <div class="back" data-close></div>
+  <div class="panel">
+    <div class="sheet-head"><h2 id="waTitle" class="truncate">WhatsApp</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="mb-3 flex items-center justify-between gap-3">
+        <p class="text-sm text-sub">Tap a message to open it in WhatsApp.</p>
+        <div class="flex shrink-0 rounded-full bg-white p-0.5 text-sm font-semibold" role="group" aria-label="Message language">
+          <button class="min-h-9 rounded-full px-3" data-walang="tanglish">Tanglish</button>
+          <button class="min-h-9 rounded-full px-3" data-walang="tamil">தமிழ்</button>
+        </div>
+      </div>
+      <div id="waList" class="space-y-3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings -->
+<div id="sheetSettings" class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
+  <div class="back" data-close></div>
+  <form id="settingsForm" class="panel" novalidate autocomplete="off">
+    <div class="sheet-head"><h2 id="setTitle">Settings</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="sheet-body space-y-5">
+      <div><label class="lbl" for="sStaff">Staff Name</label><input id="sStaff" class="field" type="text" autocapitalize="words" autocomplete="off"><p class="mt-1.5 text-sm text-sub">Fills the Staff field on new leads and signs your WhatsApp messages.</p></div>
+      <div><label class="lbl" for="sBiz">Business name in WhatsApp messages</label><input id="sBiz" class="field" type="text" autocomplete="off"></div>
+      <div>
+        <label class="lbl" for="sKey">Gemini API Key <span class="font-normal text-sub">(optional)</span></label>
+        <div class="flex gap-2"><input id="sKey" class="field" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="sShow" class="btn btn-line">Show</button></div>
+        <p class="mt-1.5 text-sm text-sub">For call audio auto-fill. Stays on this phone only. <a class="font-semibold text-brand underline" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key</a></p>
+      </div>
+      <button type="submit" class="btn btn-main w-full">Save Settings</button>
+      <button type="button" id="btnLogout" class="btn btn-line w-full"><svg class="ico"><use href="#i-lock"/></svg>Logout / Lock App</button>
+    </div>
+  </form>
+</div>
+
+<!-- Confirm -->
+<div id="sheetConfirm" class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cTitle" aria-describedby="cText" hidden>
+  <div class="back" data-close></div>
+  <div class="panel" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="p-5">
+      <h2 id="cTitle" class="text-xl font-bold"></h2>
+      <p id="cText" class="mt-2 text-sub"></p>
+      <div class="mt-5 grid grid-cols-2 gap-3"><button id="cNo" class="btn btn-line" data-close></button><button id="cYes" class="btn"></button></div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center gap-2 px-4" style="padding-top:calc(.75rem + env(safe-area-inset-top))" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============ Configuration ============ */
+const API_URL = "https://script.google.com/macros/s/AKfycbz2zlXYbetlzxXnLCfUb2RuqGv5vwIRkcefkJ-SpmUd83jbYjMsFPK6n0SsoriC-Gc4/exec";
+const DEFAULT_BUSINESS = "Seyon Illam";
+// Tried in order. Google limits 2.5 Flash to keys that used it before, so newer models follow.
+const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-3.8-flash", "gemini-3.6-flash"];
+const MAX_AUDIO_BYTES = 14 * 1024 * 1024; // Gemini inline requests max out at 20 MB after base64
+const PAGE_SIZE = 60;
+
+// Names must match the Google Sheet dropdown exactly
+const STATUSES = [
+  { name: "Missed - Retry",    dot: "#d6336c", bg: "#fde6ee", fg: "#97174a", rank: 2 },
+  { name: "New Inquiry",       dot: "#1c7ed6", bg: "#e0effb", fg: "#0f4f8a", rank: 3 },
+  { name: "Warm - Discussion", dot: "#e8930c", bg: "#fdf0d5", fg: "#7a4a00", rank: 4 },
+  { name: "Visit Scheduled",   dot: "#7c4fd0", bg: "#eee7fb", fg: "#4c2a94", rank: 1 },
+  { name: "Hot - Post Visit",  dot: "#d9480f", bg: "#d9480f", fg: "#ffffff", rank: 0 },
+  { name: "Dropped",           dot: "#7b8a94", bg: "#e2e8eb", fg: "#45545e", rank: 5 }
+];
+const DROPPED = "Dropped", MISSED = "Missed - Retry", VISIT = "Visit Scheduled";
+
+/* ============ Small helpers ============ */
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+const store = {
+  get(k) { try { return localStorage.getItem("recrm_" + k) || ""; } catch { return ""; } },
+  set(k, v) { try { v ? localStorage.setItem("recrm_" + k, v) : localStorage.removeItem("recrm_" + k); return true; } catch { return false; } }
+};
+
+/* Dates are always IST calendar days written as YYYY-MM-DD */
+const IST = 5.5 * 3600e3, DAY = 86400e3;
+const istDay = ms => new Date(ms + IST).toISOString().slice(0, 10);
+const today = () => istDay(Date.now());
+const toUtc = ymd => Date.parse(ymd + "T00:00:00Z");
+const addDays = (ymd, n) => new Date(toUtc(ymd) + n * DAY).toISOString().slice(0, 10);
+const dayDiff = (a, b) => Math.round((toUtc(a) - toUtc(b)) / DAY);
+const isYmd = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(toUtc(s)) && new Date(toUtc(s)).toISOString().slice(0, 10) === s;
+
+function normDate(v) {
+  const s = String(v ?? "").trim();
+  if (!s) return "";
+  if (isYmd(s)) return s;
+  const m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/); // DD/MM/YYYY, the Indian order
+  if (m) {
+    let d = +m[1], mo = +m[2];
+    if (mo > 12) [d, mo] = [mo, d];
+    const y = `${m[3]}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    return isYmd(y) ? y : "";
+  }
+  const t = Date.parse(s); // full timestamps that Sheets date cells turn into
+  return isNaN(t) ? "" : istDay(t);
+}
+function fmtDate(ymd) {
+  const o = { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" };
+  if (ymd.slice(0, 4) !== today().slice(0, 4)) o.year = "numeric";
+  return new Date(toUtc(ymd)).toLocaleDateString("en-IN", o);
+}
+
+/* Phone: Indian numbers become 10 digits; other countries keep their code */
+function phoneDigits(v) {
+  let d = String(v ?? "").replace(/\D/g, "").replace(/^00/, "");
+  if (d.length === 11 && d[0] === "0") d = d.slice(1);
+  if (d.length === 13 && d.startsWith("910")) d = d.slice(3);
+  if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+  return d;
+}
+const phoneOk = v => { const d = phoneDigits(v); return d.length === 10 || (d.length > 10 && d.length <= 15); };
+const waNumber = v => { const d = phoneDigits(v); return d.length === 10 ? "91" + d : d; };
+const telHref = v => "tel:+" + waNumber(v);
+const phoneShow = v => { const d = phoneDigits(v); return d.length === 10 ? d.slice(0, 5) + " " + d.slice(5) : d.length > 10 ? "+" + d : String(v ?? ""); };
+const phoneSave = v => { const d = phoneDigits(v); return d.length === 10 ? d : "+" + d; };
+
+const statusOf = n => STATUSES.find(s => s.name === n);
+const plainStatus = s => String(s ?? "").toLowerCase().replace(/[^a-z]/g, "");
+const matchStatus = v => STATUSES.find(s => plainStatus(s.name) === plainStatus(v))?.name || "";
+
+/* ============ State ============ */
+let pin = store.get("pin");
+let leads = [];
+let tab = "overdue", filter = "", query = "", shown = PAGE_SIZE;
+let loadedOnce = false, lastSync = 0, lastDay = today();
+let writes = 0, pendingWrites = 0; // stop a slow refresh from undoing a newer save
+let tmpKey = 0;
+
+function normLead(raw) {
+  const m = {};
+  for (const k in raw) m[k.toLowerCase().replace(/[^a-z]/g, "")] = raw[k];
+  const pick = (...ks) => { for (const k of ks) if (m[k] != null && m[k] !== "") return String(m[k]).trim(); return ""; };
+  const id = raw.id ?? raw.ID ?? raw.Id ?? null;
+  return {
+    id, key: id === null || id === "" ? "tmp" + (++tmpKey) : String(id),
+    name: pick("name", "customername"), phone: pick("phone", "phonenumber", "mobile"),
+    property: pick("property"), budget: pick("budget"),
+    status: matchStatus(m.status) || pick("status"),
+    followUpDate: normDate(pick("followupdate", "nextfollowupdate", "followup")),
+    notes: pick("notes"), staff: pick("staff", "staffname")
+  };
+}
+const isRealLead = l => l.name || l.phone || l.property || l.notes;
+
+/* ============ Backend ============ */
+class ApiError extends Error { constructor(msg, kind) { super(msg); this.kind = kind; } }
+
+async function call(url, opts, ms) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+  let text;
+  try {
+    const r = await fetch(url, { ...opts, signal: ac.signal, redirect: "follow", cache: "no-store" });
+    text = await r.text();
+  } catch {
+    throw new ApiError(navigator.onLine === false ? "You are offline. Check your internet." : "Couldn't reach the Google Sheet. Check your internet and try again.", "network");
+  } finally { clearTimeout(t); }
+  let data;
+  try { data = JSON.parse(text); } catch { throw new ApiError("The Google Sheet script gave an unexpected reply. Check its deployment.", "server"); }
+  if (!data || data.status === "error" || data.error) {
+    const msg = String(data?.message || data?.error || "The Google Sheet reported an error.");
+    throw new ApiError(msg, /\bpin\b/i.test(msg) ? "pin" : "server");
+  }
+  return data;
+}
+const apiGet = p => call(`${API_URL}?pin=${encodeURIComponent(p)}`, { method: "GET" }, 40000);
+
+async function apiPost(body) {
+  writes++; pendingWrites++;
+  try {
+    // text/plain avoids the CORS preflight that Apps Script cannot answer
+    return await call(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ pin, ...body }) }, 45000);
+  } catch (e) {
+    if (e.kind === "pin") lockApp("PIN has changed. Enter the new PIN.");
+    throw e;
+  } finally { writes++; pendingWrites--; }
+}
+
+function applyLeads(data) {
+  leads = (Array.isArray(data.leads) ? data.leads : []).map(normLead).filter(isRealLead);
+  lastSync = Date.now();
+  saveCache();
+}
+function saveCache() { store.set("cache", JSON.stringify({ at: lastSync, leads })); }
+
+let refreshing = null;
+function refresh(manual) {
+  if (refreshing) return refreshing;
+  refreshing = (async () => {
+    const usedPin = pin;
+    $("btnRefresh").innerHTML = '<span class="spin"></span>';
+    $("btnRefresh").disabled = true;
+    $("syncText").textContent = "Updating…";
+    try {
+      for (;;) {
+        const w = writes, data = await apiGet(usedPin);
+        if (pin !== usedPin) return false;
+        if (w !== writes || pendingWrites) { await new Promise(r => setTimeout(r, 400)); continue; }
+        applyLeads(data);
+        break;
+      }
+      setBanner("");
+      if (manual) toast("Leads updated");
+      return true;
+    } catch (e) {
+      if (pin !== usedPin) return false;
+      if (e.kind === "pin") { lockApp("PIN has changed. Enter the new PIN."); return false; }
+      setBanner(lastSync ? `${e.message} Showing the list saved at ${clock(lastSync)}.` : e.message);
+      return false;
+    } finally {
+      refreshing = null;
+      $("btnRefresh").innerHTML = ico("refresh");
+      $("btnRefresh").disabled = false;
+      if (pin) {
+        if (!loadedOnce && lastSync) { loadedOnce = true; pickFirstTab(); }
+        render();
+      }
+    }
+  })();
+  return refreshing;
+}
+const clock = ms => new Date(ms).toLocaleString("en-IN", { ...(istDay(ms) !== today() && { day: "numeric", month: "short" }), hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+function setBanner(msg) { $("banner").textContent = msg; $("banner").hidden = !msg; }
+
+/* Adds a lead. If the reply is lost, checks the sheet before asking for a retry, so leads are not doubled. */
+async function addLead(lead) {
+  const before = new Set(leads.filter(l => phoneDigits(l.phone) === phoneDigits(lead.phone)).map(l => l.key));
+  try {
+    const res = await apiPost({ action: "add", lead });
+    const id = res.id ?? res.lead?.id ?? null;
+    leads.push(normLead({ ...lead, id }));
+    saveCache(); render(); refresh();
+  } catch (e) {
+    if (e.kind !== "network") throw e;
+    let data;
+    try { data = await apiGet(pin); }
+    catch { throw new ApiError("No internet, so this may not be saved. Your entry is still here. Try again when you're back online.", "network"); }
+    applyLeads(data); render();
+    if (!leads.some(l => phoneDigits(l.phone) === phoneDigits(lead.phone) && !before.has(l.key)))
+      throw new ApiError("Not saved because the connection dropped. Tap Save again.", "network");
+  }
+}
+
+/* ============ Toasts ============ */
+function toast(msg, bad) {
+  const t = document.createElement("div");
+  t.className = `pointer-events-auto flex max-w-md items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-semibold text-white shadow-lg ${bad ? "bg-red-700" : "bg-ink"}`;
+  t.innerHTML = ico(bad ? "close" : "check") + `<span>${esc(msg)}</span>`;
+  t.onclick = () => t.remove();
+  while ($("toasts").children.length) $("toasts").firstChild.remove();
+  $("toasts").append(t);
+  setTimeout(() => t.remove(), bad ? 6000 : 2600);
+}
+function busy(btn, on, label) {
+  if (on) { btn.dataset.html = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span>${esc(label)}`; }
+  else if (btn.dataset.html) { btn.innerHTML = btn.dataset.html; btn.disabled = false; delete btn.dataset.html; }
+}
+
+/* ============ Sheets, with phone back-button support ============ */
+const stack = []; // { el, focus, canClose, onClose }
+let sentinel = false;
+function pushSentinel() { if (!sentinel) { history.pushState({ sheet: 1 }, ""); sentinel = true; } }
+function layer() {
+  const top = stack[stack.length - 1]?.el;
+  $("app").inert = !!top;
+  stack.forEach((s, i) => { s.el.inert = s.el !== top; s.el.style.zIndex = 40 + i; });
+  document.documentElement.style.overflow = top ? "hidden" : "";
+}
+function openSheet(id, opts = {}) {
+  const el = $(id);
+  if (stack.some(s => s.el === el)) return;
+  stack.push({ el, focus: document.activeElement, ...opts });
+  el.hidden = false;
+  layer(); pushSentinel();
+  el.querySelector(".sheet-body")?.scrollTo(0, 0);
+  if (opts.focusOn) $(opts.focusOn).focus();
+  else { const p = el.querySelector(".panel"); p.tabIndex = -1; p.style.outline = "none"; p.focus({ preventScroll: true }); }
+}
+function closeSheet(force) {
+  const s = stack[stack.length - 1];
+  if (!s) return;
+  if (!force && s.canClose && !s.canClose()) return;
+  stack.pop();
+  s.el.hidden = true;
+  layer();
+  if (s.focus?.isConnected) s.focus.focus({ preventScroll: true });
+  s.onClose?.();
+}
+function closeAll() { while (stack.length) closeSheet(true); }
+window.addEventListener("popstate", () => {
+  sentinel = false;
+  if (!stack.length) { history.back(); return; }
+  closeSheet();
+  if (stack.length) pushSentinel();
+});
+document.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && stack.length) closeSheet(); });
+
+function confirmBox({ title, text, yes, no = "Cancel", bad }) {
+  return new Promise(res => {
+    let ans = false;
+    $("cTitle").textContent = title; $("cText").textContent = text;
+    $("cNo").textContent = no; $("cYes").textContent = yes;
+    $("cYes").className = "btn " + (bad ? "btn-bad" : "btn-main");
+    $("cYes").onclick = () => { ans = true; closeSheet(); };
+    openSheet("sheetConfirm", { focusOn: "cNo", onClose: () => res(ans) });
+  });
+}
+
+/* ============ PIN lock ============ */
+let typed = "", checking = false;
+$("keypad").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "x"].map(k =>
+  k === "" ? "<span></span>" : `<button class="key" data-key="${k}" ${k === "x" ? 'aria-label="Delete digit" style="background:none"' : ""}>${k === "x" ? '<svg class="ico" style="width:1.750rem;height:1.750rem"><use href="#i-back"/></svg>' : k}</button>`).join("");
+function drawPin() {
+  $("pinDots").innerHTML = [0, 1, 2, 3].map(i => `<span class="size-4 rounded-full border-2 border-white ${i < typed.length ? "bg-white" : ""}"></span>`).join("");
+  $("pinDots").setAttribute("aria-label", `${typed.length} of 4 digits entered`);
+}
+async function pinKey(k) {
+  if (checking) return;
+  if (k === "x") typed = typed.slice(0, -1);
+  else if (typed.length < 4) typed += k;
+  $("pinMsg").textContent = "";
+  drawPin();
+  if (typed.length < 4) return;
+  checking = true;
+  $("pinMsg").innerHTML = '<span class="spin"></span>Checking…';
+  try {
+    const data = await apiGet(typed);
+    if (!Array.isArray(data.leads)) throw new ApiError("The Google Sheet script gave an unexpected reply. Check its deployment.", "server");
+    pin = typed;
+    store.set("pin", pin);
+    applyLeads(data);
+    loadedOnce = true; pickFirstTab();
+    $("pinMsg").textContent = "";
+    showApp();
+  } catch (e) {
+    $("pinMsg").textContent = e.kind === "pin" ? "Wrong PIN" : e.message;
+    $("pinDots").classList.remove("shake"); void $("pinDots").offsetWidth; $("pinDots").classList.add("shake");
+    navigator.vibrate?.(120);
+  } finally { typed = ""; checking = false; drawPin(); }
+}
+$("keypad").addEventListener("click", e => { const b = e.target.closest("[data-key]"); if (b) pinKey(b.dataset.key); });
+document.addEventListener("keydown", e => {
+  if ($("lock").hidden || e.ctrlKey || e.metaKey) return;
+  if (/^\d$/.test(e.key)) pinKey(e.key); else if (e.key === "Backspace") pinKey("x");
+});
+function lockApp(msg = "") {
+  pin = ""; store.set("pin", ""); store.set("cache", "");
+  leads = []; lastSync = 0; loadedOnce = false; typed = "";
+  tab = "overdue"; filter = query = ""; $("search").value = "";
+  closeAll(); setBanner(""); render();
+  $("app").hidden = true; $("lock").hidden = false;
+  drawPin(); $("pinMsg").textContent = msg;
+}
+function showApp() { $("lock").hidden = true; $("app").hidden = false; window.scrollTo(0, 0); render(); }
+
+/* ============ Dashboard ============ */
+function groups() {
+  const t = today();
+  const live = leads.filter(l => l.status !== DROPPED && l.followUpDate);
+  const rank = l => statusOf(l.status)?.rank ?? 6;
+  return {
+    overdue: live.filter(l => l.followUpDate < t).sort((a, b) => a.followUpDate.localeCompare(b.followUpDate) || rank(a) - rank(b)),
+    today: live.filter(l => l.followUpDate === t).sort((a, b) => rank(a) - rank(b)),
+    all: leads.slice().reverse() // newest rows first
+  };
+}
+function pickFirstTab() { const g = groups(); tab = !g.overdue.length && g.today.length ? "today" : "overdue"; }
+
+function dueLine(l) {
+  if (!l.followUpDate) return l.status === DROPPED ? "" : `<span class="font-semibold text-red-700">No follow-up date</span>`;
+  const n = dayDiff(l.followUpDate, today()), d = fmtDate(l.followUpDate);
+  if (l.status === DROPPED) return `<span>${d}</span>`;
+  if (n < 0) return `<span class="font-semibold text-red-700">${d} (${-n} day${n < -1 ? "s" : ""} overdue)</span>`;
+  if (n === 0) return `<span class="font-semibold text-amber-800">Today</span>`;
+  return `<span>${n === 1 ? "Tomorrow" : d}</span>`;
+}
+function card(l) {
+  const s = statusOf(l.status) || { bg: "#e2e8eb", fg: "#45545e" };
+  const ok = phoneOk(l.phone), k = esc(l.key), due = dueLine(l);
+  const row = (i, html) => `<div class="flex min-w-0 items-center gap-2"><span class="text-sub">${ico(i).replace('class="ico"', 'class="ico" style="width:1.050rem;height:1.050rem"')}</span><span class="min-w-0 break-words">${html}</span></div>`;
+  return `<article class="rounded-2xl border border-line bg-white p-4">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <h3 class="text-lg leading-6 font-bold break-words">${esc(l.name) || "No name"}</h3>
+        <p class="mt-0.5 text-base text-sub tabular-nums">${esc(phoneShow(l.phone)) || "No phone number"}</p>
+      </div>
+      <span class="badge" style="background:${s.bg};color:${s.fg}">${esc(l.status) || "No status"}</span>
+    </div>
+    <div class="mt-3 space-y-1.5 text-[15px]">
+      ${l.property || l.budget ? row("pin", [l.property && `<span>${esc(l.property)}</span>`, l.budget && `<b>${esc(l.budget)}</b>`].filter(Boolean).join(", ")) : ""}
+      ${due ? row("cal", due) : ""}
+      ${l.staff ? row("user", esc(l.staff)) : ""}
+    </div>
+    ${l.notes ? `<div class="mt-3 rounded-lg bg-page px-3 py-2"><p class="line-clamp-2 text-[15px] break-words whitespace-pre-line">${esc(l.notes)}</p></div>` : ""}
+    <div class="mt-3.5 grid grid-cols-[1fr_1.4fr_1.15fr] gap-2">
+      ${ok ? `<a class="act bg-brand text-white" href="${telHref(l.phone)}">${ico("phone")}Call</a>` : `<button class="act bg-brand text-white opacity-50" data-act="nophone">${ico("phone")}Call</button>`}
+      <button class="act bg-wa-tint text-wa" data-act="${ok ? "wa" : "nophone"}" data-k="${k}">${ico("chat")}WhatsApp</button>
+      <button class="act border border-line" data-act="edit" data-k="${k}">${ico("edit")}Update</button>
+    </div>
+  </article>`;
+}
+const skeleton = () => `<div class="animate-pulse rounded-2xl border border-line bg-white p-4"><div class="h-5 w-2/5 rounded bg-page"></div><div class="mt-2 h-4 w-1/3 rounded bg-page"></div><div class="mt-4 h-4 w-3/4 rounded bg-page"></div><div class="mt-4 h-11 rounded-xl bg-page"></div></div>`;
+const empty = (h, p, btn = "") => `<div class="col-span-full px-6 py-14 text-center"><p class="text-lg font-bold">${h}</p><p class="mt-1 text-sub">${p}</p>${btn}</div>`;
+
+function render() {
+  const g = groups();
+  $("nOverdue").textContent = g.overdue.length;
+  $("nToday").textContent = g.today.length;
+  $("nAll").textContent = g.all.length;
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  $("allTools").hidden = tab !== "all";
+  $("staffNudge").hidden = !!store.get("staff");
+  if (!refreshing) $("syncText").textContent = lastSync ? `Updated ${clock(lastSync)}` : "Not updated yet";
+
+  let rows = g[tab];
+  if (tab === "all") {
+    const count = n => leads.filter(l => l.status === n).length;
+    const x = $("filters").scrollLeft;
+    $("filters").innerHTML = `<button class="chip" data-filter="" aria-pressed="${!filter}">All</button>` + STATUSES.map(s =>
+      `<button class="chip" data-filter="${s.name}" aria-pressed="${filter === s.name}"><span class="dot" style="background:${s.dot}"></span>${s.name} <span class="tabular-nums opacity-75">${count(s.name)}</span></button>`).join("");
+    $("filters").scrollLeft = x;
+    if (filter) rows = rows.filter(l => l.status === filter);
+    const q = query.trim().toLowerCase();
+    if (q) {
+      const d = /^[\d\s+\-()]+$/.test(q) ? q.replace(/\D/g, "").replace(/^0/, "") : "";
+      rows = rows.filter(l => `${l.name}\n${l.phone}\n${l.property}\n${l.notes}`.toLowerCase().includes(q) || (d && phoneDigits(l.phone).includes(d)));
+    }
+  }
+  if (!loadedOnce && !leads.length) $("list").innerHTML = refreshing ? skeleton().repeat(3) : empty("Leads not loaded", "Check your internet, then tap the refresh button.");
+  else if (rows.length) $("list").innerHTML = rows.slice(0, shown).map(card).join("");
+  else if (tab === "overdue") $("list").innerHTML = empty("Nothing overdue", "Every follow-up is on time.");
+  else if (tab === "today") $("list").innerHTML = empty("No follow-ups today", "Leads you schedule for today will show here.");
+  else if (leads.length) $("list").innerHTML = empty("No matching leads", "Try another word or status.", `<button class="btn btn-line mx-auto mt-4" data-act="clear">Clear search</button>`);
+  else $("list").innerHTML = empty("No leads yet", "Tap Add Lead to save your first customer.");
+  $("btnMore").hidden = rows.length <= shown;
+}
+
+document.querySelector("[role=tablist]").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  tab = b.dataset.tab; shown = PAGE_SIZE; window.scrollTo(0, 0); render();
+});
+$("filters").addEventListener("click", e => { const b = e.target.closest("[data-filter]"); if (b) { filter = b.dataset.filter; shown = PAGE_SIZE; window.scrollTo(0, 0); render(); } });
+$("search").addEventListener("input", e => { query = e.target.value; shown = PAGE_SIZE; render(); });
+$("btnMore").onclick = () => { shown += PAGE_SIZE; render(); };
+$("btnRefresh").onclick = () => refresh(true);
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (act === "clear") { query = filter = ""; $("search").value = ""; return render(); }
+  if (act === "nophone") return toast("This lead has no valid phone number", true);
+  const l = leads.find(x => x.key === b.dataset.k); if (!l) return;
+  if (act === "wa") openWa(l);
+  if (act === "edit") openLead(l);
+});
+
+/* ============ WhatsApp templates ============ */
+function waTexts(l, lang) {
+  const who = store.get("staff"), biz = store.get("biz") || DEFAULT_BUSINESS;
+  const n = l.name ? " " + l.name : "", p = l.property;
+  const visitOn = l.status === VISIT && l.followUpDate >= today() ? l.followUpDate : "";
+  const gap = visitOn ? dayDiff(visitOn, today()) : -1;
+  if (lang === "tamil") {
+    const hi = `வணக்கம்${n} 🙏\n${biz} நிறுவனத்திலிருந்து ${who ? who + " " : ""}பேசுகிறேன்.\n\n`;
+    const when = gap === 0 ? "இன்று " : gap === 1 ? "நாளை " : visitOn ? fmtDate(visitOn) + " அன்று " : "";
+    return [
+      ["Missed Call", hi + `உங்கள் அழைப்பை எடுக்க முடியவில்லை, மன்னிக்கவும். ${p ? `${p} பற்றி கேட்க அழைத்தீர்களா?` : "எந்த இடம் அல்லது வீடு பற்றி கேட்க அழைத்தீர்கள்?"} உங்களுக்கு வசதியான நேரத்தை சொல்லுங்கள், நானே அழைக்கிறேன்.`],
+      ["First Inquiry Info", hi + `${p ? p + " பற்றி" : "எங்கள் property பற்றி"} விசாரித்ததற்கு நன்றி. Location, விலை, photos எல்லாம் அனுப்புகிறேன். உங்கள் budget எவ்வளவு, எப்போது வாங்க திட்டம் என்று சொன்னால், உங்களுக்கு பொருத்தமானதை காட்டுகிறேன்.`],
+      ["Site Visit Reminder", hi + `${when}${p ? p + " " : ""}நேரில் பார்க்க வருவதை நினைவூட்டுகிறேன். எத்தனை மணிக்கு வருவீர்கள் என்று சொல்லுங்கள், location map அனுப்புகிறேன். நேரம் மாற்ற வேண்டுமென்றால் முன்பே சொல்லிவிடுங்கள்.`],
+      ["Post-Visit Follow-up", hi + `${p ? p + " " : ""}நேரில் பார்க்க வந்ததற்கு நன்றி. உங்களுக்கும் குடும்பத்தினருக்கும் பிடித்திருந்ததா? விலை, loan, documents பற்றி சந்தேகம் இருந்தால் கேளுங்கள். அடுத்து என்ன செய்யலாம் என்று பேசலாம்.`]
+    ];
+  }
+  const hi = `Vanakkam${n} 🙏\n${biz}-la irundhu ${who ? who + " " : ""}pesuren.\n\n`;
+  const when = gap === 0 ? "Innaikku " : gap === 1 ? "Naalaikku " : visitOn ? fmtDate(visitOn) + " annaikku " : "";
+  return [
+    ["Missed Call", hi + `Unga call-a attend panna mudiyala, sorry. ${p ? `${p} pathi kekka call pannineengala?` : "Endha property pathi kekka call pannineenga?"} Neenga free-ah irukkura time sollunga, naane call panren.`],
+    ["First Inquiry Info", hi + `${p || "Namma property"} pathi visaarichadhukku nandri. Location, price, photos ellam anuppuren. Unga budget evlo, eppo vaanga plan-nu sonneenga-na, ungalukku set aagura maadhiri kaatturen.`],
+    ["Site Visit Reminder", hi + `${when}${p ? p + " " : ""}site visit irukku, oru chinna reminder. Eththana manikku varuveenga-nu sollunga, location map anuppuren. Time maathanum-na munnadiye sollidunga.`],
+    ["Post-Visit Follow-up", hi + `${p ? p + " " : "Site "}paakka vandhadhukku nandri. Ungalukkum family-kkum pidichirundhucha? Price, loan, documents pathi edhavadhu doubt irundha kelunga. Adutha step pathi pesalaam.`]
+  ];
+}
+const waLink = (phone, text) => `https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(text)}`;
+const waLang = () => store.get("walang") || "tanglish";
+let waLead = null;
+function openWa(l) { waLead = l; $("waTitle").textContent = "WhatsApp " + (l.name || phoneShow(l.phone)); drawWa(); openSheet("sheetWa"); }
+function drawWa() {
+  const lang = waLang();
+  document.querySelectorAll("[data-walang]").forEach(b => toggleSeg(b, b.dataset.walang === lang));
+  $("waList").innerHTML = waTexts(waLead, lang).map(([t, m]) =>
+    `<a class="block rounded-xl border border-line bg-white p-4 active:bg-wa-tint" target="_blank" rel="noopener" href="${esc(waLink(waLead.phone, m))}">
+      <span class="flex items-center justify-between gap-2 font-bold text-wa">${t}${ico("chat")}</span>
+      <span class="mt-1.5 block text-[15px] whitespace-pre-line">${esc(m)}</span></a>`).join("");
+}
+function toggleSeg(b, on) { b.setAttribute("aria-pressed", on); b.classList.toggle("bg-brand", on); b.classList.toggle("text-white", on); }
+document.querySelectorAll("[data-walang]").forEach(b => b.onclick = () => { store.set("walang", b.dataset.walang); drawWa(); });
+
+/* ============ Already-in-CRM hint ============ */
+function dupHint(input, box, skipKey) {
+  const d = phoneDigits(input.value);
+  const l = d.length >= 10 && leads.slice().reverse().find(x => x.key !== skipKey && phoneDigits(x.phone) === d);
+  box.innerHTML = l ? `<button type="button" class="mt-2 flex w-full items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-left text-sm text-amber-950" data-dup="${esc(l.key)}"><span>Already saved: <b>${esc(l.name) || "No name"}</b>, ${esc(l.status)}</span><b class="shrink-0 underline">Open</b></button>` : "";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-dup]"); if (!b) return;
+  const l = leads.find(x => x.key === b.dataset.dup);
+  closeSheet(true);
+  if (l) openLead(l);
+});
+
+/* ============ Missed call ============ */
+$("btnMissed").onclick = () => {
+  $("missedForm").reset(); $("missedForm").hidden = false; $("missedDone").hidden = true;
+  $("mDup").innerHTML = ""; fieldErr("mPhone", "");
+  openSheet("sheetMissed", { focusOn: "mPhone", canClose: () => !$("mSave").disabled });
+};
+function fieldErr(id, msg) { $(id + "Err").textContent = msg; $(id + "Err").hidden = !msg; $(id).classList.toggle("bad", !!msg); $(id).setAttribute("aria-invalid", !!msg); }
+$("mPhone").oninput = () => { fieldErr("mPhone", ""); dupHint($("mPhone"), $("mDup")); };
+$("missedForm").onsubmit = async e => {
+  e.preventDefault();
+  if ($("mSave").disabled) return;
+  if (!phoneOk($("mPhone").value)) { fieldErr("mPhone", "Enter a 10-digit phone number"); $("mPhone").focus(); return; }
+  const lead = { name: $("mName").value.trim(), phone: phoneSave($("mPhone").value), property: "", budget: "", status: MISSED, followUpDate: today(), notes: "", staff: store.get("staff") };
+  busy($("mSave"), true, "Saving…");
+  try {
+    await addLead(lead);
+    toast("Lead Saved");
+    $("mDoneText").textContent = `${lead.name || phoneShow(lead.phone)} saved for follow-up today`;
+    $("mWa").href = waLink(lead.phone, waTexts(lead, waLang())[0][1]);
+    document.activeElement?.blur();
+    $("missedForm").hidden = true; $("missedDone").hidden = false;
+  } catch (err) { toast(err.message, true); }
+  finally { busy($("mSave"), false); }
+};
+
+/* ============ Add / edit lead form ============ */
+let editing = null, formStart = "", formRun = 0;
+$("statusGrid").innerHTML = STATUSES.map(s => `<label class="st"><input type="radio" name="status" value="${s.name}" class="sr-only"><span class="dot" style="background:${s.dot}"></span>${s.name}</label>`).join("");
+const QUICK = [["Today", 0], ["Tomorrow", 1], ["+2 Days", 2], ["+3 Days", 3], ["+1 Week", 7]];
+$("quickDates").innerHTML = QUICK.map(([t, n]) => `<button type="button" class="chip grow justify-center" data-plus="${n}">${t}</button>`).join("");
+
+const formStatus = () => document.querySelector("#statusGrid input:checked")?.value || "";
+const setStatus = v => document.querySelectorAll("#statusGrid input").forEach(r => r.checked = r.value === v);
+// "10-12" would be turned into a date by Google Sheets, so it is stored as "10 to 12"
+const cleanBudget = v => v.trim().replace(/^(\d{1,2})\s*[-\/]\s*(\d{1,4})$/, "$1 to $2");
+const readForm = () => ({
+  name: $("fName").value.trim(), phone: $("fPhone").value.trim(), property: $("fProperty").value.trim(), budget: cleanBudget($("fBudget").value),
+  status: formStatus(), followUpDate: $("fDate").value, notes: $("fNotes").value.trim(), staff: $("fStaff").value.trim()
+});
+function drawDate() {
+  const v = $("fDate").value, t = today(), dropped = formStatus() === DROPPED;
+  document.querySelectorAll("[data-plus]").forEach(b => b.setAttribute("aria-pressed", v === addDays(t, +b.dataset.plus)));
+  $("dateOpt").hidden = !dropped;
+  $("fDateHint").textContent = !v ? "" : v < t && !dropped ? `${fmtDate(v)} has passed. Pick the next date.` : fmtDate(v);
+}
+function openLead(l) {
+  if (l && (l.id === null || l.id === "")) { toast("Still syncing this lead. Try again in a moment."); refresh(); return; }
+  editing = l || null; formRun++;
+  const v = l || { name: "", phone: "", property: "", budget: "", status: "New Inquiry", followUpDate: "", notes: "", staff: store.get("staff") };
+  $("leadTitle").textContent = l ? `Update ${l.name || phoneShow(l.phone)}` : "Add Lead";
+  $("leadSave").textContent = l ? "Save Changes" : "Save Lead";
+  $("btnDelete").hidden = !l;
+  // Updating is mostly status, date and notes, so those come first
+  if (l) $("leadBody").insertBefore($("blockNext"), $("blockWho")); else $("leadBody").insertBefore($("blockWho"), $("blockNext"));
+  $("fName").value = v.name; $("fPhone").value = l && phoneOk(v.phone) ? phoneShow(v.phone) : v.phone;
+  $("fProperty").value = v.property; $("fBudget").value = v.budget; $("fStaff").value = v.staff;
+  $("fDate").value = v.followUpDate; $("fNotes").value = v.notes; setStatus(v.status);
+  $("propList").innerHTML = [...new Set(leads.map(x => x.property).filter(Boolean))].slice(-40).map(p => `<option value="${esc(p)}">`).join("");
+  $("fDup").innerHTML = ""; fieldErr("fPhone", ""); fieldErr("fDate", ""); clearAi(); drawDate(); drawMic();
+  formStart = JSON.stringify(readForm());
+  openSheet("sheetLead", {
+    canClose() {
+      if ($("leadSave").disabled) return false;
+      if (JSON.stringify(readForm()) === formStart && !aiAbort) return true;
+      confirmBox({ title: "Discard what you entered?", text: "This lead has changes that are not saved.", yes: "Discard", no: "Keep editing", bad: true }).then(y => y && closeSheet(true));
+      return false;
+    },
+    onClose() { stopMic(); formRun++; aiAbort?.abort(); }
+  });
+}
+$("btnAdd").onclick = () => openLead(null);
+$("fPhone").oninput = () => { fieldErr("fPhone", ""); dupHint($("fPhone"), $("fDup"), editing?.key); };
+$("fDate").onchange = $("fDate").oninput = () => { fieldErr("fDate", ""); drawDate(); };
+$("statusGrid").onchange = () => { fieldErr("fDate", ""); drawDate(); };
+$("quickDates").onclick = e => { const b = e.target.closest("[data-plus]"); if (b) { $("fDate").value = addDays(today(), +b.dataset.plus); fieldErr("fDate", ""); drawDate(); } };
+
+$("leadForm").onsubmit = async e => {
+  e.preventDefault();
+  if ($("leadSave").disabled) return;
+  stopMic();
+  const f = readForm(), old = editing;
+  let bad = null;
+  if (!f.status) { toast("Choose a status", true); bad = $("statusGrid"); }
+  if (f.status !== DROPPED && !f.followUpDate) { fieldErr("fDate", "Pick the next follow-up date"); bad = $("fDate"); }
+  else if (f.status !== DROPPED && f.followUpDate < today() && f.followUpDate !== old?.followUpDate) { fieldErr("fDate", "Pick today or a later date"); bad = $("fDate"); }
+  const samePhone = old && phoneDigits(f.phone) === phoneDigits(old.phone);
+  if (!phoneOk(f.phone) && !samePhone) { fieldErr("fPhone", "Enter a 10-digit phone number"); if (!old || !bad) bad = $("fPhone"); }
+  if (bad) { bad.scrollIntoView({ block: "center", behavior: "smooth" }); bad.focus?.({ preventScroll: true }); return; }
+  f.phone = phoneOk(f.phone) ? phoneSave(f.phone) : old.phone;
+
+  busy($("leadSave"), true, "Saving…");
+  try {
+    if (old) {
+      await apiPost({ action: "update", lead: { id: old.id, ...f } });
+      const cur = leads.find(x => x.key === old.key);
+      if (cur) Object.assign(cur, f);
+      saveCache(); render(); refresh();
+    } else await addLead(f);
+    busy($("leadSave"), false);
+    if (stack.some(s => s.el === $("sheetLead"))) closeSheet(true);
+    toast(old ? "Updated" : "Lead Saved");
+  } catch (err) { toast(err.message, true); }
+  finally { busy($("leadSave"), false); }
+};
+$("btnDelete").onclick = async () => {
+  const l = editing;
+  if (!await confirmBox({ title: `Delete ${l.name || phoneShow(l.phone)}?`, text: "This removes the lead from the Google Sheet for the whole team.", yes: "Delete", bad: true })) return;
+  busy($("btnDelete"), true, "Deleting…"); $("leadSave").disabled = true;
+  try {
+    await apiPost({ action: "delete", id: l.id });
+    leads = leads.filter(x => x.key !== l.key);
+    saveCache(); render(); refresh();
+    closeSheet(true); toast("Lead Deleted");
+  } catch (err) { toast(err.message, true); }
+  finally { busy($("btnDelete"), false); $("leadSave").disabled = false; }
+};
+
+/* ============ Voice typing ============ */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, micOn = false, micSilent = 0;
+const micLang = () => store.get("miclang") || "ta-IN";
+function drawMic() {
+  document.querySelectorAll("[data-lang]").forEach(b => toggleSeg(b, b.dataset.lang === micLang()));
+  $("btnMic").innerHTML = micOn ? `${ico("stop")}Listening, tap to stop` : `${ico("mic")}Speak notes`;
+  $("btnMic").classList.toggle("listening", micOn);
+  $("btnMic").style.cssText = micOn ? "background:#b91c1c;color:#fff" : "";
+}
+function listen() {
+  // One phrase per session, restarted until stopped: Android repeats words in continuous mode
+  const r = rec = new SR(), base = $("fNotes").value.replace(/\s+$/, "");
+  let heard = false;
+  r.lang = micLang(); r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
+  r.onresult = ev => {
+    if (rec !== r) return;
+    const said = Array.from(ev.results).map(x => x[0].transcript).join("").trim();
+    if (!said) return;
+    heard = true; micSilent = 0;
+    $("fNotes").value = base + (base ? " " : "") + said;
+    $("fNotes").scrollTop = $("fNotes").scrollHeight;
+  };
+  r.onerror = ev => {
+    if (rec !== r || ev.error === "no-speech" || ev.error === "aborted") return;
+    stopMic();
+    toast(ev.error === "not-allowed" || ev.error === "service-not-allowed" ? "Allow microphone access for this app in your phone settings" :
+      ev.error === "network" ? "Voice typing needs internet" :
+      ev.error === "language-not-supported" ? "This phone doesn't support voice typing in this language" : "Voice typing stopped. Try again.", true);
+  };
+  r.onend = () => {
+    if (rec !== r || !micOn) return;
+    if (!heard && ++micSilent >= 2) return stopMic();
+    try { listen(); } catch { stopMic(); }
+  };
+  r.start();
+}
+function stopMic() { if (!micOn) return; micOn = false; const r = rec; try { r?.stop(); } catch {} setTimeout(() => { if (rec === r) rec = null; }, 700); drawMic(); }
+$("btnMic").onclick = () => {
+  if (micOn) return stopMic();
+  if (!SR) return toast("Voice typing isn't available in this browser. Use Chrome, or the mic on your keyboard.", true);
+  try { rec?.abort(); } catch {}
+  micOn = true; micSilent = 0;
+  try { listen(); } catch { micOn = false; toast("Couldn't start the microphone. Try again.", true); }
+  drawMic();
+};
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { const on = micOn; stopMic(); store.set("miclang", b.dataset.lang); drawMic(); if (on) $("btnMic").click(); });
+
+/* ============ AI call audio auto-fill ============ */
+let aiAbort = null;
+const MIME = { mp3: "audio/mp3", m4a: "audio/mp4", mp4: "audio/mp4", wav: "audio/wav", amr: "audio/amr", ogg: "audio/ogg", opus: "audio/ogg", aac: "audio/aac", flac: "audio/flac", "3gp": "audio/3gpp" };
+const extOf = n => (n.match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
+function clearAi() { document.querySelectorAll(".ai, .ai-ring").forEach(x => x.classList.remove("ai", "ai-ring")); $("audioNote").textContent = "The recording is sent to Google Gemini using your own API key."; }
+
+$("btnAudio").onclick = async () => {
+  if (aiAbort) { aiAbort.abort(); return; }
+  if (!store.get("gemini")) {
+    if (await confirmBox({ title: "Gemini API key needed", text: "Add your free Gemini API key in Settings to fill leads from call recordings.", yes: "Open Settings", no: "Not now" })) openSettings("sKey");
+    return;
+  }
+  $("audioFile").value = ""; $("audioFile").click();
+};
+$("audioFile").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const ext = extOf(file.name);
+  if (!MIME[ext] && !file.type.startsWith("audio/")) return toast("Choose an audio file (mp3, m4a, wav, amr, ogg or aac)", true);
+  if (!file.size) return toast("This audio file is empty", true);
+  if (file.size > MAX_AUDIO_BYTES) return toast("This recording is over 14 MB. Choose a shorter one.", true);
+  stopMic(); clearAi();
+  const run = formRun, ac = aiAbort = new AbortController();
+  const timer = setTimeout(() => ac.abort("timeout"), 180000);
+  $("audioLabel").textContent = "Listening to the call… tap to cancel";
+  $("btnAudio").querySelector("svg").outerHTML = '<span class="spin"></span>';
+  try {
+    const out = await readCall(file, MIME[ext] || file.type, ac.signal);
+    if (run === formRun) fillFromAi(out);
+  } catch (err) {
+    if (run === formRun) {
+      if (!ac.signal.aborted) toast(err.message, true);
+      else if (ac.signal.reason === "timeout") toast("Gemini took too long. Try again.", true);
+    }
+  } finally {
+    clearTimeout(timer);
+    if (aiAbort === ac) aiAbort = null;
+    $("audioLabel").textContent = "Upload Call Audio (AI Auto-Fill)";
+    const s = $("btnAudio").querySelector(".spin"); if (s) s.outerHTML = ico("wave");
+  }
+};
+const toBase64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = () => no(new Error("Couldn't read this audio file")); r.readAsDataURL(blob); });
+
+function aiPrompt() {
+  const t = today(), day = new Date(toUtc(t)).toLocaleDateString("en-IN", { weekday: "long", timeZone: "UTC" });
+  return `You are helping a real estate sales team in Tamil Nadu, India. Listen to this phone call between our staff and a property buyer. They speak Tamil, Tanglish or English.
+Today is ${day}, ${t} (India time).
+
+Return ONLY valid JSON with these keys:
+- "name": the BUYER's name in English letters. Not the staff member's name.
+- "property": the property discussed (type, size, location), short, in English letters.
+- "budget": the buyer's budget, for example "45 Lakhs" or "40 to 50 Lakhs".
+- "status": exactly one of ${STATUSES.map(s => `"${s.name}"`).join(", ")}.
+  Missed - Retry = no real conversation happened. New Inquiry = first enquiry. Warm - Discussion = interested, still discussing. Visit Scheduled = a site visit date was fixed. Hot - Post Visit = already visited and still interested. Dropped = clearly not interested.
+- "followUpDate": YYYY-MM-DD, the next date to contact the buyer or the site visit date. Work out words like "naalaikku", "Sunday" or "next week" from today's date. If none was said, choose a sensible date within 3 days. Never earlier than today.
+- "notes": a short 2-line summary in Tamil or Tanglish. Line 1: what the buyer needs. Line 2: objections or doubts.
+
+Use null for anything not said in the call. Do not guess names, numbers or prices.`;
+}
+async function askGemini(b64, mime, signal) {
+  const key = store.get("gemini");
+  const str = { type: "STRING", nullable: true };
+  const body = JSON.stringify({
+    contents: [{ role: "user", parts: [{ inline_data: { mime_type: mime, data: b64 } }, { text: aiPrompt() }] }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      responseSchema: { type: "OBJECT", properties: { name: str, property: str, budget: str, status: { ...str, enum: STATUSES.map(s => s.name) }, followUpDate: str, notes: str } }
+    }
+  });
+  const saved = store.get("model");
+  const models = [...new Set([GEMINI_MODELS.includes(saved) ? saved : GEMINI_MODELS[0], ...GEMINI_MODELS])];
+  let last;
+  for (const model of models) {
+    let r, data;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal });
+      data = await r.json();
+    } catch (e) { if (signal.aborted) throw e; throw new Error("Couldn't reach Gemini. Check your internet and try again."); }
+    if (r.ok) {
+      const c = data.candidates?.[0];
+      const text = (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
+      const a = text.indexOf("{"), z = text.lastIndexOf("}");
+      try { const out = JSON.parse(text.slice(a, z + 1)); store.set("model", model); return out; }
+      catch { throw new Error("Gemini couldn't understand this call. Try again or type the details."); }
+    }
+    const msg = data.error?.message || "";
+    if (/api.?key/i.test(msg) && r.status !== 404) throw new Error("Gemini rejected the API key. Check it in Settings.");
+    last = { code: r.status, msg };
+    if (r.status === 404 && models.indexOf(model) < models.length - 1) store.set("model", models[models.indexOf(model) + 1]); // skip it next time
+    if (r.status === 400) break;                 // audio format problem, another model won't help
+    if (![403, 404, 429, 500, 503].includes(r.status)) break;
+  }
+  const err = new Error(last.code === 429 ? "Gemini's usage limit is reached for this key. Try again later." :
+    last.code >= 500 ? "Gemini is busy right now. Try again in a minute." :
+    last.code === 403 || last.code === 404 ? "This API key can't use the Gemini audio models." : "Gemini couldn't read this audio file.");
+  err.format = last.code === 400;
+  throw err;
+}
+async function readCall(file, mime, signal) {
+  try { return await askGemini(await toBase64(file), mime, signal); }
+  catch (e) {
+    if (!e.format || mime === "audio/wav") throw e;
+    let wav;
+    try { wav = await toWav(file); }
+    catch { throw new Error(`This .${extOf(file.name) || "audio"} recording can't be read. Set your call recorder to save as MP3 or M4A.`); }
+    if (wav.size > MAX_AUDIO_BYTES) throw new Error("This recording is too long. Choose a shorter one.");
+    return askGemini(await toBase64(wav), "audio/wav", signal);
+  }
+}
+async function toWav(file) {
+  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+  let src;
+  try { src = await ctx.decodeAudioData(await file.arrayBuffer()); } finally { ctx.close(); }
+  const rate = src.duration > 400 ? 8000 : 16000;
+  const off = new OfflineAudioContext(1, Math.ceil(src.duration * rate), rate), n = off.createBufferSource();
+  n.buffer = src; n.connect(off.destination); n.start();
+  const pcm = (await off.startRendering()).getChannelData(0);
+  const v = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
+  return new Blob([v], { type: "audio/wav" });
+}
+function fillFromAi(o) {
+  const clean = v => v == null || /^(null|n\/a|unknown|not mentioned|none)$/i.test(String(v).trim()) ? "" : String(v).trim();
+  let n = 0;
+  const put = (id, val) => { if (val) { $(id).value = val; $(id).classList.add("ai"); n++; } };
+  if (!$("fName").value.trim()) put("fName", clean(o.name)); // never replace a name you already have
+  put("fProperty", clean(o.property)); put("fBudget", clean(o.budget));
+  const st = matchStatus(o.status);
+  if (st) { setStatus(st); $("statusGrid").classList.add("ai-ring"); n++; }
+  const d = clean(o.followUpDate);
+  if (isYmd(d) && d >= today()) { put("fDate", d); fieldErr("fDate", ""); }
+  const notes = clean(o.notes), had = $("fNotes").value.trim();
+  if (notes) put("fNotes", had ? had + "\n" + notes : notes);
+  drawDate();
+  if (n) { $("audioNote").textContent = "Filled from the call. Check the purple fields, then tap Save."; toast("Details filled from the call"); }
+  else toast("No lead details were found in this call", true);
+}
+
+/* ============ Settings ============ */
+function openSettings(focusOn) {
+  $("sStaff").value = store.get("staff"); $("sBiz").value = store.get("biz") || DEFAULT_BUSINESS; $("sKey").value = store.get("gemini");
+  $("sKey").type = "password"; $("sShow").textContent = "Show";
+  openSheet("sheetSettings", { focusOn });
+}
+$("btnSettings").onclick = () => openSettings();
+$("staffNudge").onclick = () => openSettings("sStaff");
+$("sShow").onclick = () => { const p = $("sKey").type === "password"; $("sKey").type = p ? "text" : "password"; $("sShow").textContent = p ? "Hide" : "Show"; };
+$("settingsForm").onsubmit = e => {
+  e.preventDefault();
+  const staff = $("sStaff").value.trim(), key = $("sKey").value.trim();
+  if (key !== store.get("gemini")) store.set("model", "");
+  const ok = [store.set("staff", staff), store.set("biz", $("sBiz").value.trim()), store.set("gemini", key)].every(Boolean);
+  closeSheet(true); render();
+  toast(ok ? "Settings Saved" : "This browser is blocking saved settings. Turn off private mode.", !ok);
+};
+$("btnLogout").onclick = async () => {
+  if (await confirmBox({ title: "Lock the app?", text: "You'll need the PIN to open it again. Your Staff Name and Gemini key stay on this phone.", yes: "Lock App" })) lockApp();
+};
+
+/* ============ Start-up ============ */
+// Home Screen install details, built here because this is a single-file app
+(() => {
+  if (!location.protocol.startsWith("http")) return;
+  const url = location.origin + location.pathname;
+  const icon = document.querySelector('link[rel="icon"]').href;
+  const m = { id: url, name: "Real Estate CRM", short_name: "Real Estate CRM", start_url: url, scope: new URL("./", url).href, display: "standalone", orientation: "portrait", background_color: "#17496b", theme_color: "#17496b",
+    icons: [{ src: icon, sizes: "192x192", type: "image/png", purpose: "any" }, { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAMAAADDpiTIAAAAYFBMVEX////+/////v/+/v/+/v79/v78/f37/Pz5+vvz9ffx9Pa9y9WLpLVegZgjU3MdTm8bTG4ZS20YSmwYSmsXSmwYSWwXSWwXSWsWSWsVR2oTRmkSRmkRRGcKP2MEOl8ANVt7K41bAAAIdklEQVR42u3di3Li2BWG0T0zIDAgg+hMMLTA7/+WkStV6YxvXKy2j89e3wN0q6RlpL9cFrFT6sIpAEAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAAAHAKABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAAfKO2HQCpr//+uAEgb5v+vj2tfwCQ9fof+2W0j9stAEmvf7uMSbPqDh0ACVuf2j+j+WMay37fAZDu8W9zaqfTWUTMBwH9BoBcdQ/HtplM46lZLNdpBSQF0B1+LmM6if/WxGIYAwAkevzbD4//TfyvJpqsczDSzr9Z/F/TSZN0DkbW+feP6z8IiKRzMLLOv3jWJOkcjLzz73k552Aknn/PSzkHI/P8e17GORip599LAenmYOSef8/LNwcj+fx7ISDbHIzs8y/7HAzzb4Q5uDkXACXPvw/Pwf3pXHsASp5/H5yD+/XqXOs9ACXPvw/Nwe3h/uw/eH/YAlDy/PvIHBwALGbz2dvNZwsASp9/H5iDA4C7eO/uMok7AIqff7fPQQAqmX+3zkEAapl/N85BAKqZf7fNQQDqmX83zUEAKpp/t8xBAGqafzfMQQCqmn/Xz0EAKpt/185BAGqbf1fOQQCqm3/XzUEA6pt/V81BACqcf9fMQQBqnH9XzEEAqpx/l89BACqdf5fOQQBqnX8XzkEAqp1/l81BAOqdfxfNQQAqnn+XzEEAap5/F8xBAKqef+fnIACVz79zcxCA2uffmTkIQPXz7/05CED98+/dOQhAgvn33hwEIMP8e2cOApBi/r09BwFIMv/emoMAZJl/b8xBANLMv9fnIAB55t/rcxCAPPPv1Tm4ByDP/HttDu7XAOSZf6/NwfUCgETz75UxAECq+ffyNnDmQwKAyubfCwF/AJBr/l35mABAdfMPgOzzD4Av60cZ8w+Ar5p/28dC5h8AX/P4362amAYAOQF0T4//xcw/AD798a8frv88AoCcADb9+ls9/gOwG/u3P4tv9fgPwNjzr/mO1x+A0eZfKb/9AcD8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8A8D8AyD5/PsFYNE9AJBv/v36A+L5BV9CDkB18++XgElTrIAw/z5FwLQ9bbYA5Jp/8c9XyRwfOgBSzb/nLxL5eegAyDT/4tkbxYY3i24ASDT/4sWrZPrjBoA88+8VAW1xAsL8+8y7wJ/FzcEw/z7zM2Ba3BwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/ccDPMv9xwM8y/3HAzzL/cc/CwAXb9fzWfz2ZlS/HHouebDHDx1dQHY7u+XfravqO27ugD07eqSltW/ICLmF52I1WZf1y1g25/Od3xc1b4ShzeH948XnIpTfQ+Bm/OtjwkA3N3/e33Bucj5kqhTCgBFfXkEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAFwKYzK6uAaAeAFOfAKkBNLFYXd0yJhMAqgAwvIB9fbq64/By+wkAFQB4egF/v7m+U3s3/rcbAfDpAIa38677W968un78LUcDwCcDmMXqtm/iGl5xfzf6TQCALwFw06uXtwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgEwKR6AAsA3j7lP3/DKS8LwM1HkwPAfr0AIDGA33IPKArAZFrYHaAwAE/3gOmkYgDFfQAUBmDXHduxd0BJAGaxfHjYAvDeWT8uY14IgNGfSGZN0x7L+gAoD8BDv4ymGfGsN7E8djc9kBzbeTMigL+Gj7birn9xAHbdz241icmsmYxVE+1pfcP1PwwUZ3+NdRSz4fIvy7v+5QHYbf9+bJcjL4H2cXv908hh5KNYrP5V3vUvEMButz4e29XybnE3Uou7xWrzcCXDvl3ORzuC4RhWq/vTrrzrXySAXbc9nvb3o7a9EsDfI///96fTYfNjB8ClBDa7w5j1Vx/Bj0M/5gHsN5ttkWe6UABPH8Kj9h0PIDkAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAABwCgAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIgPT9Bwe/WMD1j5JHAAAAAElFTkSuQmCC", sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
+  const l = document.createElement("link");
+  l.rel = "manifest"; l.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
+  document.head.append(l);
+})();
+
+window.addEventListener("online", () => { if (pin) refresh(); });
+window.addEventListener("offline", () => { if (pin) setBanner(lastSync ? `You are offline. Showing the list saved at ${clock(lastSync)}.` : "You are offline."); });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return stopMic();
+  if (pin && Date.now() - lastSync > 120000) refresh();
+});
+setInterval(() => { if (today() !== lastDay) { lastDay = today(); if (pin) { render(); refresh(); } } }, 30000); // roll over at midnight IST
+
+function start() {
+  $("splash").remove();
+  drawPin();
+  if (!pin) { $("lock").hidden = false; return; }
+  try {
+    const c = JSON.parse(store.get("cache"));
+    leads = c.leads; lastSync = c.at;
+    if (lastSync) { loadedOnce = true; pickFirstTab(); }
+  } catch { leads = []; }
+  showApp();
+  refresh(); render();
+}
+(function waitForStyles(tries) {
+  // Tailwind is ready once a utility class takes effect
+  if (getComputedStyle($("toasts")).position === "fixed") return start();
+  if (window.__twFailed || tries > 200) {
+    $("splashMsg").innerHTML = 'Couldn\'t load the app. Check your internet.<br><button onclick="location.reload()" style="margin-top:18px;padding:12px 26px;border:0;border-radius:12px;background:#fff;color:#17496b;font:600 16px system-ui">Try again</button>';
+    return;
+  }
+  setTimeout(waitForStyles, 50, tries + 1);
+})(0);
+</script>
+</body>
+</html>
