@@ -1193,12 +1193,11 @@
       .map(m => m.name.replace(/^models\//, ""));
 
     const preferred = [
-      "gemini-2.5-flash",
-      "gemini-2.0-flash",
-      "gemini-2.5-flash-lite",
-      "gemini-2.0-flash-lite"
-    ];
-    let chosen = preferred.find(p => models.includes(p));
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-3-flash-preview"
+];
+let chosen = preferred.find(p => models.includes(p)) || "gemini-3.5-flash-lite";
     if (!chosen) chosen = models.find(m => m.includes("flash") && !m.includes("tts") && !m.includes("image"));
     if (!chosen) chosen = models[0];
     if (!chosen) throw new Error("No compatible Gemini models found for this API key.");
